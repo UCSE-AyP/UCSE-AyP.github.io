@@ -1,0 +1,285 @@
+---
+import '../styles/global.css';
+import { LINKS } from '../data/course-data';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Algoritmos y Programación (2027) — Ingeniería en Informática | UCSE DASS',
+  description = 'Portal oficial 2027 de Algoritmos y Programación (1.º Año, UCSE DASS): 4 Módulos en PSeInt y C++, cronograma clase por clase, calculadora de regularidad/promoción, simulacros y kit Día 1.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/jpeg" href="/imgs/UCSE%20square.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <header class="site-header" id="site-header">
+      <div class="container header-inner" id="header-inner">
+        <a class="site-brand" href="#inicio">
+          <img src="/imgs/UCSE%20square.jpg" alt="Escudo UCSE" width="36" height="36" />
+          <span class="brand-meta">
+            <span>Algoritmos y Programación</span>
+            <small>UCSE · 1.º Año · 2027</small>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="Navegación principal">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <span>Menú</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="#inicio" aria-current="true">Inicio</a></li>
+            <li><a href="#modulos">Módulos</a></li>
+            <li><a href="#cronograma">Cronograma</a></li>
+            <li><a href="#cursada">Cursada & TPs</a></li>
+            <li><a href="#examenes">Exámenes & OBS</a></li>
+            <li><a href="#bibliografia">Bibliografía</a></li>
+            <li><a href="#onboarding">Kit Día 1 & FAQ</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <img src="/imgs/UCSE%20large.jpg" alt="Universidad Católica de Santiago del Estero" class="ucse-banner" loading="lazy" />
+          <p>
+            <strong>Cátedra Algoritmos y Programación · Ciclo Lectivo 2027</strong><br />
+            Ingeniería en Informática (Plan 2022 · 1.º Año Anual) — Departamento Académico San Salvador (DASS).
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <h2>Accesos Oficiales 2027</h2>
+          <ul>
+            <li><a href={LINKS.campusVirtual} target="_blank" rel="noopener noreferrer">Campus Virtual UCSE (Entrega de TPs) ↗</a></li>
+            <li><a href={LINKS.githubOrg} target="_blank" rel="noopener noreferrer">Organización GitHub (UCSE-AyP) ↗</a></li>
+            <li><a href={LINKS.configPseintDownload} download="configPseint.cfg">Descargar Perfil PSeInt (configPseint.cfg) ↓</a></li>
+            <li><a href={LINKS.ucseSite} target="_blank" rel="noopener noreferrer">Sitio Institucional UCSE ↗</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-team">
+          <h2>Equipo Docente</h2>
+          <ul>
+            <li><strong>Ing. Fabio D. Argañaraz Azua</strong> — Prof. Adjunto (Responsable)</li>
+            <li><strong>Ing. Fernando D. Sánchez</strong> — Jefe de Trabajos Prácticos</li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <small>Scientia Deo Et Patriae Servire · Guía Interactiva basada en la Planificación Oficial 2027.</small>
+      </div>
+    </footer>
+
+    <script>
+      if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+        const script = document.createElement('script');
+        script.src = 'https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js';
+        script.async = true;
+        document.head.appendChild(script);
+      }
+
+      const header = document.getElementById('site-header');
+      const inner = document.getElementById('header-inner');
+      const menu = document.getElementById('site-menu');
+
+      if (header && inner && menu) {
+        let lastHeaderWidth = header.clientWidth;
+
+        const syncNavbarLayout = () => {
+          const wasOpen = menu.matches(':popover-open, .\\:popover-open');
+          header.classList.add('is-measuring');
+          header.classList.add('is-wide');
+          menu.removeAttribute('popover');
+
+          const fitsInline = inner.scrollWidth <= inner.clientWidth;
+
+          if (!fitsInline) {
+            header.classList.remove('is-wide');
+            menu.setAttribute('popover', 'auto');
+            if (wasOpen && typeof menu.showPopover === 'function') {
+              try { menu.showPopover(); } catch {}
+            }
+          }
+
+          requestAnimationFrame(() => {
+            header.classList.remove('is-measuring');
+          });
+        };
+
+        syncNavbarLayout();
+
+        const ro = new ResizeObserver(() => {
+          const currentWidth = header.clientWidth;
+          const isWide = header.classList.contains('is-wide');
+          if (isWide || currentWidth > lastHeaderWidth) {
+            syncNavbarLayout();
+          }
+          lastHeaderWidth = currentWidth;
+        });
+
+        ro.observe(header);
+        ro.observe(menu);
+
+        menu.addEventListener('click', (e) => {
+          const target = e.target as HTMLElement | null;
+          if (target?.closest('a') && !header.classList.contains('is-wide')) {
+            if (typeof menu.hidePopover === 'function') {
+              try { menu.hidePopover(); } catch {}
+            }
+          }
+        });
+
+        const navLinks = Array.from(menu.querySelectorAll('a[href^="#"]'));
+        const sections = navLinks
+          .map((a) => document.querySelector(a.getAttribute('href') || ''))
+          .filter((el): el is Element => Boolean(el));
+
+        const io = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.find((entry) => entry.isIntersecting);
+            if (!visible) return;
+            const id = `#${visible.target.id}`;
+            for (const link of navLinks) {
+              if (link.getAttribute('href') === id) {
+                link.setAttribute('aria-current', 'true');
+              } else {
+                link.removeAttribute('aria-current');
+              }
+            }
+          },
+          { rootMargin: '-25% 0px -60% 0px' }
+        );
+
+        sections.forEach((sec) => io.observe(sec));
+      }
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const revealTargets = Array.from(
+        document.querySelectorAll(
+          '.section-header, .module-card, .bento-card, .card, .faq-item'
+        )
+      );
+
+      if (!prefersReducedMotion) {
+        document.documentElement.classList.add('motion-ready');
+        revealTargets.forEach((el) => el.setAttribute('data-reveal', ''));
+
+        const revealObserver = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -36px 0px' }
+        );
+
+        revealTargets.forEach((el) => revealObserver.observe(el));
+
+        const progressBar = document.getElementById('scroll-progress');
+        if (progressBar && !CSS.supports('animation-timeline: scroll()')) {
+          const updateProgress = () => {
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+            progressBar.style.setProperty('--scroll-progress', ratio.toFixed(4));
+          };
+          window.addEventListener('scroll', updateProgress, { passive: true });
+          updateProgress();
+        }
+      }
+    </script>
+
+    <style>
+      .site-footer {
+        background: var(--ucse-navy-950);
+        color: rgb(255 255 255 / 0.86);
+        padding-block: 3.5rem 2rem;
+        border-block-start: 4px solid var(--ucse-gold-400);
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+        gap: 2rem;
+        padding-block-end: 2rem;
+        border-block-end: 1px solid rgb(255 255 255 / 0.14);
+      }
+
+      .ucse-banner {
+        max-inline-size: 15.5rem;
+        border-radius: var(--radius-sm);
+        background: #ffffff;
+        padding: 0.45rem 0.65rem;
+        margin-block-end: 1rem;
+      }
+
+      .site-footer h2 {
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--ucse-gold-400);
+        margin: 0 0 0.85rem;
+      }
+
+      .site-footer ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 0.5rem;
+        font-size: 0.92rem;
+      }
+
+      .site-footer a {
+        color: #ffffff;
+        text-decoration: none;
+      }
+
+      .site-footer a:hover {
+        color: var(--ucse-sky-400);
+        text-decoration: underline;
+      }
+
+      .footer-bottom {
+        padding-block-start: 1.35rem;
+        color: rgb(255 255 255 / 0.62);
+      }
+    </style>
+  </body>
+</html>

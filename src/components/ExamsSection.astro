@@ -1,0 +1,406 @@
+---
+import { LINKS, SIMULACROS } from '../data/course-data';
+---
+
+<section id="examenes" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Evaluaciones Sumativas y Protocolo</span>
+      <h2 class="section-title">Exámenes 2027, Regla Threshold, Simulacros y OBS</h2>
+      <p class="section-desc">
+        En 2027 los <strong>4 exámenes parciales</strong> combinan <strong>70% de Código (PSeInt o C++)</strong> y
+        <strong>30% de Parte Escrita / Prueba de Escritorio</strong> bajo sistema condicional <em>Threshold</em>.
+      </p>
+    </div>
+
+    <div class="exams-top-grid">
+      <!-- Calendario de Evaluaciones -->
+      <div class="card">
+        <h3>Calendario Oficial de Evaluaciones 2027</h3>
+        <div class="weight-bar" aria-label="Composición de cada examen parcial">
+          <span style="flex: 70; background: var(--ucse-navy-900)">Código 70% (mín. 35/70)</span>
+          <span style="flex: 30; background: var(--ucse-royal-700)">Escrita 30%</span>
+        </div>
+
+        <ul class="exam-dates-list">
+          <li><strong>1.º Parcial (Módulo 1 · PSeInt):</strong> Jueves <code>27/05/2027</code> · <small>Recup: <code>10/06</code></small></li>
+          <li><strong>2.º Parcial (Módulo 2 · PSeInt):</strong> Jueves <code>01/07/2027</code></li>
+          <li class="recup"><strong>Recuperatorio Eliminatorio (1.º y/o 2.º Parcial):</strong> Martes <code>03/08/2027</code></li>
+          <li><strong>3.º Parcial (Módulo 3 · C++):</strong> Martes <code>21/09/2027</code> · <small>Recup: <code>12/10</code></small></li>
+          <li><strong>4.º Parcial (Módulo 4 · C++):</strong> Martes <code>02/11/2027</code></li>
+          <li class="recup"><strong>Recuperatorio Integral (3.º/4.º) y Coloquio Teórico:</strong> Martes <code>09/11/2027</code></li>
+        </ul>
+      </div>
+
+      <!-- Calculadora Threshold -->
+      <div class="card">
+        <div class="th-head">
+          <h3>Calculadora Condicional <em>Threshold</em></h3>
+          <span class="badge badge-exam">Llave ≥ 35/70 pts</span>
+        </div>
+        <p class="th-desc">
+          La parte escrita (<strong>30 pts</strong>) <strong>solo se suma</strong> si resolvés correctamente al menos
+          la mitad del código (<strong>≥ 35/70 pts</strong>). En AyP se regulariza con <strong>60 pts (nota 4)</strong> y
+          se alcanza nivel de promoción con <strong>85 pts (nota 8)</strong>.
+        </p>
+
+        <div class="th-sliders">
+          <label for="th-code">
+            <span>Puntaje de Código (máx. 70): <strong id="th-code-val">45</strong> pts</span>
+            <input type="range" id="th-code" min="0" max="70" value="45" />
+          </label>
+          <label for="th-written">
+            <span>Puntaje Parte Escrita (máx. 30): <strong id="th-written-val">22</strong> pts</span>
+            <input type="range" id="th-written" min="0" max="30" value="22" />
+          </label>
+        </div>
+
+        <div class="th-result" aria-live="polite">
+          <div>
+            <small>Puntaje Final</small>
+            <strong id="th-total">67 / 100</strong>
+          </div>
+          <div>
+            <span class="status-tag" id="th-badge">Parte Escrita Desbloqueada · Aprobado Regular</span>
+            <small id="th-note">Superaste la llave de 35 pts en código (≥ 60 pts = nota ≥ 4).</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Simulacros Oficiales en Vivo -->
+    <div class="repaso-box">
+      <div class="repaso-head">
+        <div>
+          <h3>Simulacros Oficiales en Línea (<code>ucse-ayp.github.io</code>)</h3>
+          <p>Entrená con consignas reales de años anteriores y el Portal de Recuperatorio Integral antes de cada examen:</p>
+        </div>
+        <a href={LINKS.simulacros.recuIntegral} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          Portal Recu Integral ↗
+        </a>
+      </div>
+
+      <div class="repaso-grid">
+        {SIMULACROS.map((sim) => (
+          <a href={sim.url} target="_blank" rel="noopener noreferrer" class="repaso-card">
+            <span class={`badge ${sim.badgeClass}`}>Módulo {sim.modNum} · Simulacro {sim.simulacroDate}</span>
+            <strong>{sim.title}</strong>
+            <small>{sim.summary}</small>
+            <small class="exam-ref">Parcial real: {sim.examDate}</small>
+            <span class="go-arrow">Abrir simulacro ↗</span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Banner Modalidad Notebook Propia + OBS + 0% IA -->
+    <div class="byod-banner">
+      <div>
+        <strong>Todos los exámenes son presenciales · Podés rendir en tu propia computadora (con OBS)</strong>
+        <p>
+          Rendirás en el aula con tu propia notebook (o en una PC de la facultad), grabando pantalla completa en
+          <strong>OBS Studio</strong>. Al ser una asignatura de <strong>1.º Año</strong>, rige política estricta de
+          <strong>0% Internet y 0% IA</strong> (prohibido cualquier chat, agente o autocompletado <em>inline</em>).
+        </p>
+        <details class="clean-details">
+          <summary class="clean-toggle">
+            <span class="toggle-closed">Ver protocolo OBS, privacidad (Ley 25.326) y reglas de Examen Final Regular/Libre</span>
+            <span class="toggle-open">Ocultar protocolo y finales</span>
+            <svg class="toggle-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </summary>
+          <div class="clean-expand-body">
+            <ul class="privacy-rules">
+              <li><strong>Privacidad (Ley 25.326):</strong> <strong>no se graba webcam ni micrófono</strong>; cerrá previamente mensajería, correo o pestañas personales.</li>
+              <li><strong>Custodia y entrega:</strong> el video se entrega <strong>el mismo día del examen</strong>, es supervisado solo por docentes de la cátedra y se elimina al cierre del ciclo lectivo.</li>
+              <li><strong>Entorno permitido:</strong> únicamente <strong>PSeInt</strong> (M1–M2) o <strong>CLion</strong> (M3–M4) y calculadora del sistema. Cero internet, cero IA y cero apuntes.</li>
+              <li><strong>Examen Final Regular / Libre:</strong> instancia práctica en CLion (C++ con Arreglos de Registros / ABM; <strong>70%</strong> mínimo en modalidad Libre) + instancia teórica oral presencial.</li>
+            </ul>
+            <span class="fraud-warning">
+              Atención: no entregar la grabación en el día equivale a Ausente; manipular el video o usar internet/IA implica calificación 0 y las sanciones reglamentarias vigentes.
+            </span>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const codeIn = document.getElementById('th-code') as HTMLInputElement | null;
+  const writtenIn = document.getElementById('th-written') as HTMLInputElement | null;
+
+  function updateThresholdAyP() {
+    if (!codeIn || !writtenIn) return;
+    const c = Number(codeIn.value);
+    const w = Number(writtenIn.value);
+
+    document.getElementById('th-code-val')!.textContent = String(c);
+    document.getElementById('th-written-val')!.textContent = String(w);
+
+    const unlocked = c >= 35;
+    const total = unlocked ? c + w : c;
+
+    const totalEl = document.getElementById('th-total')!;
+    const badgeEl = document.getElementById('th-badge')!;
+    const noteEl = document.getElementById('th-note')!;
+
+    totalEl.textContent = `${total} / 100`;
+
+    if (!unlocked) {
+      badgeEl.textContent = 'Escrita Bloqueada (< 35 pts en código) · Desaprobado';
+      badgeEl.className = 'status-tag danger';
+      noteEl.textContent = `Aunque sumes ${w} pts en la parte escrita, necesitás al menos 35/70 en el código.`;
+    } else if (total >= 85) {
+      badgeEl.textContent = 'Escrita Desbloqueada · Nivel Promoción (≥ 85 · Nota ≥ 8)';
+      badgeEl.className = 'status-tag ok';
+      noteEl.textContent = 'Superaste la llave de código y alcanzaste el umbral de Promoción Directa.';
+    } else if (total >= 60) {
+      badgeEl.textContent = 'Escrita Desbloqueada · Aprobado Regular (60–84 · Nota 4–7)';
+      badgeEl.className = 'status-tag warn';
+      noteEl.textContent = 'Parcial aprobado para regularizar (para nivel Promoción necesitás ≥ 85 pts).';
+    } else {
+      badgeEl.textContent = 'Escrita Desbloqueada · Insuficiente (< 60 pts)';
+      badgeEl.className = 'status-tag danger';
+      noteEl.textContent = 'Habilitaste la parte escrita, pero la suma total no alcanza los 60 pts mínimos.';
+    }
+  }
+
+  codeIn?.addEventListener('input', updateThresholdAyP);
+  writtenIn?.addEventListener('input', updateThresholdAyP);
+  updateThresholdAyP();
+</script>
+
+<style>
+  .exams-top-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+    gap: 1.5rem;
+    margin-block-end: 1.75rem;
+  }
+
+  .card h3 {
+    margin: 0 0 0.85rem;
+    color: var(--ucse-navy-950);
+    font-size: 1.2rem;
+  }
+
+  .weight-bar {
+    display: flex;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-block-end: 1rem;
+  }
+
+  .weight-bar span {
+    padding: 0.45rem 0.5rem;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .exam-dates-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.55rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  .exam-dates-list li {
+    padding: 0.48rem 0.7rem;
+    background: var(--bg-page);
+    border-radius: 0.4rem;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .exam-dates-list li.recup {
+    background: var(--ucse-sky-50);
+  }
+
+  .th-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .th-desc {
+    margin: 0 0 1rem;
+    font-size: 0.89rem;
+    color: var(--text-secondary);
+  }
+
+  .th-sliders {
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  .th-sliders label {
+    display: grid;
+    gap: 0.25rem;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+
+  .th-sliders input[type='range'] {
+    inline-size: 100%;
+    accent-color: var(--ucse-navy-900);
+  }
+
+  .th-result {
+    margin-block-start: 1.1rem;
+    padding: 1rem;
+    background: var(--bg-page);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .th-result > div > small {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  #th-total {
+    font-family: var(--font-mono);
+    font-size: 1.65rem;
+    color: var(--ucse-navy-950);
+  }
+
+  .status-tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+    margin-block-end: 0.25rem;
+  }
+
+  .status-tag.ok     { background: var(--status-ok-bg); color: var(--status-ok); }
+  .status-tag.warn   { background: var(--status-warn-bg); color: var(--status-warn); }
+  .status-tag.danger { background: var(--status-danger-bg); color: var(--status-danger); }
+
+  .repaso-box {
+    background: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    margin-block-end: 1.5rem;
+  }
+
+  .repaso-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block-end: 1.1rem;
+  }
+
+  .repaso-head h3 {
+    margin: 0 0 0.2rem;
+    color: var(--ucse-navy-950);
+  }
+
+  .repaso-head p {
+    margin: 0;
+    font-size: 0.91rem;
+    color: var(--text-secondary);
+  }
+
+  .repaso-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1rem;
+  }
+
+  .repaso-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 1.1rem;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .repaso-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--ucse-sky-500);
+    box-shadow: var(--shadow-md);
+  }
+
+  .repaso-card strong {
+    color: var(--ucse-navy-950);
+    font-size: 0.96rem;
+  }
+
+  .repaso-card small {
+    color: var(--text-secondary);
+    font-size: 0.81rem;
+  }
+
+  .exam-ref {
+    color: var(--text-muted) !important;
+    font-family: var(--font-mono);
+  }
+
+  .go-arrow {
+    margin-block-start: auto;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--ucse-sky-600);
+  }
+
+  .byod-banner {
+    background: var(--ucse-sky-50);
+    border: 1px solid var(--border-strong);
+    border-inline-start: 4px solid var(--ucse-navy-900);
+    border-radius: var(--radius-md);
+    padding: 1.2rem 1.4rem;
+  }
+
+  .byod-banner > div > strong {
+    display: block;
+    color: var(--ucse-navy-950);
+    font-size: 1rem;
+    margin-block-end: 0.3rem;
+  }
+
+  .byod-banner p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  .privacy-rules {
+    margin: 0.65rem 0 0;
+    padding-inline-start: 1.2rem;
+    display: grid;
+    gap: 0.3rem;
+    font-size: 0.87rem;
+    color: var(--text-secondary);
+  }
+
+  .fraud-warning {
+    display: block;
+    margin-block-start: 0.55rem;
+    font-weight: 700;
+    font-size: 0.87rem;
+    color: var(--status-danger);
+  }
+</style>

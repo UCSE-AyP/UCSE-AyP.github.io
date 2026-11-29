@@ -1,0 +1,1023 @@
+[
+  {
+    "fecha": "23/03",
+    "tema": "Introducción y Ciclo de Vida",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/ayp-intro-y-ciclo-de-vida",
+    "teoria": "Presentación de la materia, condiciones de cursado y protocolo de exámenes. Arquitectura de Von Neumann, hardware, software y sistemas operativos. El ciclo de vida del software: análisis, diseño, codificación, pruebas y mantenimiento.",
+    "actividad": "Cuestionario diagnóstico de Estilos de Aprendizaje (Felder y Silverman). Debate grupal sobre un problema real (organizar un kiosco) identificando cada etapa del ciclo de vida.",
+    "subtemas": [
+      "Introducción y Ciclo de Vida",
+      "Bienvenidos a Algoritmos y Programación!",
+      "Equipo Docente",
+      "Condiciones de Cursado y Aprobación",
+      "Cronograma de Evaluaciones Parciales:",
+      "Protocolo de Exámenes Prácticos (Grabación con OBS)",
+      "Dinámica de Trabajo y Estilos de Aprendizaje",
+      "Un poco de historia y ¿Qué es una computadora?",
+      "Video - Historia de las computadoras",
+      "Cómo funciona una computadora",
+      "Dispositivos de entrada, salida y mixtos",
+      "Arquitectura de Von Neumann",
+      "Procesamiento de Datos en la Computadora",
+      "Procesamiento de Datos en una Computadora"
+    ]
+  },
+  {
+    "fecha": "25/03",
+    "tema": "Jueves Santo",
+    "urlClase": null,
+    "teoria": "",
+    "actividad": "",
+    "subtemas": []
+  },
+  {
+    "fecha": "30/03",
+    "tema": "Resolución de Problemas y Algoritmos",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/ayp-resolucion-de-problemas/",
+    "teoria": "Clasificación de problemas (estructurados/heurísticos; evaluación/decisión). Modelo Entrada-Proceso-Salida. Concepto de algoritmo: características, propiedades (precisión, finitud, determinismo, efectividad) y eficiencia básica (tiempo y espacio). Pensamiento computacional.",
+    "actividad": "Trabajo Práctico 1: Pensamiento Algorítmico y Secuencialidad. Redacción de algoritmos cotidianos en papel y desafíos visuales de lógica sin sintaxis (Blockly Games, LightBot).",
+    "subtemas": [
+      "Resolución de Problemas y Algoritmos",
+      "Resolución de Problemas por Computadora",
+      "Análisis del Problema",
+      "Clasificación y Eficiencia",
+      "Utilización de un \"Modelo de Solución\"",
+      "Ejemplos",
+      "Ejercitemos Modelos de Solución",
+      "Diseño de Algoritmos",
+      "Origen del Término",
+      "Definición de Algoritmo",
+      "Características de un Algoritmo",
+      "Abstracción en el Diseño",
+      "Pensamiento Computacional",
+      "Ejercitación de lógica con pasos del origami"
+    ]
+  },
+  {
+    "fecha": "01/04",
+    "tema": "Lógica, Diagramas y Herramientas",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/ayp-representacion-y-herram",
+    "teoria": "Representación de algoritmos: Diagramas de Flujo (estándar ANSI), Bandas de Responsabilidad y Pseudocódigo. Lenguajes y compilación/interpretación. Instalación de PSeInt, perfil estricto de la cátedra y comando Escribir (Salida).",
+    "actividad": "Transcribir algoritmos a diagramas de flujo y bandas de responsabilidad. Replicar el primer \"Hola Mundo\" analizando paso a paso la estructura del programa en PSeInt.",
+    "subtemas": [
+      "Representación y Herramientas",
+      "Recordando la definición de Algoritmo",
+      "Representación de Algoritmos",
+      "Diagramas de Flujo",
+      "Bandas de Responsabilidad (Sistemas Interactivos)",
+      "Separar procesos",
+      "Actividades",
+      "La Importancia de la Programación",
+      "Lenguajes de Programación",
+      "Niveles de Abstracción en Lenguajes",
+      "¿Cómo nos comunicamos con la máquina?",
+      "El Pseudo Código",
+      "Diseño del Programa",
+      "Especificaciones de un programa"
+    ]
+  },
+  {
+    "fecha": "06/04",
+    "tema": "Variables e Interacción (E/S)",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/ayp-datos-y-variables",
+    "teoria": "Concepto de memoria, variables y constantes. Convención camelCase y tipos elementales (entero, real, carácter, lógico). Declaración, asignación e instrucción Leer (Entrada).",
+    "actividad": "Trabajo Práctico 2: Creación de programas interactivos simples pidiendo datos al usuario y mostrándolos en pantalla (ej. pedir nombre y edad).",
+    "subtemas": [
+      "Variables e Interacción (E/S)",
+      "El Concepto de Memoria y Variable",
+      "Declaración de Variables",
+      "Declaración Múltiple: Ahorrando líneas de código",
+      "Configuración adicional:",
+      "El Arte de Nombrar: La convención camelCase",
+      "Desafío A: Bautizando el Carnaval",
+      "La Operación de Asignación Formal (El símbolo =)",
+      "Concepto de Constantes: Los cajones con candado",
+      "Tipos de Datos Elementales en PSeInt",
+      "Reglas Clave para Usar Tipos de Datos en PSeInt",
+      "Eligiendo el \"Envase\" Correcto: Tipos de Datos",
+      "Desafío B: El Detective de Datos",
+      "Salida de Datos: La instrucción Escribir"
+    ]
+  },
+  {
+    "fecha": "08/04",
+    "tema": "Operadores y Expresiones I: Cálculos y Funciones",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/ayp-operadores-y-expresiones-1",
+    "teoria": "Operadores aritméticos, jerarquía de operaciones y linealización de expresiones. Funciones matemáticas en PSeInt: RC, TRUNC, REDON y MOD. La constante PI.",
+    "actividad": "Quizizz con problemas comunes en el TP1. Desafíos de conversión a expresiones lineales y uso de operadores aritméticos y MOD.",
+    "subtemas": [
+      "Operadores y Expresiones I: Cálculos y Funciones",
+      "Introducción",
+      "Expresiones y Operadores",
+      "La Caja de Herramientas Matemáticas (Funciones Internas)",
+      "La Jerarquía de Operadores (El orden importa)",
+      "La Jerarquía y los Errores Invisible",
+      "Del Papel a la Computadora",
+      "Desafios de conversión a expresiones lineales:",
+      "E jemplo de Problema Analógico: Calculando el costo del asado",
+      "E jemplo de Problema Analógico: Viajes en compartido",
+      "Desafío s para resolver en clase:",
+      "Desafío 1: Renovación en la Plaza Belgrano",
+      "Desafío 2: Finanzas del Asado",
+      "Desafío 3: El Viaje a la Quebrada (El poder del MOD)"
+    ]
+  },
+  {
+    "fecha": "13/04",
+    "tema": "Operadores y Expresiones II: Lógica y Comparación",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/ayp-operadores-y-expresiones-2",
+    "teoria": "Operadores relacionales. Introducción a la lógica booleana: operadores Y, O y NO. Construcción y evaluación de expresiones lógicas complejas.",
+    "actividad": "Trabajo Práctico 3: Uso de operadores",
+    "subtemas": [
+      "Operadores y Expresiones II: Lógica y Comparación",
+      "Introducción",
+      "Expresiones y Operadores",
+      "El Poder de Comparar: Operadores Relacionales",
+      "E jemplo de Problema Analógico: E l Sánguche de Milanesa",
+      "Algoritmo Comprador_Sanguche",
+      "Desafíos Prácticos (Lógica Booleana Pura)",
+      "Combinando Condiciones: Los Operadores Lógicos",
+      "Desafíos Prácticos con operadores lógicos",
+      "Desafío 4 : Beca Universitaria",
+      "Desafío 5 : Promoción en la Sanguchería",
+      "Desafío 6 : Incubadora del Hospital (Combinación Múltiple)",
+      "El Jefe Final: Integrando los Tres Mundos",
+      "E jemplo de Problema Analógico: Sacar un Crédito en el Banco"
+    ]
+  },
+  {
+    "fecha": "15/04",
+    "tema": "Paradigma Modular",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/ayp-paradigma-modular",
+    "teoria": "Concepto de programación modular y diseño descendente (Top-Down). Resolución mediante partición (\"divide y vencerás\").",
+    "actividad": "Ejercicio de abstracción. Tomar un problema grande (ej. sistema de cobro) y diagramar en la pizarra en qué submódulos se dividiría.",
+    "subtemas": [
+      "Paradigma Modular - El arte de \"Divide y Vencerás\"",
+      "Introducción",
+      "¿Qué es la Programación Modular?",
+      "Problema Analógico: Organizando el Asado",
+      "Problema Analógico: Organizando la preparación de Empanadas",
+      "Evolucionando nuestros Diagramas: De la Secuencia al Módulo",
+      "Diagramas Modulares",
+      "Ejemplo Modelo: La Sanguchería en la Vieja Terminal",
+      "El Diseño Top-Down (El Plano General)",
+      "Llevando la Pizarra a la Nube: Herramientas Digitales",
+      "Desafíos Prácticos: Entrenando el Diseño Top-Down",
+      "Desafío 1: El Cajero Automático en la Terminal Vieja.",
+      "Desafío 2: Sistema de Remisería Interjurisdiccional.",
+      "Desafío 3: El Kiosco de la Facultad."
+    ]
+  },
+  {
+    "fecha": "20/04",
+    "tema": "Modularización I: Procedimientos y Modulos de Salida",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/ayp-modularizacion-1",
+    "teoria": "Concepto de \"Dividir y Vencerás\". Sintaxis de Subprocesos en PSeInt. Aislamiento de tareas de salida. Pasaje de parámetros por valor (la copia). Ámbito de variables locales.",
+    "actividad": "Parte A: Modulos de Salida",
+    "subtemas": [
+      "Modularización I: Procedimientos y Salida",
+      "Introducción",
+      "🗺️ Nuestra Hoja de Ruta Modular",
+      "🛠️ ¿Qué es un Procedimiento?",
+      "📏 Reglas de Etiqueta: PascalCase vs camelCase",
+      "Dándole Dinamismo: Parámetros y Argumentos",
+      "La Regla de Oro: \"Lo que pasa en el módulo, se queda en el módulo\"",
+      "🏗️ El Rol del \"Líder de Proyecto\" (PM)",
+      "El Sistema de ejemplo de la Sanguchería",
+      "🎯 Salida Esperada:",
+      "🚨 El Error Común: \"Hardcodear\" y los Magic Numbers",
+      "🛑 ¿Qué son los \"Magic Numbers\" (Números Mágicos)?",
+      "✅ La Resolución Correcta (Usando Parámetros)",
+      "Desafíos Prácticos: Entrenando el Diseño Top-Down"
+    ]
+  },
+  {
+    "fecha": "22/04",
+    "tema": "Modularización II: Funciones y Modulos de Proceso",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/ayp-modularizacion-2",
+    "teoria": "El concepto matemático de Función. Valor de retorno. Diferencia entre Procedimiento y Función. Módulos de cálculo. Encadenamiento de funciones en expresiones.",
+    "actividad": "Parte B: Modulos de Proceso",
+    "subtemas": [
+      "Modularización II: Funciones y Proceso",
+      "Introducción",
+      "¿Qué es una Función (Módulo de Proceso)?",
+      "La Sintaxis Estricta",
+      "Ejemplo de Funciones:",
+      "Las dos reglas de oro de las funciones",
+      "La Regla del Retorno Único",
+      "El Problema Clásico: El Alambrado y el Césped del Club",
+      "Situaciones Conflictivas: Los \"Errores de Novato\" con Funciones",
+      "❌ Conflicto 1: \"La Mochila Vacía\" (Variable de retorno sin asignar)",
+      "❌ Conflicto 2: \"El Teléfono Descompuesto\" (El orden de los argumentos)",
+      "❌ Conflicto 3: \"La Amnesia del Obrero\" (Variables locales no definidas)",
+      "Desafíos Prácticos: Conectando el Cerebro",
+      "🏧 Desafío 1: El Cajero Automático en la Terminal Vieja"
+    ]
+  },
+  {
+    "fecha": "27/04",
+    "tema": "Modularización III: Referencia y Modulos de Entrada",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/ayp-modularizacion-3",
+    "teoria": "Limitaciones de la función (un solo retorno). Concepto de dirección de memoria. Pasaje de parámetros por referencia. Módulos de entrada de datos (carga de variables).",
+    "actividad": "Parte C: Modulos de Entrada Trabajo Práctico 4: Integración de los Modulos anteriores Partes A,B,C",
+    "subtemas": [
+      "Modularización III: Referencia y Entrada",
+      "Introducción",
+      "Ejemplo de Problema analógico:",
+      "Desarrollo Teórico: El Flujo Modular Paso a Paso",
+      "Desafíos Prácticos: Entrenando el Diseño Top-Down",
+      "🏧 Desafío 1: El Cajero Automático en la Terminal Vieja",
+      "Código Incompleto (Entregado por el TL):",
+      "🚖 Desafío 2: Sistema de Remisería Interjurisdiccional",
+      "📚 Desafío 3: El Kiosco de la Facultad (¡Multi-Carga!)",
+      "🎨 Desafío 4: Pintando el Mural para el Carnaval",
+      "🥩 Desafío 5: Calculadora para el Asado del Fin de Semana",
+      "💼 Desafío 6: Liquidación del Sueldo Básico Comercial",
+      "🌵 Desafío 7: Tiempo de Viaje a la Quebrada",
+      "🍿 Desafío 8: La Fila del Cine Alfa"
+    ]
+  },
+  {
+    "fecha": "29/04",
+    "tema": "Trazabilidad y Debugging: El Arte de Encontrar el Error",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/ayp-trazabilidad-y-debugging",
+    "teoria": "Prueba de escritorio (traza de algoritmos). Tipos de errores. Importancia de la depuración manual.",
+    "actividad": "Ejercicios de depuración de diferentes errores incrustados en el código",
+    "subtemas": [
+      "Trazabilidad y Debugging: El Arte de Encontrar el Error",
+      "Introducción",
+      "Introducción a Errores",
+      "Analogía de tipos de errores",
+      "Los Errores en PSeInt",
+      "Herramientas del Entorno: El Asistente de Errores en PSeInt",
+      "Trazabilidad y Tipos de Errores: Más allá de la división por cero",
+      "Demo: La casa de cambio",
+      "1. Resolución Original Monolítico:",
+      "Transcripción y Modularización del Desafío",
+      "🕵️‍♂️ Misión: Rescatar el \"Cajero Definitivo\"",
+      "Desafíos Prácticos: El Arte de Encontrar el Error",
+      "🕵️‍♂️ Desafío 1: El Reloj Galáctico (Conversión de Tiempo)",
+      "Código Base"
+    ]
+  },
+  {
+    "fecha": "04/05",
+    "tema": "Condicionales Básicos: Alternativa Simple",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/ayp-condicionales-basicos-1",
+    "teoria": "Concepto de control de flujo. Alternativa simple (Si-Entonces).",
+    "actividad": "Ejercicios iniciales de control de flujo. Evaluar condiciones únicas y ejecutar acciones solo si se cumple la premisa (ej. aplicar un descuento si el monto de compra supera X valor).",
+    "subtemas": [
+      "Condicionales Básicos: Alternativa Simple",
+      "Introducción",
+      "🎬 Introducción al Condicionales Simples",
+      "Desafios de condicionales simples:",
+      "🎓 Desafío 1: Gestión de \"Ritmo\" Universitario (Filtro de Formato)",
+      "Código Base",
+      "⚔️ Desafío 2: Torneo de Esports (Compensación por Lag)",
+      "📦 Desafío 3: Kiosco Inteligente (Alerta de Reposición)",
+      "⚡ Desafío 4: Facturación Eléctrica (Recargo por Excedente)",
+      "⚽ Desafío 5: Alquiler de Canchas Sintéticas (Promo Nocturna)",
+      "🛡️ Desafío 6: Sistema de Becas (Bonus por Excelencia)",
+      "🚗 Desafío 7: Peaje de Autopista (Descuento TelePASE)",
+      "🐲 Desafío 8: Motor RPG (Multiplicador de Experiencia)"
+    ]
+  },
+  {
+    "fecha": "06/05",
+    "tema": "Condicionales Básicos: Alternativa Doble",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/ayp-condicionales-basicos-2",
+    "teoria": "Alternativa doble (Si-Entonces-Sino). Diferencia entre caminos de ejecución mutuamente excluyentes.",
+    "actividad": "Ejercicios de validación básica creando funciones que retornen valores lógicos (ej. una función EsMayor(edad) o EsPar(numero)), manejando explícitamente el caso verdadero y el falso.",
+    "subtemas": [
+      "Condicionales Básicos: Alternativa Doble",
+      "Introducción",
+      "Si - Sino en PSeInt",
+      "ESTRUCTURAS DE SELECCION SIMPLE (SI-ENTONCES)",
+      "ESTRUCTURA DE SELECCION DOBLE. (SI-ENTONCES- SINO)",
+      "Anatomía de la Exclusión Mutua",
+      "La Simbiosis entre el Condicional y la Modularidad (Funciones Lógicas)",
+      "Problema Analógico: Decisiones Cotidianas en nuestra Provincia",
+      "Escenario A: La Fila del BEGU en la Terminal de Ómnibus de Jujuy",
+      "Resolución en PSeInt",
+      "Escenario B: El Cajero Automático en la Calle Belgrano",
+      "Desafios de condicionales dobles:",
+      "Ejercicio 1: Asignación en el Sistema TurniMed Municipal",
+      "Código Base"
+    ]
+  },
+  {
+    "fecha": "11/05",
+    "tema": "Anidamiento de Estructuras",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/ayp-anidamiento-de-estructuras",
+    "teoria": "Condicionales anidados (estructuras de selección compuestas). Complejidad ciclomática básica y lectura de código.",
+    "actividad": "Trabajo Práctico 5: Anidamiento de estructuras condicionales y decisiones jerárquicas en PSeInt (desafíos grupales).",
+    "subtemas": [
+      "Anidamiento de Estructuras",
+      "La Profundidad del Pensamiento Computacional",
+      "ESTRUCTURA DE SELECCION COMPUESTAS",
+      "Algoritmo",
+      "Algoritmo Modularizado",
+      "Buenas prácticas lógicas: ¡Piensa en positivo!",
+      "Desafío rápido para pensar",
+      "Solución",
+      "La Arquitectura del Anidamiento Condicional",
+      "Forma correcta e incorrecta de estructurar anidaciones",
+      "Demo : Cantidad Mayor",
+      "Pseudocódigo",
+      "El límite de la primera solución",
+      "El salto a la segunda solución: Pensamiento Atómico"
+    ]
+  },
+  {
+    "fecha": "13/05",
+    "tema": "Condicionales Múltiples",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/ayp-condicionales-multiples",
+    "teoria": "Alternativa múltiple (Según-Hacer y cláusula De Otro Modo). Casos de uso y optimización de código frente a múltiples Si encadenados.",
+    "actividad": "Desafíos grupales de selección múltiple y resolución de problemas con múltiples restricciones en PSeInt.",
+    "subtemas": [
+      "Condicionales Múltiples",
+      "Introducción",
+      "ESTRUCTURA SELECTIVA MULTIPLE (SEGÚN)",
+      "Sintaxis de la estructura Segun en PSeInt",
+      "Demo: Selector de día de la semana",
+      "Desafios grupales:",
+      "Desafío 1 : Enrutador de Pacientes \"TurniMed Municipal\"",
+      "Desafío 2 : Análisis de Grimorios Mágicos (Frieren)",
+      "Desafío 3 : Registro de Niveles de Héroes",
+      "Desafío 4 : Protocolo de Respuesta Jujutsu",
+      "Desafío 5 : Roles en el Thousand Sunny (One Piece)",
+      "Desafío 6 : Módulo de Caja \"TurniMed Municipal\"",
+      "Desafío 7 : Simulador de Combate (Frieren)",
+      "Desafío 8 : Operativo \"Los Simuladores\""
+    ]
+  },
+  {
+    "fecha": "18/05",
+    "tema": "Dinámica de Subprogramas Integrados",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/ayp-dinamica-subprogramas",
+    "teoria": "Integración del ecosistema de módulos (módulos de entrada por referencia, funciones de proceso por valor y módulos de salida) sobre lógica condicional sin bucles.",
+    "actividad": "Desafíos grupales colaborativos: implementación de funciones de cálculo y decisión sobre un algoritmo principal y módulo de salida provistos.",
+    "subtemas": [
+      "Dinámica de Subprogramas Integrados",
+      "Introducción",
+      "El Ecosistema de Módulos",
+      "Desafios grupales:",
+      "Desafío 1: Calculadora de Envíos de Paquetería",
+      "Módulos a resolver por el equipo:",
+      "Desafío 2 : Sistema de Peaje Automático Inteligente",
+      "Desafío 3 : Tienda de Videojuegos (Sistema de Descuentos en Cascada)",
+      "Desafío 4 : Sistema de Venta de Entradas de Cine",
+      "Desafío 5 : Sistema de Gestión de Biblioteca (Multas por retraso)",
+      "Desafío 6 : Sistema de Bonificaciones para Empleados",
+      "Desafío 7 : Sistema de Reservas de Hotel",
+      "Desafío 8 : Calculadora de Calificaciones Universitarias"
+    ]
+  },
+  {
+    "fecha": "20/05",
+    "tema": "Simulacro Primer Parcial",
+    "urlClase": "https://ucse-ayp.github.io/1er-simulacro/",
+    "teoria": "Simulacro de parcial en PSeInt. Un problema integrador que requiera variables, operadores, estructuras secuenciales y funciones.",
+    "actividad": "",
+    "subtemas": []
+  },
+  {
+    "fecha": "25/05",
+    "tema": "Día de la Revolución de Mayo",
+    "urlClase": null,
+    "teoria": "",
+    "actividad": "",
+    "subtemas": []
+  },
+  {
+    "fecha": "27/05",
+    "tema": "PRIMER PARCIAL",
+    "urlClase": null,
+    "teoria": "Evaluación individual en máquina abarcando de la Unidad I a la IV.",
+    "actividad": "",
+    "subtemas": []
+  },
+  {
+    "fecha": "01/06",
+    "tema": "Introducción a Ciclos y Bucle Mientras",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/ayp-ciclo-mientras",
+    "teoria": "Concepto de iteración. Estructura Mientras (While). Condición de corte.",
+    "actividad": "Ejercicios de validación de entrada (ej. pedir una contraseña hasta que sea la correcta).",
+    "subtemas": [
+      "Introducción a Ciclos y Bucle Mientras",
+      "Introducción",
+      "Desarrollo Teórico (El \"Qué\" y el \"Por qué\")",
+      "El Bucle \"Mientras\" (While) en PSeInt",
+      "🛠️ Actividad de fijación (¡A sus teclados!)",
+      "Variables Contadoras: Nuestro Reloj Interno",
+      "🛠️ Actividad de fijación (¡A programar!)",
+      "Llevando todo a la Práctica",
+      "Ejemplo analógico",
+      "Desafios Grupales",
+      "🍖 Desafío 1: One Piece (El banquete infinito de Luffy)",
+      "Algoritmo Base:",
+      "🚗 Desafío 2: Rocket League (Turbo estancado)",
+      "🤞 Desafío 3 : Jujutsu Kaisen (Expansión de Dominio)"
+    ]
+  },
+  {
+    "fecha": "03/06",
+    "tema": "Bucle Para, Contadores, maximos y minimos",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/ayp-ciclo-para",
+    "teoria": "Estructura Para (For) con límites estáticos y dinámicos. Conceptos de contadores y búsqueda de máximos y mínimos (con primer elemento).",
+    "actividad": "Desafíos grupales en PSeInt aplicando ciclos Para, contadores y determinación de máximos y mínimos.",
+    "subtemas": [
+      "El Bucle Para, Contadores y la Búsqueda de Máximos y Mínimos",
+      "Introducción",
+      "Desarrollo Teórico (El \"Qué\" y el \"Por qué\")",
+      "¡De la teoría a la acción! 🛠️",
+      "Algoritmo Modularizado :",
+      "Bucle para con limites dinamicos",
+      "Algoritmo Modularizado:",
+      "¡El Rey de la Colina! 👑 (Buscando Máximos y Mínimos)",
+      "Desafios Grupales",
+      "⚔️ Desafío 1: El límite estático",
+      "Algoritmo Base:",
+      "🎒 Desafío 2: El límite dinámico",
+      "🛡️ Desafío 3: Cálculo de Máximos",
+      "❄️ Desafío 4: Cálculo de Mínimos"
+    ]
+  },
+  {
+    "fecha": "08/06",
+    "tema": "Acumuladores y Banderas",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/ayp-acumuladores-y-banderas",
+    "teoria": "Acumuladores (sumatorias y productorias/factoriales), promedios, ciclos por bandera, valores centinela y máximos/mínimos con bandera.",
+    "actividad": "Trabajo Práctico 6: Ciclos. Acumuladores, promedios, banderas y valores centinela en PSeInt.",
+    "subtemas": [
+      "Acumuladores y Banderas",
+      "Introducción",
+      "Desarrollo Teórico (El \"Qué\" y el \"Por qué\")",
+      "¡El arte de recolectar! 🎒 (Contadores vs. Acumuladores)",
+      "Algoritmo con Arquitectura Modular :",
+      "¡El siguiente nivel del acumulador: El Promedio! 📊",
+      "Algoritmo con Arquitectura Modular:",
+      "Productorias y Factoriales",
+      "Ciclos por Bandera y Centinelas",
+      "Banderas + Búsqueda de Mínimos",
+      "El Problema Analógico",
+      "Desafios Grupales",
+      "🐉 Desafío 1: Dragon Ball Z (La Genkidama)",
+      "Algoritmo Base:"
+    ]
+  },
+  {
+    "fecha": "10/06",
+    "tema": "Recuperatorio PRIMER PARCIAL",
+    "urlClase": null,
+    "teoria": "Instancia de recuperación y revisión de errores comunes del Primer Parcial.",
+    "actividad": "",
+    "subtemas": []
+  },
+  {
+    "fecha": "15/06",
+    "tema": "Bucle Repetir-Mientras y Validación de Entradas",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/ayp-repetir-mientras",
+    "teoria": "Estructura Repetir-Mientras Que (Do-While). Diferencias fundamentales con el Mientras (evaluación post-condición). Validación defensiva de entradas.",
+    "actividad": "Desafíos grupales en PSeInt con validación robusta de rangos y entradas mediante Repetir-Mientras Que.",
+    "subtemas": [
+      "Bucle Repetir-Mientras y Validación de Entradas",
+      "Introducción",
+      "Desarrollo Teórico (El \"Qué\" y el \"Por qué\")",
+      "REPETIR-MIENTRAS (DO-WHILE) en PSeInt",
+      "TRUCAZO de PSeInt: Predefinir las entradas",
+      "Ejercitando el REPETIR-MIENTRAS en PSeInt",
+      "VALIDACION DE ENTRADAS en PSeInt",
+      "Código Modularizado",
+      "El Problema Analógico",
+      "Desafios Grupales",
+      "Algoritmo Base 01:",
+      "Algoritmo Base 02:",
+      "Algoritmo Base 03:",
+      "Algoritmo Base 04:"
+    ]
+  },
+  {
+    "fecha": "17/06",
+    "tema": "Selección de Ciclos",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/ayp-seleccion-de-ciclos/",
+    "teoria": "Análisis y comparación: ¿Cuándo elegir un Para, un Mientras o un Repetir-Mientras Que? Criterios de selección e introducción a bucles anidados.",
+    "actividad": "Desafíos grupales de selección y combinación de estructuras repetitivas según la naturaleza del problema.",
+    "subtemas": [
+      "Selección de Ciclos",
+      "Introducción",
+      "Desarrollo Teórico: ¿Cuál elijo y cómo los combino?",
+      "El Problema Analógico",
+      "Desafios Grupales",
+      "Algoritmo Base 01 :",
+      "Algoritmo Base 02 :",
+      "Algoritmo Base 03 :",
+      "Algoritmo Base 04 :",
+      "Algoritmo Base 05 :",
+      "Algoritmo Base 06 :",
+      "Algoritmo Base 07 :",
+      "Algoritmo Base 08 :",
+      "Algoritmo Base 09 :"
+    ]
+  },
+  {
+    "fecha": "22/06",
+    "tema": "Repaso General: Cacería de Bugs",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/ayp-caceria-de-bugs-en-ciclos",
+    "teoria": "Repaso integrador de Unidades I a la V. Ejercicios de depuración enfocados en errores lógicos comunes en ciclos y condicionales.",
+    "actividad": "Práctica de Debugging en PSeInt.",
+    "subtemas": [
+      "Repaso General: Cacería de Bugs",
+      "Introducción",
+      "Desarrollo Teórico: El \"Qué\" y el \"Por qué\" de la Depuración",
+      "El Problema Analógico",
+      "Desafios Grupales",
+      "Algoritmo Base 01 :",
+      "Algoritmo Base 02 :",
+      "Algoritmo Base 03 :",
+      "Algoritmo Base 04 :",
+      "Algoritmo Base 05 :",
+      "Algoritmo Base 06 :",
+      "Algoritmo Base 07 :",
+      "Algoritmo Base 08 :",
+      "Algoritmo Base 09 :"
+    ]
+  },
+  {
+    "fecha": "24/06",
+    "tema": "Multiples funcionalidades con Menu",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/ayp-menues",
+    "teoria": "Combinación de funcionalidades mediante menús interactivos (\"Tríada del Menú\": Repetir-Mientras Que, Según y modularización).",
+    "actividad": "Trabajo Práctico 7: Integrador PSeInt. Sistemas interactivos con menús modulares, validaciones, ciclos y funciones.",
+    "subtemas": [
+      "Multiples funcionalidades con Menu",
+      "Introducción",
+      "Desarrollo Teórico: La Tríada del Menú Perfecto",
+      "El Problema Analógico: El Cajero Automático Relámpago",
+      "Implementación Definitiva en PSeInt",
+      "Tienda del Aventurero🛡️",
+      "Desafios Grupales",
+      "Algoritmo Base 01 :",
+      "Algoritmo Base 0 2 :",
+      "Algoritmo Base 0 3 :",
+      "Algoritmo Base 0 4 :",
+      "Algoritmo Base 0 5 :",
+      "Algoritmo Base 0 6 :",
+      "Algoritmo Base 0 7 :"
+    ]
+  },
+  {
+    "fecha": "29/06",
+    "tema": "Simulacro Segundo Parcial",
+    "urlClase": "https://ucse-ayp.github.io/2do-simulacro/",
+    "teoria": "Simulacro del segundo parcial. Resolución guiada en PSeInt de un problema complejo.",
+    "actividad": "",
+    "subtemas": []
+  },
+  {
+    "fecha": "01/07",
+    "tema": "SEGUNDO PARCIAL",
+    "urlClase": null,
+    "teoria": "Evaluación individual enfocada en el uso correcto de ciclos, condicionales y modularidad.",
+    "actividad": "",
+    "subtemas": []
+  },
+  {
+    "fecha": "06/07",
+    "tema": "Receso de invierno",
+    "urlClase": null,
+    "teoria": "",
+    "actividad": "",
+    "subtemas": []
+  },
+  {
+    "fecha": "08/07",
+    "tema": "",
+    "urlClase": null,
+    "teoria": "",
+    "actividad": "",
+    "subtemas": []
+  },
+  {
+    "fecha": "13/07",
+    "tema": "",
+    "urlClase": null,
+    "teoria": "",
+    "actividad": "",
+    "subtemas": []
+  },
+  {
+    "fecha": "15/07",
+    "tema": "",
+    "urlClase": null,
+    "teoria": "",
+    "actividad": "",
+    "subtemas": []
+  },
+  {
+    "fecha": "20/07",
+    "tema": "",
+    "urlClase": null,
+    "teoria": "",
+    "actividad": "",
+    "subtemas": []
+  },
+  {
+    "fecha": "22/07",
+    "tema": "",
+    "urlClase": null,
+    "teoria": "",
+    "actividad": "",
+    "subtemas": []
+  },
+  {
+    "fecha": "27/07",
+    "tema": "",
+    "urlClase": null,
+    "teoria": "",
+    "actividad": "",
+    "subtemas": []
+  },
+  {
+    "fecha": "29/07",
+    "tema": "",
+    "urlClase": null,
+    "teoria": "",
+    "actividad": "",
+    "subtemas": []
+  },
+  {
+    "fecha": "03/08",
+    "tema": "RECUPERATORIO ELIMINATORIO ( primer y/o segundo parcial).",
+    "urlClase": null,
+    "teoria": "Instancia de recuperación para alumnos que no superaron el 1er o 2do examen.",
+    "actividad": "",
+    "subtemas": []
+  },
+  {
+    "fecha": "05/08",
+    "tema": "Introducción al Lenguaje C++, Tipos de Datos y E/S por Consola, Operadores y Expresiones",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/introduccion-a-cpp",
+    "teoria": "Entorno de trabajo (OneCompiler en clase y CLion como IDE de referencia). Ciclo de desarrollo: edición, compilación, enlazado y ejecución. Elementos léxicos, tipos de datos estándar (incluyendo string), E/S estándar (cin, cout, getline y limpieza de búfer). Jerarquía de operadores, asignación compuesta, ++/-- y división entera vs. casteo.",
+    "actividad": "Configuración del entorno de trabajo y escritura del primer \"Hola Mundo\" en C++.",
+    "subtemas": [
+      "Introducción al Lenguaje de Programación C++",
+      "Lenguajes de Programación",
+      "Transformación de un algoritmo a un programa ejecutable",
+      "¿Qué es un Lenguaje Compilado? (Como C++)",
+      "Ventajas de ser compilado:",
+      "Estructura de un Programa en C++ 📝",
+      "Puntos clave de la estructura:",
+      "Lectura y Escritura (Entrada y Salida) ⌨️📺",
+      "Lectura (Entrada):",
+      "¿Qué es namespace y por qué using namespace std; ? 🧩",
+      "Tipos de Datos 📊",
+      "Tipos Elementales de Datos",
+      "Variables y Constantes Declarándolas y Usándolas",
+      "Constantes"
+    ]
+  },
+  {
+    "fecha": "10/08",
+    "tema": "Clase Práctica: E/S y Operadores en C++",
+    "urlClase": null,
+    "teoria": "Traducción directa de algoritmos secuenciales de PSeInt a C++ (cin, cout, getline, operadores, módulo y casteo).",
+    "actividad": "",
+    "subtemas": []
+  },
+  {
+    "fecha": "12/08",
+    "tema": "Estructuras Condicionales",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/estructuras-condicionales-cpp",
+    "teoria": "Sintaxis de if, else if, else, switch (break y default) y operador ternario (?:). El peligro del operador de asignación (=) vs. igualdad (==).",
+    "actividad": "Resolución de desafíos algorítmicos con condicionales simples, anidadas y switch por consola.",
+    "subtemas": [
+      "Estructuras Condicionales",
+      "Estructuras condicionales",
+      "La Estructura if (Equivalente al Si-Entonces de PSeInt)",
+      "La Estructura if-else (Equivalente al Si-Entonces-Sino de PSeInt)",
+      "Estructuras if-else if-else (Condicionales anidadas o encadenadas)",
+      "La Estructura switch (Equivalente al Segun de PSeInt)",
+      "Adiciones de C++: El Operador Condicional (Ternario ?: )",
+      "Puntos clave:"
+    ]
+  },
+  {
+    "fecha": "17/08",
+    "tema": "Clase Práctica: Estructuras Condicionales en C++",
+    "urlClase": null,
+    "teoria": "Nueve desafíos algorítmicos de lógica condicional y selección múltiple con defensa grupal en vivo.",
+    "actividad": "",
+    "subtemas": []
+  },
+  {
+    "fecha": "19/08",
+    "tema": "Modularidad en C++",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/modularidad-en-cpp",
+    "teoria": "Declaración (prototipos), definición e invocación. Retorno de valores y el tipo void. Paso por valor vs. paso por referencia (uso de &). Variables locales, globales, parámetros predeterminados y sobrecarga.",
+    "actividad": "Ejercicios clásicos de intercambio de variables (swap) y funciones modulares para demostrar cómo el paso por referencia modifica el valor original en memoria.",
+    "subtemas": [
+      "Modularidad en C++",
+      "Programación Modular",
+      "Estrategia: Divide y conquista",
+      "Complejidad",
+      "Modularización: Justificación",
+      "Ventajas",
+      "Definición de un módulo",
+      "Modo de Comunicación",
+      "Clasificación de parámetros por su forma de envío",
+      "Alcance de las Variables",
+      "Procedimientos :",
+      "Inovación o llamado a un módulo",
+      "Funciones:",
+      "Tipos de valores de retorno"
+    ]
+  },
+  {
+    "fecha": "24/08",
+    "tema": "Trabajo Práctico 8: Modularidad en C++",
+    "urlClase": null,
+    "teoria": "Desafíos algorítmicos modulares en C++ aplicando prototipos, funciones puras, procedimientos void y pasaje por referencia.",
+    "actividad": "",
+    "subtemas": []
+  },
+  {
+    "fecha": "26/08",
+    "tema": "Estructuras Repetitivas y Control",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/bucles-en-cpp",
+    "teoria": "Sintaxis de while, do-while y for. Ámbito de la variable iteradora en el for. Sentencias de transferencia (break, continue) y prevención de bucles infinitos.",
+    "actividad": "Generación de series numéricas, validación robusta de entrada con do-while y uso de break/continue para el control de flujo.",
+    "subtemas": [
+      "Estructuras Repetitivas en C++",
+      "Estructuras Repetitivas (Bucles)",
+      "1. El Bucle while (\"Mientras\" en PSeInt)",
+      "Conceptos clave:",
+      "2. El Bucle do-while (\"Repetir Mientras Que\" de PSeInt)",
+      "3. El Bucle for (\"Para\" de PSeInt)",
+      "Equivalencia directa con PSeInt:",
+      "Adiciones de C++: Control es d e Flujo Dentro de los Bucles",
+      "break (Romper/Interrumpir)",
+      "continue (Continuar con la siguiente iteración)",
+      "Diferencia fundamental: break vs. continue",
+      "La trampa clásica del continue en bucles while :"
+    ]
+  },
+  {
+    "fecha": "31/08",
+    "tema": "Trabajo Práctico 9: Estructuras Repetitivas (Bucles Matemáticos y Científicos en C++)",
+    "urlClase": null,
+    "teoria": "Implementación de series, conjeturas y simulaciones numéricas mediante while, do-while y for en C++.",
+    "actividad": "",
+    "subtemas": []
+  },
+  {
+    "fecha": "02/09",
+    "tema": "Arreglos Unidimensionales",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/arreglos-en-cpp",
+    "teoria": "Estructuras estáticas contiguas. Declaración, inicialización (y basura en el Stack). Capacidad física vs. tamaño lógico. Cálculo de tamaño con sizeof(). Decaimiento a puntero al pasar arreglos a funciones y protección con const.",
+    "actividad": "Declaración de vectores, carga y muestra mediante bucles for. Funciones modulares con const y tamaño lógico por referencia (&tam).",
+    "subtemas": [
+      "Arreglos Unidimensionales en C++",
+      "Arreglos Unidimensionales (Arrays / Vectores) en C++",
+      "Características fundamentales en C++",
+      "Anatomía de un Arreglo Estático en C++",
+      "Estados de Inicialización en C++: El Peligro de la Basura en Memoria",
+      "El Límite Estático: El Problema de la Rigidez en C++",
+      "Indexación en Base Cero y Aritmética de Punteros",
+      "Tamaño Físico vs. Tamaño Lógico: Gestión de Arreglos Parcialmente Llenos",
+      "Iteración: El Motor de los Arreglos en C++",
+      "Código 1: Declaración, acceso, modificación y recorrido con bucle",
+      "El Espejismo de las Funciones: Paso por Valor vs. Paso de Coordenadas",
+      "Equivalencia Sintáctica en Parámetros: Tres Formas de Decir Exactamente lo Mismo",
+      "La Firma de la Función y sus Contratos: Los Tres Pilares de Diseño",
+      "ARREGLOS Y MODULARIZACION EN C++"
+    ]
+  },
+  {
+    "fecha": "07/09",
+    "tema": "Operaciones Fundamentales sobre Arreglos y Trabajo Práctico 10",
+    "urlClase": null,
+    "teoria": "Recorridos con filtros, búsqueda lineal, modificación, inserción al final e intermedia (Shift Right), eliminación lógica y baja física por compactación (Shift Left).",
+    "actividad": "Trabajo Práctico 10: Arreglos Integradores en C++.",
+    "subtemas": []
+  },
+  {
+    "fecha": "09/09",
+    "tema": "Algoritmos de Búsqueda y de Ordenamiento",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/ayp-busqueda-y-ordenacion/inicio?authuser=2",
+    "teoria": "Primitiva intercambiar (swap). Búsqueda secuencial y búsqueda binaria (dicotómica). Métodos de ordenamiento elemental: Burbuja con bandera, Selección Directa e Inserción Directa. Eficiencia intuitiva entre métodos.",
+    "actividad": "Traza en pizarra y simuladores visuales de búsqueda binaria y ordenamientos básicos sobre arreglos.",
+    "subtemas": [
+      "Algoritmos de Búsqueda y de Ordenamiento",
+      "Introducción",
+      "La Primitiva Esencial: La Función de Intercambio (swap)",
+      "Algoritmos de Búsqueda: Lineal vs. Binaria",
+      "Búsqueda Secuencial (Lineal)",
+      "Búsqueda Binaria (Dicotómica)",
+      "Implementación en C++",
+      "Algoritmos de Ordenamiento Elemental",
+      "Método 1: Ordenamiento Burbuja (Bubble Sort)",
+      "Versión Estándar (Sin optimizar)",
+      "O ptimización con Bandera Booleana ( Early Exit )",
+      "Método 2: Ordenamiento por Selección Directa (Selection Sort)",
+      "Método 3: Ordenamiento por Inserción Directa (Insertion Sort)",
+      "Cuadro Comparativo de Complejidad y Rendimiento"
+    ]
+  },
+  {
+    "fecha": "14/09",
+    "tema": "Trabajo Práctico 11: Algoritmos de Búsqueda y de Ordenamiento",
+    "urlClase": null,
+    "teoria": "Integración en C++ del ciclo Carga, Ordenamiento (Burbuja, Selección, Inserción) y Búsqueda Binaria sobre arreglos unidimensionales.",
+    "actividad": "",
+    "subtemas": []
+  },
+  {
+    "fecha": "16/09",
+    "tema": "Simulacro Tercer Parcial",
+    "urlClase": "https://ucse-ayp.github.io/3er-Simulacro/",
+    "teoria": "Resolución de un problema integrador tipo parcial que incluya menús, funciones, arreglos unidimensionales, búsqueda y ordenamiento.",
+    "actividad": "",
+    "subtemas": []
+  },
+  {
+    "fecha": "21/09",
+    "tema": "TERCER PARCIAL",
+    "urlClase": null,
+    "teoria": "Examen práctico en máquina. Resolución algorítmica con modularización y arreglos.",
+    "actividad": "",
+    "subtemas": []
+  },
+  {
+    "fecha": "23/09",
+    "tema": "Vectores Paralelos y Arreglos Bidimensionales (Matrices)",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/vectores-paralelos-y-matrices",
+    "teoria": "Vectores paralelos e invariante de sincronización. Concepto de matriz, mapeo por filas (Row-Major Order) y paso a funciones. Operaciones específicas: totales por filas, columnas y diagonales (principal y secundaria).",
+    "actividad": "Carga e impresión de matrices con bucles for anidados en formato tabla y casos prácticos con vectores paralelos.",
+    "subtemas": [
+      "Vectores Paralelos y Matrices",
+      "Introducción",
+      "Vectores Paralelos: Fundamentos, Correspondencia y Memoria",
+      "Disposición Física en la Memoria RAM ( Stack )",
+      "Invariante Estricto de Sincronización",
+      "Evaluación de Ingeniería: Ventajas vs. Limitaciones",
+      "Modularización con Vectores Paralelos en C++",
+      "Consideración de Entrada en C++: Sincronización de Buffers",
+      "Implementación Completa y Modular :",
+      "Arreglos Bidimensionales (Matrices o Tablas)",
+      "Declaración e Inicialización en C++",
+      "Arquitectura en Memoria RAM: Orden Mayor por Filas ( Row-Major Order )",
+      "¿Por qué C++ exige el tamaño de columnas en las funciones?",
+      "Estrategias de Recorrido mediante Bucles Anidados"
+    ]
+  },
+  {
+    "fecha": "28/09",
+    "tema": "Devolución y Revisión del tercer parcial",
+    "urlClase": null,
+    "teoria": "Entrega de notas. Resolución del parcial en vivo, analizando los errores de lógica, problemas de índices fuera de rango (out of bounds) y fallos de compilación más comunes que tuvieron.",
+    "actividad": "",
+    "subtemas": []
+  },
+  {
+    "fecha": "30/09",
+    "tema": "El Concepto de Registro (Struct) y Manipulación de Campos",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/registros-en-cpp",
+    "teoria": "Limitaciones de los arreglos paralelos para agrupar información heterogénea. Definición de struct, inicialización, asignación atómica y disposición en memoria (alineación y padding). Acceso con operador punto (.), estructuras anidadas, pasaje a funciones (& y const &) y sincronización de cin.ignore().",
+    "actividad": "Definición de estructuras simples y anidadas modelando entidades reales y funciones modulares básicas de carga y muestra.",
+    "subtemas": [
+      "El Concepto de Registro (Struct)",
+      "1. Introducción y Motivación de Ingeniería",
+      "El Antipatrón Superado: Vectores Paralelos",
+      "2. Definición Formal de un Registro ( struct en C++)",
+      "2.1. Sintaxis Canónica de Definición",
+      "2.2. Ejemplo Canónico de Modelado",
+      "3. Instanciación, Inicialización y Memoria en el Stack",
+      "3.1. Declaración sin Inicializar (Peligro de Basura en Memoria)",
+      "3.2. Inicialización por Lista Agregada ( Aggregate Initialization )",
+      "3.3. Asignación Atómica Completa entre Registros",
+      "4. Arquitectura de Memoria RAM: Alineación y Relleno ( Padding )",
+      "4.1. Disposición Lineal Contigua en el Stack",
+      "4.2. El Fenómeno del Relleno ( Padding ) y Alineación de Datos ( Data Alignment )",
+      "5. Acceso y Manipulación Atómica con el Operador Punto ( . )"
+    ]
+  },
+  {
+    "fecha": "05/10",
+    "tema": "Trabajo Práctico 12",
+    "urlClase": null,
+    "teoria": "Registros en C++: modelado de structs simples y anidados, pasaje por referencia y referencia constante (const &), funciones de carga, cálculo y visualización.",
+    "actividad": "",
+    "subtemas": []
+  },
+  {
+    "fecha": "07/10",
+    "tema": "Día de la Virgen del Rosario de Río Blanco y Paypaya",
+    "urlClase": null,
+    "teoria": "",
+    "actividad": "",
+    "subtemas": []
+  },
+  {
+    "fecha": "12/10",
+    "tema": "Recuperatorio 3er Parcial",
+    "urlClase": null,
+    "teoria": "Instancia de recuperación para alumnos que adeuden el Tercer Parcial.",
+    "actividad": "",
+    "subtemas": []
+  },
+  {
+    "fecha": "14/10",
+    "tema": "Arreglos de Registros y Búsqueda sobre Campos Clave",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/array-de-registros",
+    "teoria": "Arreglos de registros en memoria contigua (CAPACIDAD vs. tamaño lógico). Carga secuencial al final (append), recorridos estadísticos (sumas, promedios, filtros y extremos) y búsqueda secuencial sobre campos clave.",
+    "actividad": "Declaración de un arreglo de registros, carga secuencial, emisión de reportes estadísticos y búsqueda por clave primaria.",
+    "subtemas": [
+      "Arreglos de Registros, Fundamentos en Memoria y Búsqueda Secuencial por Clave",
+      "Introducción y Motivación de Ingeniería",
+      "Arquitectura de Memoria RAM y Representación en el Stack",
+      "Cálculo de Tamaño Total y Saltos de Memoria Directos",
+      "Mapeo en Memoria RAM: Bloques Contiguos y Padding en el Stack",
+      "Capacidad Física ( CAPACIDAD ) vs. Tamaño Lógico ( tamanoLogico )",
+      "Sintaxis de Acceso Indexado y Manipulación",
+      "Evaluación de Operadores: [] seguido de .",
+      "Inicialización Agregada",
+      "Contratos de Modularización y Const-Correctness",
+      "Módulos de Lectura y Consulta (Solo Lectura)",
+      "Módulos Mutadores de Dimensión",
+      "Carga Secuencial Básica al Final (Append)",
+      "Implementación Canónica con Control de Tope Físico"
+    ]
+  },
+  {
+    "fecha": "19/10",
+    "tema": "Trabajo Práctico 13",
+    "urlClase": null,
+    "teoria": "Arreglos de Registros en C++: carga secuencial, estadísticas, filtros y búsqueda secuencial por campo clave con menú interactivo.",
+    "actividad": "",
+    "subtemas": []
+  },
+  {
+    "fecha": "21/10",
+    "tema": "Ordenamiento de Registros y Sistema ABM",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/ordenamiento-de-registros",
+    "teoria": "Ordenamiento por campo clave mediante Burbuja Mejorada e intercambio atómico del struct completo. Búsqueda binaria sobre clave ordenada y ciclo ABM completo (Alta con unicidad de clave, Modificación con clave inmutable y Baja lógica vs. física por compactación).",
+    "actividad": "Implementación y traza en pizarra de ordenamiento atómico, búsqueda binaria y operaciones de inserción y compactación sobre registros.",
+    "subtemas": [
+      "Ordenamiento de Registros, Búsqueda Eficiente y Sistema ABM con Integridad de Clave",
+      "Introducción",
+      "Algoritmos de Ordenamiento e Intercambio Atómico",
+      "Evolución del Modelo de Datos: struct Alumno con Estado",
+      "El Intercambio Atómico del Struct Completo",
+      "Burbuja Mejorada ( Bubble Sort con Bandera) sobre Registros",
+      "Búsqueda Binaria sobre Campos Clave",
+      "Algoritmo y Cálculo Seguro del Pivote",
+      "Comparativa de Eficiencia",
+      "Ciclo de Vida de los Datos: Sistema CRUD / ABM en Memoria",
+      "Alta (Create) con Validación de Clave Única y Capacidad",
+      "Inserción Intermedia en Posición Arbitraria (Corrimiento a la Derecha)",
+      "Consulta (Read) por Clave Primaria",
+      "Modificación (Update) Selectiva y la Regla de Inmutabilidad de la Clave"
+    ]
+  },
+  {
+    "fecha": "26/10",
+    "tema": "Trabajo Práctico 14",
+    "urlClase": null,
+    "teoria": "Sistema ABM integral en memoria usando Arreglos de Registros: alta con unicidad y corrimiento, modificación, baja física por compactación, ordenamiento y búsqueda binaria.",
+    "actividad": "",
+    "subtemas": []
+  },
+  {
+    "fecha": "28/10",
+    "tema": "Simulacro Cuarto Parcial",
+    "urlClase": "https://ucse-ayp.github.io/4to-simulacro/",
+    "teoria": "Simulacro de parcial en C++. Un problema integrador de structs y arreglos de structs.",
+    "actividad": "",
+    "subtemas": []
+  },
+  {
+    "fecha": "02/11",
+    "tema": "CUARTO PARCIAL",
+    "urlClase": null,
+    "teoria": "Examen práctico centrado en la creación de un sistema de gestión usando structs, búsqueda y ordenamiento.",
+    "actividad": "",
+    "subtemas": []
+  },
+  {
+    "fecha": "04/11",
+    "tema": "Devolución y Revisión",
+    "urlClase": null,
+    "teoria": "Comunicación de la condición de cada estudiante (Libre, Regular, Promocionado). Charla técnica sobre la estructura del examen final para los regulares y una reflexión sobre lo aprendido en el año.",
+    "actividad": "Entrega de notas y resolución del examen en conjunto.",
+    "subtemas": []
+  },
+  {
+    "fecha": "09/11",
+    "tema": "RECUPERATORIO y COLOQUIO (Para quienes deban el tercer o cuarto parcial).",
+    "urlClase": null,
+    "teoria": "Instancia de recuperación integral para alumnos que adeuden el 3er o 4to examen parcial, y Coloquio Teórico de Promoción.",
+    "actividad": "",
+    "subtemas": []
+  }
+]

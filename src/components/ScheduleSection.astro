@@ -1,0 +1,426 @@
+---
+import rawSchedule from '../data/cronograma-2027-scraped.json';
+
+interface RawClassItem {
+  fecha: string;
+  tema: string;
+  urlClase: string | null;
+  teoria: string;
+  actividad: string;
+  subtemas: string[];
+}
+
+const DAYS_ES = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+
+function classifyEntry(item: RawClassItem) {
+  const [dd, mm] = item.fecha.split('/').map(Number);
+  const dateObj = new Date(2027, mm - 1, dd);
+  const dayName = DAYS_ES[dateObj.getDay()];
+  const lower = item.tema.toLowerCase();
+
+  const isHoliday =
+    lower.includes('jueves santo') ||
+    lower.includes('revolución de mayo') ||
+    lower.includes('receso de invierno') ||
+    lower.includes('virgen del rosario');
+
+  const isExam =
+    lower.includes('parcial') ||
+    lower.includes('recuperatorio') ||
+    lower.includes('simulacro') ||
+    lower.includes('coloquio');
+
+  const monthDay = mm * 100 + dd;
+  let modKey = 'mod-1';
+  let modLabel = 'Módulo 1 · PSeInt';
+  if (monthDay >= 504 && monthDay <= 701) {
+    modKey = 'mod-2';
+    modLabel = 'Módulo 2 · PSeInt';
+  } else if (monthDay >= 803 && monthDay <= 928) {
+    modKey = 'mod-3';
+    modLabel = 'Módulo 3 · C++';
+  } else if (monthDay >= 930) {
+    modKey = 'mod-4';
+    modLabel = 'Módulo 4 · C++';
+  }
+
+  let badgeClass = `badge-${modKey}`;
+  let category = modKey;
+  let tagText = modLabel;
+
+  if (isExam) {
+    if (lower.includes('simulacro')) {
+      badgeClass = 'badge-sprint';
+      category = 'simulacro';
+      tagText = 'Simulacro';
+    } else {
+      badgeClass = 'badge-exam';
+      category = 'exam';
+      tagText = lower.includes('recuperatorio') ? 'Recuperatorio' : 'Parcial';
+    }
+  } else if (isHoliday) {
+    badgeClass = 'badge-holiday';
+    category = 'holiday';
+    tagText = lower.includes('receso') ? 'Receso Invernal (06/07–29/07)' : 'Feriado';
+  }
+
+  const tpMatch = `${item.tema} ${item.actividad}`.match(/Trabajo Práctico\s+(\d+)|TP\s*(\d+)/i);
+  const tpBadge = tpMatch ? `TP ${String(tpMatch[1] || tpMatch[2]).padStart(2, '0')}` : null;
+
+  return {
+    ...item,
+    dayName,
+    modKey,
+    category,
+    badgeClass,
+    tagText,
+    tpBadge,
+    isSimulacro: lower.includes('simulacro'),
+    searchBlob: [item.fecha, item.tema, item.teoria, item.actividad, ...(item.subtemas || [])].join(' ').toLowerCase(),
+  };
+}
+
+const schedule = (rawSchedule as RawClassItem[]).map(classifyEntry);
+---
+
+<section id="cronograma" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Planificación Día por Día</span>
+      <h2 class="section-title">Cronograma Interactivo 2027 y Temario por Clase</h2>
+      <p class="section-desc">
+        Explorá las clases de martes y jueves, filtrá por módulo o evaluación y desplegá cada encuentro para consultar la
+        <strong>síntesis teórica, actividad práctica / TP y subtemas</strong> extraídos de las aulas de Google Sites.
+      </p>
+    </div>
+
+    <div class="schedule-controls">
+      <search class="search-box">
+        <label for="schedule-search" class="sr-only">Buscar tema, TP, subtema o fecha en el cronograma</label>
+        <input
+          type="search"
+          id="schedule-search"
+          placeholder="Buscar tema, TP o subtema (ej: PSeInt, SubProceso, Mientras, Burbuja, struct, TP 10, 27/05)..."
+          autocomplete="off"
+        />
+      </search>
+
+      <div class="filter-bar" role="group" aria-label="Filtrar cronograma por categoría">
+        <button type="button" class="filter-chip is-active" data-filter="all">Todos ({schedule.length})</button>
+        <button type="button" class="filter-chip" data-filter="mod-1">Módulo 1</button>
+        <button type="button" class="filter-chip" data-filter="mod-2">Módulo 2</button>
+        <button type="button" class="filter-chip" data-filter="mod-3">Módulo 3</button>
+        <button type="button" class="filter-chip" data-filter="mod-4">Módulo 4</button>
+        <button type="button" class="filter-chip" data-filter="exam">Parciales &amp; Recup.</button>
+        <button type="button" class="filter-chip" data-filter="simulacro">Simulacros</button>
+      </div>
+
+      <div class="schedule-meta-bar">
+        <span id="schedule-count" aria-live="polite">Mostrando {schedule.length} fechas del ciclo 2027</span>
+        <button type="button" id="toggle-all-subtopics" class="btn-link" aria-expanded="false">
+          <span class="expand-lbl">Expandir detalle de todas las clases</span>
+          <span class="collapse-lbl" hidden>Contraer detalle de todas las clases</span>
+        </button>
+      </div>
+    </div>
+
+    <div tabindex="0" role="region" aria-labelledby="schedule-table-caption" class="table-wrapper" id="schedule-wrapper">
+      <table class="schedule-table">
+        <caption id="schedule-table-caption">Cronograma completo de clases, TPs, simulacros y parciales 2027</caption>
+        <thead>
+          <tr>
+            <th scope="col">Fecha</th>
+            <th scope="col">Módulo / Tipo</th>
+            <th scope="col">Clase, Aula Virtual y Detalle</th>
+            <th scope="col">Trabajo Práctico</th>
+          </tr>
+        </thead>
+        <tbody id="schedule-tbody">
+          {schedule.map((row) => (
+            <tr
+              data-mod={row.modKey}
+              data-cat={row.category}
+              data-search={row.searchBlob}
+            >
+              <th scope="row">
+                <span>{row.fecha}</span>
+                <small class="day-pill">{row.dayName}</small>
+              </th>
+              <td>
+                <span class={`badge ${row.badgeClass}`}>{row.tagText}</span>
+              </td>
+              <td>
+                <div class="topic-header">
+                  <strong class="topic-title">{row.tema}</strong>
+                  {row.urlClase && (
+                    <a href={row.urlClase} target="_blank" rel="noopener noreferrer" class="class-link">
+                      {row.isSimulacro ? 'Abrir simulacro ↗' : 'Abrir clase ↗'}
+                    </a>
+                  )}
+                </div>
+
+                {(row.teoria || row.actividad || row.subtemas.length > 0) && (
+                  <details class="disclosure subtopics-disclosure">
+                    <summary>
+                      Ver detalle de clase {row.subtemas.length > 0 ? `(${row.subtemas.length} subtemas)` : ''}
+                    </summary>
+                    <div class="disclosure-body">
+                      {row.teoria && (
+                        <p class="row-detail"><strong>Teoría:</strong> {row.teoria}</p>
+                      )}
+                      {row.actividad && (
+                        <p class="row-detail"><strong>Actividad:</strong> {row.actividad}</p>
+                      )}
+                      {row.subtemas.length > 0 && (
+                        <ul class="subtopics-list">
+                          {row.subtemas.map((sub) => <li>{sub}</li>)}
+                        </ul>
+                      )}
+                    </div>
+                  </details>
+                )}
+              </td>
+              <td>
+                {row.tpBadge ? (
+                  <span class="badge badge-sprint">{row.tpBadge}</span>
+                ) : (
+                  <span class="muted-dash">—</span>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<script>
+  const searchInput = document.getElementById('schedule-search') as HTMLInputElement | null;
+  const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter-chip'));
+  const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('#schedule-tbody tr'));
+  const countEl = document.getElementById('schedule-count');
+  const toggleAllBtn = document.getElementById('toggle-all-subtopics') as HTMLButtonElement | null;
+  const disclosures = Array.from(document.querySelectorAll<HTMLDetailsElement>('#schedule-tbody details.subtopics-disclosure'));
+
+  let activeFilter = 'all';
+
+  function applyScheduleFilter() {
+    const q = (searchInput?.value || '').trim().toLowerCase();
+    let visibleCount = 0;
+
+    for (const row of rows) {
+      const mod = row.dataset.mod || '';
+      const cat = row.dataset.cat || '';
+      const blob = row.dataset.search || '';
+
+      const matchesFilter =
+        activeFilter === 'all' ||
+        (activeFilter === 'exam' && cat === 'exam') ||
+        (activeFilter === 'simulacro' && cat === 'simulacro') ||
+        (activeFilter.startsWith('mod-') && mod === activeFilter && cat !== 'holiday');
+
+      const matchesQuery = !q || blob.includes(q);
+      const show = matchesFilter && matchesQuery;
+      row.hidden = !show;
+
+      if (show) {
+        visibleCount++;
+        if (q.length >= 2) {
+          const det = row.querySelector('details');
+          if (det && det.textContent?.toLowerCase().includes(q)) {
+            det.open = true;
+          }
+        }
+      }
+    }
+
+    if (countEl) {
+      countEl.textContent = `Mostrando ${visibleCount} de ${rows.length} fechas del ciclo 2027`;
+    }
+  }
+
+  searchInput?.addEventListener('input', applyScheduleFilter);
+
+  for (const btn of filterButtons) {
+    btn.addEventListener('click', () => {
+      activeFilter = btn.dataset.filter || 'all';
+      for (const b of filterButtons) b.classList.toggle('is-active', b === btn);
+      applyScheduleFilter();
+    });
+  }
+
+  function syncToggleAllLabel() {
+    if (!toggleAllBtn) return;
+    const allOpen = disclosures.length > 0 && disclosures.every((d) => d.open);
+    toggleAllBtn.setAttribute('aria-expanded', String(allOpen));
+    const exp = toggleAllBtn.querySelector<HTMLElement>('.expand-lbl');
+    const col = toggleAllBtn.querySelector<HTMLElement>('.collapse-lbl');
+    if (exp && col) {
+      exp.hidden = allOpen;
+      col.hidden = !allOpen;
+    }
+  }
+
+  toggleAllBtn?.addEventListener('click', () => {
+    const expand = toggleAllBtn.getAttribute('aria-expanded') !== 'true';
+    for (const d of disclosures) d.open = expand;
+    syncToggleAllLabel();
+  });
+
+  document.getElementById('schedule-tbody')?.addEventListener(
+    'toggle',
+    () => syncToggleAllLabel(),
+    { capture: true }
+  );
+</script>
+
+<style>
+  .sr-only {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .schedule-controls {
+    display: grid;
+    gap: 0.9rem;
+    margin-block-end: 1.15rem;
+  }
+
+  .search-box input {
+    inline-size: 100%;
+    font-family: inherit;
+    font-size: 0.96rem;
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+  }
+
+  .search-box input:focus {
+    border-color: var(--ucse-sky-500);
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(24 144 215 / 0.2);
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .filter-chip {
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+
+  .filter-chip:hover {
+    border-color: var(--ucse-sky-500);
+    color: var(--ucse-navy-900);
+  }
+
+  .filter-chip.is-active {
+    background: var(--ucse-navy-900);
+    border-color: var(--ucse-navy-900);
+    color: #ffffff;
+  }
+
+  .schedule-meta-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+
+  .btn-link {
+    background: none;
+    border: 0;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--ucse-sky-600);
+    cursor: pointer;
+    padding: 0.2rem 0;
+  }
+
+  .btn-link:hover {
+    text-decoration: underline;
+  }
+
+  .day-pill {
+    display: inline-block;
+    margin-inline-start: 0.35rem;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .topic-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .topic-title {
+    color: var(--ucse-navy-950);
+  }
+
+  .class-link {
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  .class-link:hover {
+    text-decoration: underline;
+  }
+
+  .subtopics-disclosure {
+    margin-block-start: 0.5rem;
+    background: var(--bg-page);
+  }
+
+  .subtopics-disclosure > summary {
+    padding: 0.45rem 0.7rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ucse-royal-700);
+  }
+
+  .row-detail {
+    margin: 0 0 0.45rem;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+  }
+
+  .subtopics-list {
+    margin: 0.35rem 0 0;
+    padding-inline-start: 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 0.25rem 1.25rem;
+    font-size: 0.82rem;
+  }
+
+  .muted-dash {
+    color: var(--text-muted);
+  }
+</style>

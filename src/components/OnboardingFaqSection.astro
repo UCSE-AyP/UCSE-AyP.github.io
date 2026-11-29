@@ -1,0 +1,174 @@
+---
+import { LINKS } from '../data/course-data';
+
+const faqs = [
+  {
+    q: '¿Qué necesito instalar y configurar para la primera semana de clases?',
+    a: 'Solo necesitás acceso al Campus Virtual UCSE, PSeInt instalado con el perfil estricto de la cátedra (configPseint.cfg), y navegador actualizado para usar LightBot, Blockly Games y OneCompiler en clase.',
+  },
+  {
+    q: '¿Cómo cargo el perfil estricto configPseint.cfg en PSeInt?',
+    a: 'Descargá el archivo configPseint.cfg desde el botón de abajo, abrí PSeInt → Configurar → Opciones del Lenguaje (Perfiles) → Cargar desde archivo... y seleccioná el archivo descargado. Así PSeInt exigirá tipos de datos, punto y coma y subprocesos tal como se evalúan en los parciales.',
+  },
+  {
+    q: '¿Cómo consigo gratis la licencia de JetBrains CLion?',
+    a: 'Ingresá al programa JetBrains for Students con tu correo institucional @ucse.edu.ar, validá tu condición de alumno regular y descargá CLion gratis durante todo el año académico.',
+  },
+  {
+    q: '¿Puedo usar mi propia computadora en los parciales y usar algún asistente de IA?',
+    a: 'Sí, podés rendir presencialmente en el aula con tu propia notebook grabando pantalla completa con OBS Studio (sin webcam ni micrófono). Sin embargo, al ser 1.º Año, rige tolerancia cero de internet e IA: está prohibido cualquier chat, agente o autocompletado inline.',
+  },
+  {
+    q: '¿Qué pasa si apruebo el código del parcial pero me falta nota para promocionar?',
+    a: 'Si aprobaste los 4 parciales con ≥ 4 pero alguno quedó debajo de 8, conservás la regularidad. Además, podés rendir un recuperatorio para levantar nota una única vez en todo el año (solo sobre parciales ya aprobados).',
+  },
+];
+---
+
+<section id="onboarding" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Kit Día 1 y Preguntas Frecuentes</span>
+      <h2 class="section-title">Prepará tu Entorno de Trabajo y Despejá Dudas</h2>
+      <p class="section-desc">
+        Todo lo que necesitás tener listo desde el <strong>23/03</strong> (1.º Cuatrimestre en PSeInt) y para el salto a
+        <strong>C++ / CLion</strong> en el 2.º Cuatrimestre.
+      </p>
+    </div>
+
+    <div class="onb-grid">
+      <div class="card">
+        <h3>Kit Oficial de Herramientas Día 1</h3>
+        <div class="kit-list">
+          <div class="kit-row">
+            <div>
+              <strong>1. Perfil Estricto PSeInt (<code>configPseint.cfg</code>)</strong>
+              <small>Descargalo y cargalo en <em>Configurar → Opciones del Lenguaje → Cargar desde archivo</em>.</small>
+            </div>
+            <div class="kit-actions">
+              <a href={LINKS.configPseintDownload} download="configPseint.cfg" class="btn btn-primary btn-sm">
+                Descargar .cfg ↓
+              </a>
+              <a href={LINKS.pseintSite} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                PSeInt ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="kit-row">
+            <div>
+              <strong>2. Pensamiento Computacional (TP 01)</strong>
+              <small>Desafíos visuales iniciales sin carga sintáctica para entrenar lógica y secuencias.</small>
+            </div>
+            <div class="kit-actions">
+              <a href={LINKS.lightbot} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                LightBot ↗
+              </a>
+              <a href={LINKS.blocklyGames} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                Blockly ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="kit-row">
+            <div>
+              <strong>3. Entornos C++ (OneCompiler &amp; JetBrains CLion)</strong>
+              <small>OneCompiler para práctica rápida en clase y CLion (licencia gratuita con mail <code>@ucse.edu.ar</code>) para parciales.</small>
+            </div>
+            <div class="kit-actions">
+              <a href={LINKS.oneCompilerCpp} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                OneCompiler ↗
+              </a>
+              <a href={LINKS.jetbrainsEdu} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                Licencia CLion ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="kit-row">
+            <div>
+              <strong>4. Campus Virtual UCSE &amp; OBS Studio</strong>
+              <small>Entregá tus 14 TPs en Campus Virtual y probá la grabación de escritorio en OBS antes del 1.º Parcial.</small>
+            </div>
+            <div class="kit-actions">
+              <a href={LINKS.campusVirtual} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                Campus ↗
+              </a>
+              <a href={LINKS.obsProject} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                OBS Studio ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-stack">
+        {faqs.map((item, idx) => (
+          <details class="disclosure faq-item" open={idx === 0}>
+            <summary>{item.q}</summary>
+            <div class="disclosure-body">
+              <p>{item.a}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .onb-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .card h3 {
+    margin: 0 0 1rem;
+    color: var(--ucse-navy-950);
+    font-size: 1.2rem;
+  }
+
+  .kit-list {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .kit-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 0.85rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .kit-row strong {
+    display: block;
+    font-size: 0.92rem;
+    color: var(--ucse-navy-950);
+  }
+
+  .kit-row small {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+  }
+
+  .kit-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .btn-sm {
+    padding: 0.42rem 0.8rem;
+    font-size: 0.82rem;
+  }
+
+  .faq-item p {
+    margin: 0;
+  }
+</style>

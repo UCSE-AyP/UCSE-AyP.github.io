@@ -1,0 +1,295 @@
+---
+import { BIBLIOGRAPHY_TABS, MANDATORY_BIBLIOGRAPHY_AYP } from '../data/course-data';
+
+const totalResources = BIBLIOGRAPHY_TABS.reduce((acc, g) => acc + g.items.length, 0);
+---
+
+<section id="bibliografia" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Biblioteca UCSE y Entornos ({totalResources} Recursos)</span>
+      <h2 class="section-title">Bibliografía Oficial, Documentación y Herramientas</h2>
+      <p class="section-desc">
+        Libros disponibles en Biblioteca UCSE, documentación oficial de C++ (<code>cppreference.com</code> y
+        <code>learncpp.com</code>) y accesos directos a los entornos utilizados durante todo el año.
+      </p>
+    </div>
+
+    <details class="disclosure mandatory-bib-disclosure">
+      <summary>
+        <span>Ver Catálogo Oficial de Bibliografía Básica Obligatoria UCSE (Sección 11.1)</span>
+      </summary>
+      <div class="disclosure-body">
+        <div tabindex="0" role="region" aria-labelledby="ayp-bib-caption" class="bib-table-wrap">
+          <table class="bib-official-table">
+            <caption id="ayp-bib-caption">Bibliografía Básica Obligatoria de Algoritmos y Programación (2027)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Obra</th>
+                <th scope="col">Autor(es) y Editorial</th>
+                <th scope="col">Aplicación</th>
+                <th scope="col">Biblioteca UCSE</th>
+              </tr>
+            </thead>
+            <tbody>
+              {MANDATORY_BIBLIOGRAPHY_AYP.map((book) => (
+                <tr>
+                  <th scope="row">{book.title}</th>
+                  <td>{book.author} ({book.year}) · {book.publisher}</td>
+                  <td>{book.scope}</td>
+                  <td>{book.copies}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <div class="tabs-widget" id="bib-tabs">
+      <div class="tabs-tablist" role="tablist" aria-label="Bibliografía por bloque temático">
+        {BIBLIOGRAPHY_TABS.map((group, idx) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${group.id}`}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            tabindex={idx === 0 ? 0 : -1}
+            data-panel={`panel-${group.id}`}
+          >
+            {group.label} ({group.items.length})
+          </button>
+        ))}
+      </div>
+
+      <div class="tabs-panels">
+        {BIBLIOGRAPHY_TABS.map((group, idx) => (
+          <div
+            role="tabpanel"
+            id={`panel-${group.id}`}
+            aria-labelledby={`tab-${group.id}`}
+            hidden={idx === 0 ? undefined : 'until-found'}
+          >
+            <div class="tabpanel-inner">
+              <p class="group-summary">{group.summary}</p>
+              <div class="bib-grid">
+                {group.items.map((item) => {
+                  const isDownload = item.url.endsWith('.cfg');
+                  return (
+                    <article class={`bib-card cat-${item.category}`}>
+                      <span class={`bib-type cat-${item.category}`}>{item.type}</span>
+                      <h3>{item.title}</h3>
+                      <small class="bib-author">{item.author}</small>
+                      <p>{item.desc}</p>
+                      <a
+                        href={item.url}
+                        target={isDownload ? undefined : '_blank'}
+                        rel={isDownload ? undefined : 'noopener noreferrer'}
+                        download={isDownload ? 'configPseint.cfg' : undefined}
+                        class="bib-link"
+                      >
+                        <span>{item.ctaLabel}</span>
+                        <span class="visually-hidden"> — {item.title}</span>
+                        <span aria-hidden="true">{isDownload ? '↓' : '↗'}</span>
+                      </a>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabsContainer = document.getElementById('bib-tabs');
+  if (tabsContainer) {
+    const tabs = Array.from(tabsContainer.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = Array.from(tabsContainer.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+
+    function activateTab(selectedTab: HTMLButtonElement, moveFocus = false) {
+      const targetPanelId = selectedTab.dataset.panel;
+
+      for (const tab of tabs) {
+        const isSelected = tab === selectedTab;
+        tab.setAttribute('aria-selected', String(isSelected));
+        tab.tabIndex = isSelected ? 0 : -1;
+      }
+
+      for (const panel of panels) {
+        if (panel.id === targetPanelId) {
+          panel.removeAttribute('hidden');
+        } else {
+          panel.setAttribute('hidden', 'until-found');
+        }
+      }
+
+      if (moveFocus) selectedTab.focus();
+      try {
+        selectedTab.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' } as ScrollIntoViewOptions);
+      } catch {
+        selectedTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
+    }
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activateTab(tab, false));
+      tab.addEventListener('keydown', (e) => {
+        let nextIdx = -1;
+        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = tabs.length - 1;
+        if (nextIdx !== -1) {
+          e.preventDefault();
+          activateTab(tabs[nextIdx], true);
+        }
+      });
+    });
+
+    tabsContainer.addEventListener('beforematch', (e) => {
+      const matchedPanel = (e.target as HTMLElement | null)?.closest<HTMLElement>('[role="tabpanel"]');
+      if (!matchedPanel) return;
+      const matchingTab = tabs.find((t) => t.dataset.panel === matchedPanel.id);
+      if (matchingTab) activateTab(matchingTab, false);
+    });
+  }
+</script>
+
+<style>
+  .visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .mandatory-bib-disclosure {
+    margin-block-end: 1.75rem;
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .bib-table-wrap {
+    overflow-x: auto;
+    max-inline-size: 100%;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+  }
+
+  .bib-official-table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    min-inline-size: 38rem;
+  }
+
+  .bib-official-table caption {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .bib-official-table thead th {
+    background: var(--ucse-navy-900);
+    color: #ffffff;
+    text-align: start;
+    padding: 0.68rem 0.85rem;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+  }
+
+  .bib-official-table tbody th,
+  .bib-official-table tbody td {
+    padding: 0.7rem 0.85rem;
+    border-block-start: 1px solid var(--border-subtle);
+    text-align: start;
+  }
+
+  .group-summary {
+    margin: 0 0 1.15rem;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    padding: 0.65rem 0.95rem;
+    background: var(--ucse-sky-50);
+    border-inline-start: 3px solid var(--ucse-sky-500);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+
+  .bib-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 1.15rem;
+  }
+
+  .bib-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-block-start: 3px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 1.3rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .bib-card.cat-obligatoria { border-block-start-color: var(--ucse-gold-500); }
+  .bib-card.cat-consulta    { border-block-start-color: var(--ucse-royal-700); }
+  .bib-card.cat-doc-oficial { border-block-start-color: var(--ucse-sky-500); }
+  .bib-card.cat-entorno     { border-block-start-color: var(--mod-2); }
+
+  .bib-type {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ucse-sky-600);
+  }
+
+  .bib-type.cat-obligatoria { color: #92400e; }
+  .bib-type.cat-consulta    { color: var(--ucse-royal-700); }
+  .bib-type.cat-entorno     { color: #047857; }
+
+  .bib-card h3 {
+    margin: 0;
+    font-size: 1.02rem;
+    color: var(--ucse-navy-950);
+  }
+
+  .bib-author {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+
+  .bib-card p {
+    margin: 0.3rem 0 0.7rem;
+    font-size: 0.87rem;
+    color: var(--text-secondary);
+  }
+
+  .bib-link {
+    margin-block-start: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .bib-link:hover {
+    text-decoration: underline;
+  }
+</style>
