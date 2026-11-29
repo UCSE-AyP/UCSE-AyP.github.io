@@ -1,0 +1,253 @@
+---
+import { LINKS } from '../data/course-data';
+
+const mesasReferencia2026 = [
+  { mes: 'Febrero', inscripcion: '02/02/26 al 19/02/26', desarrollo: '09/02/26 al 21/02/26' },
+  { mes: 'Marzo', inscripcion: '23/02/26 al 12/03/26', desarrollo: '02/03/26 al 14/03/26' },
+  { mes: 'Mayo', inscripcion: '04/05/26 al 28/05/26', desarrollo: '26/05/26 al 30/05/26' },
+  { mes: 'Julio', inscripcion: '29/06/26 al 16/07/26', desarrollo: '06/07/26 al 18/07/26' },
+  { mes: 'Septiembre', inscripcion: '01/09/26 al 24/09/26', desarrollo: '22/09/26 al 26/09/26' },
+  { mes: 'Noviembre', inscripcion: '03/11/26 al 26/11/26', desarrollo: '16/11/26 al 28/11/26' },
+  { mes: 'Diciembre', inscripcion: '01/12/26 al 17/12/26', desarrollo: '07/12/26 al 19/12/26' },
+];
+---
+
+<section id="finales" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Mesas de Examen · 7 Llamados Anuales</span>
+      <h2 class="section-title">Exámenes Finales (Regulares y Libres)</h2>
+      <p class="section-desc">
+        Al ser una materia de 1.º Año, si no promocionás podés presentarte en <strong>cualquiera de las 7 mesas de exámenes finales del año</strong>
+        (Febrero, Marzo, Mayo, Julio, Septiembre, Noviembre y Diciembre). Nuestra cátedra evalúa siempre el
+        <strong>primer día lunes</strong> de la semana de cada llamado, en caso de que no sea feriado.
+      </p>
+    </div>
+
+    <div class="finals-grid">
+      <article class="card final-card reg">
+        <div class="final-top">
+          <span class="badge badge-mod-1">Condición Regular</span>
+          <span class="step-tag">2 Instancias</span>
+        </div>
+        <h3>Examen Final Regular</h3>
+        <ol class="final-steps">
+          <li>
+            <strong>1.º Instancia Práctica (Código C++):</strong> se rinde un examen en computadora (entorno CLion + OBS)
+            de estructura similar al <strong>4.º Examen Parcial</strong> (Arreglos de Registros <code>struct</code>, ABM,
+            ordenamiento y búsqueda).
+          </li>
+          <li>
+            <strong>2.º Instancia Teórica (Oral Integral):</strong> únicamente en caso de aprobar el código, pasás a un
+            <strong>examen oral con preguntas teóricas integrales</strong> de toda la materia.
+          </li>
+        </ol>
+      </article>
+
+      <article class="card final-card libre">
+        <div class="final-top">
+          <span class="badge badge-exam">Condición Libre</span>
+          <span class="step-tag">Código Ampliado + Oral</span>
+        </div>
+        <h3>Examen Final Libre</h3>
+        <ol class="final-steps">
+          <li>
+            <strong>1.º Instancia Práctica (Código C++ + Matrices):</strong> además de un desarrollo en código similar al
+            <strong>4.º Examen Parcial</strong>, se añaden <strong>operaciones sobre matrices</strong> (arreglos bidimensionales en C++).
+          </li>
+          <li>
+            <strong>2.º Instancia Teórica (Oral Integral):</strong> en caso de aprobar la instancia de código (umbral mínimo 70%),
+            pasás también a un <strong>examen oral teórico integral</strong>.
+          </li>
+        </ol>
+      </article>
+    </div>
+
+    <!-- Banner Guía de Estudio Teórica (Coloquio y Finales) -->
+    <div class="guide-banner">
+      <div>
+        <span class="badge badge-sprint">Recurso Oficial de Cátedra</span>
+        <h3>Guía de Estudio para la Parte Teórica (Coloquio y Exámenes Finales)</h3>
+        <p>
+          Prepará tanto el <strong>Coloquio Teórico de Promoción</strong> como la <strong>instancia oral de Exámenes Finales
+          (Regulares y Libres)</strong> con la guía oficial de conceptos, memoria, contratos modulares y estructuras de datos.
+        </p>
+      </div>
+      <a href={LINKS.guiaTeorica} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+        Abrir Guía de Estudio Teórica ↗
+      </a>
+    </div>
+
+    <!-- 7 Mesas de Exámenes Finales (Referencia 2026) -->
+    <details class="disclosure mesas-disclosure">
+      <summary>
+        <span>Ver las 7 Mesas de Exámenes Finales (Calendario 2026 de referencia — fechas 2027 a confirmar)</span>
+      </summary>
+      <div class="disclosure-body">
+        <p class="mesas-note">
+          <strong>Importante:</strong> las fechas exactas de inscripción y desarrollo del ciclo <strong>2027</strong> aún no
+          fueron publicadas por la Facultad. La tabla siguiente corresponde al calendario 2026 para que conozcas en qué
+          7 meses del año hay mesas disponibles (recordá que <strong>Algoritmos y Programación se toma el primer lunes de cada mesa</strong>,
+          siempre que no sea feriado).
+        </p>
+        <div tabindex="0" role="region" aria-labelledby="mesas-caption" class="mesas-table-wrap">
+          <table class="mesas-table">
+            <caption id="mesas-caption">Calendario referencial de las 7 mesas de exámenes finales (período 2026)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Mesa / Llamado</th>
+                <th scope="col">Inscripción (Ref. 2026)</th>
+                <th scope="col">Desarrollo (Ref. 2026)</th>
+                <th scope="col">Día habitual de nuestra cátedra</th>
+              </tr>
+            </thead>
+            <tbody>
+              {mesasReferencia2026.map((m) => (
+                <tr>
+                  <th scope="row">{m.mes}</th>
+                  <td><code>{m.inscripcion}</code></td>
+                  <td><code>{m.desarrollo}</code></td>
+                  <td>Primer lunes del llamado (si no es feriado)</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<style>
+  .finals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+    gap: 1.5rem;
+    margin-block-end: 1.5rem;
+  }
+
+  .final-card {
+    border-block-start: 4px solid var(--ucse-sky-500);
+  }
+
+  .final-card.libre {
+    border-block-start-color: var(--status-danger);
+  }
+
+  .final-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-block-end: 0.7rem;
+  }
+
+  .step-tag {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .final-card h3 {
+    margin: 0 0 0.85rem;
+    color: var(--ucse-navy-950);
+    font-size: 1.22rem;
+  }
+
+  .final-steps {
+    margin: 0;
+    padding-inline-start: 1.25rem;
+    display: grid;
+    gap: 0.65rem;
+    font-size: 0.91rem;
+    color: var(--text-secondary);
+  }
+
+  .final-steps strong {
+    color: var(--ucse-navy-950);
+  }
+
+  .guide-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    background: linear-gradient(135deg, var(--ucse-sky-50) 0%, #ffffff 100%);
+    border: 1px solid var(--border-strong);
+    border-inline-start: 4px solid var(--ucse-gold-500);
+    border-radius: var(--radius-md);
+    padding: 1.35rem 1.5rem;
+    margin-block-end: 1.35rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .guide-banner > div {
+    max-inline-size: 46rem;
+  }
+
+  .guide-banner h3 {
+    margin: 0.45rem 0 0.35rem;
+    font-size: 1.15rem;
+    color: var(--ucse-navy-950);
+  }
+
+  .guide-banner p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  .mesas-disclosure {
+    border-color: var(--border-strong);
+  }
+
+  .mesas-note {
+    margin: 0 0 0.85rem;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+
+  .mesas-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+  }
+
+  .mesas-table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    min-inline-size: 36rem;
+  }
+
+  .mesas-table caption {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .mesas-table thead th {
+    background: var(--ucse-navy-900);
+    color: #ffffff;
+    text-align: start;
+    padding: 0.65rem 0.85rem;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+  }
+
+  .mesas-table tbody th,
+  .mesas-table tbody td {
+    padding: 0.65rem 0.85rem;
+    border-block-start: 1px solid var(--border-subtle);
+    text-align: start;
+  }
+
+  .mesas-table tbody tr:nth-child(even) {
+    background: var(--bg-page);
+  }
+</style>

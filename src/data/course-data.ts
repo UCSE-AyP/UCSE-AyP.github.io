@@ -10,6 +10,7 @@ export const LINKS = {
   jetbrainsEdu: 'https://www.jetbrains.com/community/education/#students',
   clionSite: 'https://www.jetbrains.com/clion/',
   obsProject: 'https://obsproject.com/es',
+  guiaTeorica: 'https://sites.google.com/fi.unju.edu.ar/ayp-guia-de-estudio-teorica',
   simulacros: {
     m1: 'https://ucse-ayp.github.io/1er-simulacro/',
     m2: 'https://ucse-ayp.github.io/2do-simulacro/',
@@ -414,6 +415,15 @@ export const BIBLIOGRAPHY_TABS: { id: string; label: string; summary: string; it
         desc: 'Obligatorio en todos los parciales y finales prácticos: grabación continua de pantalla completa sin cámara ni micrófono.',
         url: LINKS.obsProject,
         ctaLabel: 'Descargar OBS Studio',
+      },
+      {
+        category: 'doc-oficial',
+        type: 'Guía Oficial (Coloquio y Finales)',
+        title: 'Guía de Estudio Teórica (AyP)',
+        author: 'Cátedra Algoritmos y Programación',
+        desc: 'Guía diseñada para preparar el Coloquio Teórico de Promoción y la instancia oral integral de Exámenes Finales Regulares y Libres.',
+        url: LINKS.guiaTeorica,
+        ctaLabel: 'Abrir Guía Teórica',
       },
       {
         category: 'doc-oficial',
