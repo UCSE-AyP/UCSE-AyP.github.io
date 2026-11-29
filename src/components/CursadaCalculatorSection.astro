@@ -32,7 +32,7 @@ import { LINKS } from '../data/course-data';
             <span class="rule-badge info">Regular</span>
             <div>
               <strong>Requisitos para Regularizar</strong>
-              <small>Asistencia <strong>≥ 70%</strong> · Mínimo <strong>10 de 14 TPs</strong> aprobados · Los <strong>4 parciales ≥ 4</strong> (en 1.ª instancia o recuperatorio).</small>
+              <small>Asistencia <strong>≥ 70%</strong> · Mínimo <strong>10 de 14 TPs</strong> aprobados · Los <strong>4 parciales ≥ 6</strong> (60 pts, en 1.ª instancia o recuperatorio).</small>
             </div>
           </div>
 
@@ -40,7 +40,7 @@ import { LINKS } from '../data/course-data';
             <span class="rule-badge gold">Promoción</span>
             <div>
               <strong>Requisitos para Promocionar (Directa)</strong>
-              <small>Asistencia <strong>≥ 80%</strong> · Mínimo <strong>12 de 14 TPs</strong> aprobados · Los <strong>4 parciales ≥ 8</strong> · <strong>Coloquio Teórico ≥ 7</strong>.</small>
+              <small>Asistencia <strong>≥ 80%</strong> · Mínimo <strong>12 de 14 TPs</strong> aprobados · Los <strong>4 parciales ≥ 8</strong> (80 pts) · <strong>Coloquio Teórico ≥ 7</strong>.</small>
             </div>
           </div>
 
@@ -54,7 +54,7 @@ import { LINKS } from '../data/course-data';
         </div>
 
         <div class="lev-note">
-          <strong>Levantamiento de nota (Promoción):</strong> si aprobaste un parcial con nota entre <code>4</code> y <code>7</code>,
+          <strong>Levantamiento de nota (Promoción):</strong> si aprobaste un parcial con nota <code>6</code> o <code>7</code>,
           podés rendir recuperatorio para subir a ≥ 8 <strong>una única vez en todo el año</strong> (solo sobre parciales ya aprobados).
         </div>
       </div>
@@ -153,7 +153,7 @@ import { LINKS } from '../data/course-data';
     const avgParciales = (p1 + p2 + p3 + p4) / 4;
     const avgPromocion = (p1 + p2 + p3 + p4 + col) / 5;
 
-    const allReg = p1 >= 4 && p2 >= 4 && p3 >= 4 && p4 >= 4;
+    const allReg = p1 >= 6 && p2 >= 6 && p3 >= 6 && p4 >= 6;
     const allProm = p1 >= 8 && p2 >= 8 && p3 >= 8 && p4 >= 8;
 
     const avgEl = document.getElementById('calc-avg')!;
@@ -182,7 +182,7 @@ import { LINKS } from '../data/course-data';
       const gaps: string[] = [];
       if (att < 70) gaps.push('asistencia ≥70%');
       if (tps < 10) gaps.push('al menos 10/14 TPs');
-      if (!allReg) gaps.push('aprobar los 4 parciales con ≥4');
+      if (!allReg) gaps.push('aprobar los 4 parciales con ≥6');
       reasonEl.textContent = `Falta cumplir para regularizar: ${gaps.join(', ')}.`;
     }
   }

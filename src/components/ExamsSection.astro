@@ -40,8 +40,8 @@ import { LINKS, SIMULACROS } from '../data/course-data';
         </div>
         <p class="th-desc">
           La parte escrita (<strong>30 pts</strong>) <strong>solo se suma</strong> si resolvés correctamente al menos
-          la mitad del código (<strong>≥ 35/70 pts</strong>). En AyP se regulariza con <strong>60 pts (nota 4)</strong> y
-          se alcanza nivel de promoción con <strong>85 pts (nota 8)</strong>.
+          la mitad del código (<strong>≥ 35/70 pts</strong>). Rige escala lineal directa (<code>10 pts = 1 punto de nota</code>):
+          <strong>60 pts = Nota 6 (Regular)</strong> y <strong>80 pts = Nota 8 (Nivel Promoción)</strong>.
         </p>
 
         <div class="th-sliders">
@@ -152,18 +152,18 @@ import { LINKS, SIMULACROS } from '../data/course-data';
       badgeEl.textContent = 'Escrita Bloqueada (< 35 pts en código) · Desaprobado';
       badgeEl.className = 'status-tag danger';
       noteEl.textContent = `Aunque sumes ${w} pts en la parte escrita, necesitás al menos 35/70 en el código.`;
-    } else if (total >= 85) {
-      badgeEl.textContent = 'Escrita Desbloqueada · Nivel Promoción (≥ 85 · Nota ≥ 8)';
+    } else if (total >= 80) {
+      badgeEl.textContent = `Escrita Desbloqueada · Nivel Promoción (≥ 80 · Nota ${(total / 10).toFixed(1)})`;
       badgeEl.className = 'status-tag ok';
-      noteEl.textContent = 'Superaste la llave de código y alcanzaste el umbral de Promoción Directa.';
+      noteEl.textContent = 'Superaste la llave de código y alcanzaste el umbral de Promoción Directa (nota ≥ 8).';
     } else if (total >= 60) {
-      badgeEl.textContent = 'Escrita Desbloqueada · Aprobado Regular (60–84 · Nota 4–7)';
+      badgeEl.textContent = `Escrita Desbloqueada · Aprobado Regular (60–79 · Nota ${(total / 10).toFixed(1)})`;
       badgeEl.className = 'status-tag warn';
-      noteEl.textContent = 'Parcial aprobado para regularizar (para nivel Promoción necesitás ≥ 85 pts).';
+      noteEl.textContent = 'Parcial aprobado para regularizar (para nivel Promoción necesitás ≥ 80 pts / nota ≥ 8).';
     } else {
       badgeEl.textContent = 'Escrita Desbloqueada · Insuficiente (< 60 pts)';
       badgeEl.className = 'status-tag danger';
-      noteEl.textContent = 'Habilitaste la parte escrita, pero la suma total no alcanza los 60 pts mínimos.';
+      noteEl.textContent = 'Habilitaste la parte escrita, pero la suma total no alcanza los 60 pts (nota 6) mínimos.';
     }
   }
 
