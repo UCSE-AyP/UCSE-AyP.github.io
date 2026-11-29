@@ -1,4 +1,4 @@
-name: Deploy Astro to UCSE-Programacion-2.github.io
+name: Deploy Astro to UCSE-AyP.github.io
 
 on:
   push:
