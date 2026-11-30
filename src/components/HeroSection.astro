@@ -3,53 +3,94 @@ import { LINKS } from '../data/course-data';
 ---
 
 <section id="inicio" class="hero">
-  <div class="container hero-layout">
-    <div class="hero-copy">
+  <div class="hero-bg-layer" aria-hidden="true">
+    <img
+      src="/imgs/A.jpeg"
+      alt=""
+      class="hero-bg-img"
+      loading="eager"
+      decoding="async"
+    />
+    <canvas id="hero-matrix-canvas" class="hero-canvas"></canvas>
+    <div class="hero-bg-scrim"></div>
+  </div>
+
+  <div class="container hero-inner">
+    <div class="hero-topbar">
       <div class="hero-pill">
         <span class="dot" aria-hidden="true"></span>
         <span>Ingeniería en Informática · UCSE DASS · Ciclo Lectivo 2027</span>
       </div>
-
-      <h1>
-        Bienvenido a <span>Algoritmos y Programación</span>:<br />
-        tu primer paso en Ingeniería
-      </h1>
-
-      <p class="hero-lead">
-        Pasá del pensamiento lógico en papel y <strong>diagramas de flujo en PSeInt</strong> a programar aplicaciones
-        modulares y sistemas ABM en <strong>C++</strong> con <strong>CLion</strong>. Todo tu recorrido anual,
-        cronograma clase por clase, simulacros y reglas claras en un solo lugar.
-      </p>
-
-      <div class="hero-actions">
-        <a href="#cronograma" class="btn btn-gold">Explorar Cronograma 2027</a>
-        <a href="#cursada" class="btn btn-primary">Calculadora de Promoción</a>
-        <a href={LINKS.campusVirtual} target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">
-          Campus Virtual UCSE ↗
-        </a>
-      </div>
+      <button
+        type="button"
+        id="hero-motion-toggle"
+        class="motion-toggle"
+        aria-label="Pausar animación de fondo"
+      >
+        Pausar fondo
+      </button>
     </div>
 
-    <aside class="hero-panel" aria-label="Ficha rápida de la cátedra">
-      <div class="emblem-head">
-        <img src="/imgs/UCSE%20square.jpg" alt="Escudo UCSE" width="52" height="52" />
-        <div>
-          <strong>1.º Año · Plan 2022</strong>
-          <small>Anual · Obligatoria · 6 hs/semana</small>
+    <div class="hero-layout">
+      <div class="hero-copy">
+        <h1>
+          Bienvenido a <span>Algoritmos y Programación</span>:<br />
+          tu primer paso en Ingeniería
+        </h1>
+
+        <p class="hero-lead">
+          Pasá del pensamiento lógico en papel y <strong>diagramas de flujo en PSeInt</strong> a programar aplicaciones
+          modulares y sistemas ABM en <strong>C++</strong> con <strong>CLion</strong>. Todo tu recorrido anual,
+          cronograma clase por clase, simulacros y reglas claras en un solo lugar.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#cronograma" class="btn btn-gold">Explorar Cronograma 2027</a>
+          <a href="#cursada" class="btn btn-primary">Calculadora de Promoción</a>
+          <a href={LINKS.campusVirtual} target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">
+            Campus Virtual UCSE ↗
+          </a>
+        </div>
+
+        <div class="hero-metrics" aria-label="Cifras clave de la cursada">
+          <div>
+            <strong>4 Módulos</strong>
+            <span>1.º Cuat. PSeInt · 2.º Cuat. C++</span>
+          </div>
+          <div>
+            <strong>14 TPs</strong>
+            <span>Campus Virtual + Defensa en vivo</span>
+          </div>
+          <div>
+            <strong>6 hs / semana</strong>
+            <span>Mar y Jue · 10:30 a 13:00 hs</span>
+          </div>
+          <div>
+            <strong>7 Mesas Anuales</strong>
+            <span>Promoción Directa o Final Regular/Libre</span>
+          </div>
         </div>
       </div>
-
-      <ul class="key-dates">
-        <li><span>Inicio de clases</span><strong>Mar 23/03/2027</strong></li>
-        <li><span>Cursada presencial</span><strong>Mar y Jue · 10:30–13:00</strong></li>
-        <li><span>1.º Cuatrimestre</span><strong>PSeInt (Módulos 1 y 2)</strong></li>
-        <li><span>2.º Cuatrimestre</span><strong>C++ (Módulos 3 y 4)</strong></li>
-        <li><span>Entregas de TPs</span><strong>14 TPs · Campus Virtual</strong></li>
-      </ul>
-    </aside>
+    </div>
   </div>
 
   <div class="container bento-intro">
+    <article class="bento-card bento-emblem">
+      <div class="emblem-card">
+        <img
+          src="/imgs/ayp.png"
+          alt="Emblema de Algoritmos y Programación: Diagramas de flujo, PSeInt y C++"
+          width="260"
+          height="260"
+          fetchpriority="high"
+        />
+        <div class="emblem-caption">
+          <span>Inicio: <strong>Mar 23/03/2027</strong></span>
+          <span>1.º Año · <strong>Plan 2022</strong></span>
+        </div>
+      </div>
+    </article>
+
     <article class="bento-card">
       <h2>Equipo de Cátedra 2027</h2>
       <ul class="clean-list">
@@ -78,25 +119,89 @@ import { LINKS } from '../data/course-data';
 
 <style>
   .hero {
-    background:
-      radial-gradient(circle at 86% 18%, rgb(69 148 225 / 0.28), transparent 44%),
-      radial-gradient(circle at 12% 82%, rgb(229 193 88 / 0.14), transparent 38%),
-      linear-gradient(155deg, var(--ucse-navy-950) 0%, var(--ucse-navy-900) 58%, var(--ucse-royal-700) 100%);
+    position: relative;
+    overflow: hidden;
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto 700px;
+    background: linear-gradient(155deg, var(--ucse-navy-950) 0%, var(--ucse-navy-900) 58%, var(--ucse-royal-700) 100%);
     color: #ffffff;
-    padding-block: clamp(2.75rem, 5vw, 4.5rem) 3.5rem;
+    padding-block: clamp(2.5rem, 5vw, 4.25rem) 3.5rem;
+  }
+
+  .hero-bg-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .hero-bg-img {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    opacity: 0.68;
+    filter: saturate(1.15) contrast(1.06);
+  }
+
+  .hero-canvas {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    display: block;
+    z-index: 1;
+  }
+
+  .hero-bg-scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 86% 18%, rgb(69 148 225 / 0.16), transparent 44%),
+      radial-gradient(circle at 12% 82%, rgb(229 193 88 / 0.1), transparent 38%),
+      linear-gradient(105deg, rgb(4 25 78 / 0.74) 0%, rgb(1 48 91 / 0.46) 52%, rgb(4 25 78 / 0.28) 100%);
+  }
+
+  .hero-inner,
+  .bento-intro {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-block-end: 1.15rem;
+  }
+
+  .motion-toggle {
+    appearance: none;
+    background: rgb(4 25 78 / 0.55);
+    color: rgb(255 255 255 / 0.85);
+    border: 1px solid rgb(255 255 255 / 0.22);
+    border-radius: 999px;
+    padding: 0.3rem 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .motion-toggle:hover,
+  .motion-toggle:focus-visible {
+    background: rgb(255 255 255 / 0.14);
+    border-color: var(--ucse-gold-400);
+    color: #ffffff;
   }
 
   .hero-layout {
-    display: grid;
-    grid-template-columns: 1.3fr 0.8fr;
-    gap: clamp(1.75rem, 4vw, 3rem);
-    align-items: center;
-  }
-
-  @media (width < 900px) {
-    .hero-layout {
-      grid-template-columns: 1fr;
-    }
+    max-inline-size: 46rem;
   }
 
   .hero-pill {
@@ -106,19 +211,74 @@ import { LINKS } from '../data/course-data';
     font-size: 0.82rem;
     font-weight: 600;
     color: var(--ucse-gold-400);
-    background: rgb(255 255 255 / 0.08);
-    border: 1px solid rgb(255 255 255 / 0.18);
+    background: rgb(255 255 255 / 0.1);
+    border: 1px solid rgb(255 255 255 / 0.2);
     padding: 0.35rem 0.85rem;
     border-radius: 999px;
-    margin-block-end: 1.15rem;
   }
 
   .dot {
-    inline-size: 0.5rem;
-    block-size: 0.5rem;
+    inline-size: 0.55rem;
+    block-size: 0.55rem;
     border-radius: 50%;
     background: var(--ucse-gold-400);
     box-shadow: 0 0 0 4px rgb(229 193 88 / 0.25);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .dot {
+      animation: hero-dot-pulse 2.6s ease-in-out infinite;
+    }
+
+    .hero-copy > * {
+      animation: hero-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .hero-copy > *:nth-child(1) { animation-delay: 40ms; }
+    .hero-copy > *:nth-child(2) { animation-delay: 110ms; }
+    .hero-copy > *:nth-child(3) { animation-delay: 180ms; }
+    .hero-copy > *:nth-child(4) { animation-delay: 250ms; }
+
+    .emblem-card {
+      animation: hero-float 6s ease-in-out infinite;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+
+    .btn-gold {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-gold::after {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: -60%;
+      inline-size: 45%;
+      background: linear-gradient(105deg, transparent, rgb(255 255 255 / 0.38), transparent);
+      transform: skewX(-20deg);
+      animation: btn-shimmer 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+  }
+
+  @keyframes hero-dot-pulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgb(229 193 88 / 0.25); }
+    50% { box-shadow: 0 0 0 7px rgb(229 193 88 / 0.08); }
+  }
+
+  @keyframes hero-rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  @keyframes hero-float {
+    0%, 100% { transform: translateY(0px); }
+    50%      { transform: translateY(-6px); }
+  }
+
+  @keyframes btn-shimmer {
+    0%, 70% { inset-inline-start: -60%; }
+    100%    { inset-inline-start: 130%; }
   }
 
   h1 {
@@ -136,7 +296,7 @@ import { LINKS } from '../data/course-data';
   .hero-lead {
     font-size: clamp(1.02rem, 1.35vw, 1.16rem);
     color: rgb(255 255 255 / 0.88);
-    max-inline-size: 40rem;
+    max-inline-size: 42rem;
     margin: 0 0 1.75rem;
   }
 
@@ -144,86 +304,75 @@ import { LINKS } from '../data/course-data';
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
+    margin-block-end: 2.1rem;
   }
 
-  .hero-panel {
-    background: rgb(255 255 255 / 0.07);
-    border: 1px solid rgb(255 255 255 / 0.18);
-    border-radius: var(--radius-lg);
-    padding: 1.4rem;
-    backdrop-filter: blur(8px);
-    box-shadow: var(--shadow-lg);
-  }
-
-  .emblem-head {
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
-    padding-block-end: 1rem;
-    margin-block-end: 0.9rem;
-    border-block-end: 1px solid rgb(255 255 255 / 0.14);
-  }
-
-  .emblem-head img {
-    border-radius: 0.45rem;
-    background: #ffffff;
-    padding: 3px;
-  }
-
-  .emblem-head strong {
-    display: block;
-    font-size: 1rem;
-    color: #ffffff;
-  }
-
-  .emblem-head small {
-    color: var(--ucse-gold-400);
-    font-size: 0.82rem;
-  }
-
-  .key-dates {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  .hero-metrics {
     display: grid;
-    gap: 0.55rem;
+    grid-template-columns: repeat(auto-fit, minmax(10.2rem, 1fr));
+    gap: 0.85rem;
+    padding-block-start: 1.4rem;
+    border-block-start: 1px solid rgb(255 255 255 / 0.16);
   }
 
-  .key-dates li {
-    display: flex;
-    justify-content: space-between;
-    gap: 0.75rem;
-    font-size: 0.88rem;
-    padding-block: 0.3rem;
-    border-block-end: 1px dashed rgb(255 255 255 / 0.12);
-  }
-
-  .key-dates li:last-child {
-    border-block-end: 0;
-  }
-
-  .key-dates span {
-    color: rgb(255 255 255 / 0.75);
-  }
-
-  .key-dates strong {
+  .hero-metrics > div > strong {
+    display: block;
+    font-size: 1.15rem;
     color: #ffffff;
-    font-family: var(--font-mono);
-    font-size: 0.82rem;
+  }
+
+  .hero-metrics > div > span {
+    font-size: 0.81rem;
+    color: rgb(255 255 255 / 0.75);
   }
 
   .bento-intro {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr));
     gap: 1.1rem;
-    margin-block-start: 2.5rem;
+    margin-block-start: 2.6rem;
   }
 
   .bento-card {
     background: rgb(255 255 255 / 0.08);
+    backdrop-filter: blur(8px);
     border: 1px solid rgb(255 255 255 / 0.16);
     border-radius: var(--radius-md);
     padding: 1.25rem;
+  }
+
+  .bento-emblem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.9rem;
+  }
+
+  .emblem-card {
+    background: #ffffff;
+    color: var(--ucse-navy-950);
+    border-radius: var(--radius-md);
+    padding: 0.7rem;
+    box-shadow: var(--shadow-md);
+    border: 2px solid rgb(229 193 88 / 0.55);
+    inline-size: 100%;
+    max-inline-size: 15.5rem;
+    margin-inline: auto;
+  }
+
+  .emblem-card img {
+    border-radius: var(--radius-sm);
+    inline-size: 100%;
+  }
+
+  .emblem-caption {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.79rem;
+    padding-block-start: 0.65rem;
+    color: var(--text-secondary);
   }
 
   .bento-card h2 {
@@ -250,3 +399,189 @@ import { LINKS } from '../data/course-data';
     color: #ffffff;
   }
 </style>
+
+<script>
+  const hero = document.getElementById('inicio');
+  const canvas = document.getElementById('hero-matrix-canvas') as HTMLCanvasElement | null;
+  const toggleBtn = document.getElementById('hero-motion-toggle') as HTMLButtonElement | null;
+
+  if (hero && canvas) {
+    const ctx = canvas.getContext('2d');
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const tokens = [
+      'Algoritmo',
+      'SubProceso',
+      'Mientras',
+      'Si-Entonces',
+      'C++',
+      'struct',
+      'int[]',
+      'const &',
+      'cin >>',
+      'cout <<',
+      '01',
+      'CLion',
+    ];
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let rafId: number | null = null;
+    let isOffscreen = false;
+    let userPaused = reducedMotionQuery.matches;
+
+    interface Particle {
+      x: number;
+      y: number;
+      vx: number;
+      vy: number;
+      token: string;
+      isGold: boolean;
+      alpha: number;
+    }
+
+    let particles: Particle[] = [];
+
+    const syncToggleUi = () => {
+      if (!toggleBtn) return;
+      toggleBtn.textContent = userPaused ? 'Reanudar fondo' : 'Pausar fondo';
+      toggleBtn.setAttribute('aria-label', userPaused ? 'Reanudar animación de fondo' : 'Pausar animación de fondo');
+    };
+
+    const resize = () => {
+      const rect = hero.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = Math.max(rect.width, 320);
+      height = Math.max(rect.height, 400);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      if (ctx) {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      const count = width < 720 ? 20 : 34;
+      particles = Array.from({ length: count }, (_, i) => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.28,
+        vy: 0.14 + Math.random() * 0.24,
+        token: tokens[i % tokens.length],
+        isGold: i % 5 === 0,
+        alpha: 0.24 + Math.random() * 0.22,
+      }));
+    };
+
+    const drawFrame = (advance: boolean) => {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, width, height);
+      ctx.font = '600 12px "JetBrains Mono", ui-monospace, monospace';
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        if (advance) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y > height + 20) {
+            p.y = -16;
+            p.x = Math.random() * width;
+          }
+          if (p.x < -30) p.x = width + 20;
+          if (p.x > width + 30) p.x = -20;
+        }
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const dx = p.x - q.x;
+          const dy = p.y - q.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 145) {
+            ctx.strokeStyle = `rgba(69, 148, 225, ${(1 - dist / 145) * 0.14})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.stroke();
+          }
+        }
+
+        ctx.fillStyle = p.isGold
+          ? `rgba(229, 193, 88, ${p.alpha + 0.08})`
+          : `rgba(147, 197, 253, ${p.alpha})`;
+        ctx.fillText(p.token, p.x + 6, p.y + 4);
+
+        ctx.fillStyle = p.isGold ? 'rgba(229, 193, 88, 0.35)' : 'rgba(69, 148, 225, 0.32)';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    };
+
+    const stopLoop = () => {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    };
+
+    const tick = () => {
+      if (userPaused || isOffscreen) {
+        stopLoop();
+        return;
+      }
+      drawFrame(true);
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const startLoop = () => {
+      if (userPaused || isOffscreen || rafId !== null) return;
+      rafId = requestAnimationFrame(tick);
+    };
+
+    resize();
+    drawFrame(false);
+    syncToggleUi();
+    startLoop();
+
+    window.addEventListener('resize', () => {
+      resize();
+      drawFrame(false);
+    });
+
+    toggleBtn?.addEventListener('click', () => {
+      userPaused = !userPaused;
+      syncToggleUi();
+      if (userPaused) {
+        stopLoop();
+      } else {
+        startLoop();
+      }
+    });
+
+    if ('contentVisibility' in document.documentElement.style) {
+      hero.addEventListener('contentvisibilityautostatechange', (event: Event) => {
+        const cvEvent = event as Event & { skipped?: boolean };
+        isOffscreen = Boolean(cvEvent.skipped);
+        if (isOffscreen) {
+          stopLoop();
+        } else {
+          startLoop();
+        }
+      });
+    } else {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            isOffscreen = !entry.isIntersecting;
+            if (isOffscreen) {
+              stopLoop();
+            } else {
+              startLoop();
+            }
+          });
+        },
+        { rootMargin: '200px' }
+      );
+      observer.observe(hero);
+    }
+  }
+</script>

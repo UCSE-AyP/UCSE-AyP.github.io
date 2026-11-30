@@ -15,10 +15,59 @@ import { LINKS } from '../data/course-data';
       </p>
     </div>
 
+    <div class="cursada-showcase">
+      <div class="cursada-visual">
+        <img
+          src="/imgs/C.jpeg"
+          alt="Ilustración del progreso anual de 14 Trabajos Prácticos y seguimiento gamificado"
+          width="480"
+          height="360"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="cursada-showcase-copy">
+        <span class="badge badge-mod-1">Tu Ruta de Cursada 2027</span>
+        <h3>Constancia semanal + Defensa en Laboratorio</h3>
+        <p>
+          Cada Trabajo Práctico aprobado consolida tu base antes del parcial. En el 2.º cuatrimestre (bloque C++) se
+          suma el tablero gamificado <code>ranking-ayp-c1</code> para seguir tu progreso grupal.
+        </p>
+        <div class="cursada-mini-stats">
+          <div>
+            <strong>14 TPs</strong>
+            <span>Mín. 10 Reg. / 12 Prom.</span>
+          </div>
+          <div>
+            <strong>≥ 70% / 80%</strong>
+            <span>Asistencia presencial</span>
+          </div>
+          <div>
+            <strong>≥ 6 / ≥ 8</strong>
+            <span>En los 4 Parciales</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="cursada-grid">
       <!-- Reglas de Cursada -->
       <div class="card">
         <h3>Reglas Clave de Cursado y TPs</h3>
+        <p class="card-summary">
+          Para regularizar necesitás <strong>70% de asistencia</strong>, <strong>10/14 TPs</strong> y los <strong>4 parciales ≥ 6</strong>.
+          Para promocionar directamente: <strong>80% de asistencia</strong>, <strong>12/14 TPs</strong>, <strong>4 parciales ≥ 8</strong> y <strong>Coloquio ≥ 7</strong>.
+        </p>
+
+        <details class="clean-details">
+          <summary class="clean-toggle">
+            <span class="toggle-closed">Ver desglose de entregas, ranking y levantamiento de nota</span>
+            <span class="toggle-open">Ocultar desglose</span>
+            <svg class="toggle-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </summary>
+          <div class="clean-expand-body">
         <div class="rules-cards">
           <div class="rule-item">
             <span class="rule-badge ok">14 TPs</span>
@@ -57,6 +106,8 @@ import { LINKS } from '../data/course-data';
           <strong>Levantamiento de nota (Promoción):</strong> si aprobaste un parcial con nota <code>6</code> o <code>7</code>,
           podés rendir recuperatorio para subir a ≥ 8 <strong>una única vez en todo el año</strong> (solo sobre parciales ya aprobados).
         </div>
+          </div>
+        </details>
       </div>
 
       <!-- Calculadora Interactiva de Regularidad / Promoción -->
@@ -106,6 +157,20 @@ import { LINKS } from '../data/course-data';
             </div>
           </fieldset>
         </form>
+
+        <div class="calc-meter" aria-hidden="true">
+          <div class="calc-meter-track">
+            <div class="calc-meter-fill ok" id="calc-meter-fill" style="inline-size: 81%;"></div>
+            <span class="calc-marker" style="inset-inline-start: 60%;" title="Regular: 6.0"></span>
+            <span class="calc-marker promo" style="inset-inline-start: 80%;" title="Promoción: 8.0"></span>
+          </div>
+          <div class="calc-meter-labels">
+            <span>0</span>
+            <span style="inset-inline-start: 60%;">6 Regular</span>
+            <span style="inset-inline-start: 80%;">8 Promoción</span>
+            <span>10</span>
+          </div>
+        </div>
 
         <div class="calc-result" aria-live="polite">
           <div>
@@ -159,6 +224,17 @@ import { LINKS } from '../data/course-data';
     const avgEl = document.getElementById('calc-avg')!;
     const statusEl = document.getElementById('calc-status')!;
     const reasonEl = document.getElementById('calc-reason')!;
+    const meterFill = document.getElementById('calc-meter-fill') as HTMLElement | null;
+
+    const isPromo = att >= 80 && tps >= 12 && allProm && col >= 7;
+    const isRegular = att >= 70 && tps >= 10 && allReg;
+    const displayAvg = isPromo ? avgPromocion : avgParciales;
+
+    if (meterFill) {
+      const pct = Math.min(100, Math.max(0, (displayAvg / 10) * 100));
+      meterFill.style.inlineSize = `${pct.toFixed(1)}%`;
+      meterFill.className = isPromo ? 'calc-meter-fill ok' : isRegular ? 'calc-meter-fill warn' : 'calc-meter-fill danger';
+    }
 
     if (att >= 80 && tps >= 12 && allProm && col >= 7) {
       avgEl.textContent = avgPromocion.toFixed(2);
@@ -201,10 +277,143 @@ import { LINKS } from '../data/course-data';
     white-space: nowrap;
   }
 
+  .cursada-showcase {
+    display: grid;
+    grid-template-columns: 0.85fr 1.25fr;
+    gap: 1.5rem;
+    align-items: center;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-sm);
+    margin-block-end: 1.5rem;
+  }
+
+  @media (width < 820px) {
+    .cursada-showcase {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .cursada-visual {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-page);
+  }
+
+  .cursada-visual img {
+    inline-size: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .cursada-showcase-copy h3 {
+    margin: 0.65rem 0 0.45rem;
+    font-size: 1.25rem;
+    color: var(--ucse-navy-950);
+  }
+
+  .cursada-showcase-copy p {
+    margin: 0 0 1rem;
+    font-size: 0.93rem;
+    color: var(--text-secondary);
+  }
+
+  .cursada-mini-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  @media (width < 520px) {
+    .cursada-mini-stats {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .cursada-mini-stats > div {
+    background: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0.6rem 0.75rem;
+  }
+
+  .cursada-mini-stats strong {
+    display: block;
+    font-size: 0.92rem;
+    color: var(--ucse-navy-900);
+  }
+
+  .cursada-mini-stats span {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
+
   .cursada-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
     gap: 1.5rem;
+    align-items: start;
+  }
+
+  .card-summary {
+    margin: 0 0 0.75rem;
+    font-size: 0.91rem;
+    color: var(--text-secondary);
+  }
+
+  .calc-meter {
+    margin-block: 1rem 0.25rem;
+  }
+
+  .calc-meter-track {
+    position: relative;
+    block-size: 0.7rem;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .calc-meter-fill {
+    block-size: 100%;
+    border-radius: 999px;
+    @media (prefers-reduced-motion: no-preference) {
+      transition: inline-size 0.2s ease, background-color 0.2s ease;
+    }
+  }
+
+  .calc-meter-fill.ok     { background: var(--status-ok); }
+  .calc-meter-fill.warn   { background: var(--ucse-gold-500); }
+  .calc-meter-fill.danger { background: var(--status-danger); }
+
+  .calc-marker {
+    position: absolute;
+    inset-block: 0;
+    inline-size: 2px;
+    background: var(--ucse-navy-950);
+    opacity: 0.45;
+  }
+
+  .calc-marker.promo {
+    opacity: 0.7;
+  }
+
+  .calc-meter-labels {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    margin-block-start: 0.35rem;
+  }
+
+  .calc-meter-labels span[style] {
+    position: absolute;
+    transform: translateX(-50%);
   }
 
   .card h3 {

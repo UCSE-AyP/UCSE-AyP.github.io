@@ -94,6 +94,16 @@ const schedule = (rawSchedule as RawClassItem[]).map(classifyEntry);
       </p>
     </div>
 
+    <details class="clean-details schedule-collapsible" id="schedule-collapsible" open>
+      <summary class="clean-toggle schedule-master-toggle">
+        <span class="toggle-closed">Ver cronograma clase por clase ({schedule.length} fechas · buscador y filtros)</span>
+        <span class="toggle-open">Ocultar cronograma interactivo</span>
+        <svg class="toggle-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </summary>
+
+      <div class="clean-expand-body">
     <div class="schedule-controls">
       <search class="search-box">
         <label for="schedule-search" class="sr-only">Buscar tema, TP, subtema o fecha en el cronograma</label>
@@ -192,11 +202,26 @@ const schedule = (rawSchedule as RawClassItem[]).map(classifyEntry);
         </tbody>
       </table>
     </div>
+      </div>
+    </details>
   </div>
 </section>
 
 <script>
+  const scheduleCollapsible = document.getElementById('schedule-collapsible') as HTMLDetailsElement | null;
   const searchInput = document.getElementById('schedule-search') as HTMLInputElement | null;
+
+  if (scheduleCollapsible && window.matchMedia('(width < 768px)').matches && window.location.hash !== '#cronograma') {
+    scheduleCollapsible.open = false;
+  }
+
+  document.querySelectorAll<HTMLAnchorElement>('a[href="#cronograma"]').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (scheduleCollapsible) {
+        scheduleCollapsible.open = true;
+      }
+    });
+  });
   const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter-chip'));
   const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('#schedule-tbody tr'));
   const countEl = document.getElementById('schedule-count');
@@ -283,6 +308,30 @@ const schedule = (rawSchedule as RawClassItem[]).map(classifyEntry);
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+  }
+
+  .schedule-collapsible {
+    margin-block-start: 0;
+  }
+
+  .schedule-master-toggle {
+    background: var(--bg-surface);
+    border: 1.5px solid var(--border-strong);
+    padding: 0.85rem 1.1rem;
+    font-size: 0.95rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  @media (width < 768px) {
+    .schedule-collapsible:not([open]) .schedule-master-toggle {
+      background: var(--ucse-navy-900);
+      border-color: var(--ucse-navy-900);
+      color: #ffffff;
+    }
+
+    #schedule-wrapper {
+      max-block-size: 62vh;
+    }
   }
 
   .schedule-controls {

@@ -17,39 +17,62 @@ import { MODULES } from '../data/course-data';
     <div class="modules-grid">
       {MODULES.map((mod) => (
         <article class="module-card" style={`--mod-accent: ${mod.accentVar}`}>
-          <div class="module-top">
-            <span class={`badge ${mod.badgeClass}`}>Módulo {mod.num}</span>
-            <span class="module-period">{mod.period}</span>
+          <div class="module-banner">
+            <img
+              src={`/imgs/B-M${mod.num}.jpeg`}
+              alt={`Ilustración 3D del Módulo ${mod.num}: ${mod.title}`}
+              class="module-cover"
+              width="560"
+              height="315"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="module-top">
+              <span class={`badge ${mod.badgeClass}`}>Módulo {mod.num}</span>
+              <span class="module-period">{mod.period}</span>
+            </div>
           </div>
 
           <h3>{mod.title}</h3>
           <p class="module-sub">{mod.subtitle}</p>
 
-          <div class="units-list">
-            {mod.units.map((u) => (
-              <div class="unit-block">
-                <strong>{u.code}: {u.name}</strong>
-                <ul>
-                  {u.topics.map((t) => <li>{t}</li>)}
-                </ul>
-              </div>
-            ))}
-          </div>
-
           <div class="tech-pills" aria-label="Herramientas del módulo">
             {mod.techStack.map((tech) => <span class="tech-pill">{tech}</span>)}
           </div>
 
-          <div class="module-footer">
-            <div>
-              <small>Parcial Módulo {mod.num}</small>
-              <strong>{mod.examDate}</strong>
-              <small class="recup-note">{mod.recupInfo}</small>
+          <details class="clean-details">
+            <summary class="clean-toggle">
+              <span class="toggle-closed">Ver unidades, fechas de parcial y simulacro</span>
+              <span class="toggle-open">Ocultar detalles</span>
+              <svg class="toggle-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+
+            <div class="clean-expand-body module-expand-stack">
+              <div class="units-list">
+                {mod.units.map((u) => (
+                  <div class="unit-block">
+                    <strong>{u.code}: {u.name}</strong>
+                    <ul>
+                      {u.topics.map((t) => <li>{t}</li>)}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+
+              <div class="module-footer">
+                <div>
+                  <small>Parcial Módulo {mod.num}</small>
+                  <strong>{mod.examDate}</strong>
+                  <small class="recup-note">{mod.recupInfo}</small>
+                </div>
+                <a href={mod.simulacroUrl} target="_blank" rel="noopener noreferrer" class="simulacro-btn">
+                  Simulacro ({mod.simulacroDate}) ↗
+                </a>
+              </div>
             </div>
-            <a href={mod.simulacroUrl} target="_blank" rel="noopener noreferrer" class="simulacro-btn">
-              Simulacro ({mod.simulacroDate}) ↗
-            </a>
-          </div>
+          </details>
         </article>
       ))}
     </div>
@@ -61,6 +84,12 @@ import { MODULES } from '../data/course-data';
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 31rem), 1fr));
     gap: 1.5rem;
+    align-items: start;
+  }
+
+  .module-expand-stack {
+    display: grid;
+    gap: 1rem;
   }
 
   .module-card {
@@ -75,18 +104,63 @@ import { MODULES } from '../data/course-data';
     gap: 0.9rem;
   }
 
+  .module-banner {
+    position: relative;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--ucse-navy-950);
+    border: 1px solid var(--border-subtle);
+    aspect-ratio: 16 / 9;
+  }
+
+  .module-banner::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    block-size: 42%;
+    background: linear-gradient(180deg, rgb(4 25 78 / 0.72), transparent);
+    pointer-events: none;
+  }
+
+  .module-cover {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    display: block;
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+
+  .module-card:hover .module-cover {
+    @media (prefers-reduced-motion: no-preference) {
+      transform: scale(1.04);
+    }
+  }
+
   .module-top {
+    position: absolute;
+    inset-block-start: 0.75rem;
+    inset-inline: 0.75rem;
+    z-index: 1;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 0.5rem;
+    flex-wrap: wrap;
   }
 
   .module-period {
     font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    font-weight: 600;
+    font-size: 0.78rem;
+    color: var(--ucse-navy-950);
+    background: rgb(255 255 255 / 0.92);
+    backdrop-filter: blur(4px);
+    padding: 0.22rem 0.6rem;
+    border-radius: 0.35rem;
+    font-weight: 700;
+    box-shadow: var(--shadow-sm);
   }
 
   .module-card h3 {

@@ -31,6 +31,18 @@ const mesasReferencia2026 = [
           <span class="step-tag">2 Instancias</span>
         </div>
         <h3>Examen Final Regular</h3>
+        <p class="final-summary">
+          Código en C++ (<code>struct</code> y ABM en CLion + OBS) seguido de defensa oral teórica integral.
+        </p>
+        <details class="clean-details">
+          <summary class="clean-toggle">
+            <span class="toggle-closed">Ver las 2 instancias en detalle</span>
+            <span class="toggle-open">Ocultar instancias</span>
+            <svg class="toggle-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </summary>
+          <div class="clean-expand-body">
         <ol class="final-steps">
           <li>
             <strong>1.º Instancia Práctica (Código C++):</strong> se rinde un examen en computadora (entorno CLion + OBS)
@@ -42,6 +54,8 @@ const mesasReferencia2026 = [
             <strong>examen oral con preguntas teóricas integrales</strong> de toda la materia.
           </li>
         </ol>
+          </div>
+        </details>
       </article>
 
       <article class="card final-card libre">
@@ -50,6 +64,18 @@ const mesasReferencia2026 = [
           <span class="step-tag">Código Ampliado + Oral</span>
         </div>
         <h3>Examen Final Libre</h3>
+        <p class="final-summary">
+          Desarrollo completo en C++ sumando operaciones sobre matrices (mínimo 70%) + examen oral integral.
+        </p>
+        <details class="clean-details">
+          <summary class="clean-toggle">
+            <span class="toggle-closed">Ver las 2 instancias en detalle</span>
+            <span class="toggle-open">Ocultar instancias</span>
+            <svg class="toggle-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </summary>
+          <div class="clean-expand-body">
         <ol class="final-steps">
           <li>
             <strong>1.º Instancia Práctica (Código C++ + Matrices):</strong> además de un desarrollo en código similar al
@@ -60,22 +86,34 @@ const mesasReferencia2026 = [
             pasás también a un <strong>examen oral teórico integral</strong>.
           </li>
         </ol>
+          </div>
+        </details>
       </article>
     </div>
 
     <!-- Banner Guía de Estudio Teórica (Coloquio y Finales) -->
     <div class="guide-banner">
-      <div>
+      <div class="guide-visual">
+        <img
+          src="/imgs/D.jpeg"
+          alt="Ilustración de preparación en CLion y evaluación final"
+          width="480"
+          height="270"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="guide-copy">
         <span class="badge badge-sprint">Recurso Oficial de Cátedra</span>
         <h3>Guía de Estudio para la Parte Teórica (Coloquio y Exámenes Finales)</h3>
         <p>
           Prepará tanto el <strong>Coloquio Teórico de Promoción</strong> como la <strong>instancia oral de Exámenes Finales
           (Regulares y Libres)</strong> con la guía oficial de conceptos, memoria, contratos modulares y estructuras de datos.
         </p>
+        <a href={LINKS.guiaTeorica} target="_blank" rel="noopener noreferrer" class="btn btn-primary guide-cta">
+          Abrir Guía de Estudio Teórica ↗
+        </a>
       </div>
-      <a href={LINKS.guiaTeorica} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-        Abrir Guía de Estudio Teórica ↗
-      </a>
     </div>
 
     <!-- 7 Mesas de Exámenes Finales (Referencia 2026) -->
@@ -123,7 +161,14 @@ const mesasReferencia2026 = [
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
     gap: 1.5rem;
+    align-items: start;
     margin-block-end: 1.5rem;
+  }
+
+  .final-summary {
+    margin: 0 0 0.65rem;
+    font-size: 0.91rem;
+    color: var(--text-secondary);
   }
 
   .final-card {
@@ -169,11 +214,10 @@ const mesasReferencia2026 = [
   }
 
   .guide-banner {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 0.9fr 1.25fr;
     align-items: center;
-    justify-content: space-between;
-    gap: 1.25rem;
+    gap: 1.5rem;
     background: linear-gradient(135deg, var(--ucse-sky-50) 0%, #ffffff 100%);
     border: 1px solid var(--border-strong);
     border-inline-start: 4px solid var(--ucse-gold-500);
@@ -183,13 +227,32 @@ const mesasReferencia2026 = [
     box-shadow: var(--shadow-sm);
   }
 
-  .guide-banner > div {
-    max-inline-size: 46rem;
+  @media (width < 820px) {
+    .guide-banner {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .guide-visual {
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--ucse-navy-950);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .guide-visual img {
+    inline-size: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .guide-cta {
+    margin-block-start: 1rem;
   }
 
   .guide-banner h3 {
-    margin: 0.45rem 0 0.35rem;
-    font-size: 1.15rem;
+    margin: 0.55rem 0 0.4rem;
+    font-size: 1.18rem;
     color: var(--ucse-navy-950);
   }
 
