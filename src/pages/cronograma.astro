@@ -1,0 +1,730 @@
+---
+import CheatsheetLayout from '../layouts/CheatsheetLayout.astro';
+import { SCHEDULE_ITEMS, SCHEDULE_COUNTS } from '../data/schedule';
+
+const FILTERS = [
+  { key: 'all', label: `Todos (${SCHEDULE_COUNTS.all})` },
+  { key: 'mod-1', label: `Módulo 1 (${SCHEDULE_COUNTS['mod-1']})` },
+  { key: 'mod-2', label: `Módulo 2 (${SCHEDULE_COUNTS['mod-2']})` },
+  { key: 'mod-3', label: `Módulo 3 (${SCHEDULE_COUNTS['mod-3']})` },
+  { key: 'mod-4', label: `Módulo 4 (${SCHEDULE_COUNTS['mod-4']})` },
+  { key: 'exam', label: `Parciales & Recup. (${SCHEDULE_COUNTS.exam})` },
+  { key: 'simulacro', label: `Simulacros (${SCHEDULE_COUNTS.simulacro})` },
+  { key: 'holiday', label: `Feriados & Receso (${SCHEDULE_COUNTS.holiday})` },
+];
+---
+
+<CheatsheetLayout
+  title="Cronograma 2027 | Algoritmos y Programación — UCSE DASS"
+  description="Cronograma interactivo clase por clase de Algoritmos y Programación (2027) con búsqueda, filtros por módulo/parcial/simulacro sincronizados por URL, teoría, TPs y subtemas."
+  activeNav="schedule"
+  currentLabel="Cronograma Interactivo 2027"
+>
+  <section class="sch-hero">
+    <div class="container">
+      <div class="hero-crumb no-print">
+        <a href="/">Portal Algoritmos y Programación</a>
+        <span aria-hidden="true">/</span>
+        <span>Cronograma 2027</span>
+      </div>
+
+      <div class="sch-hero-grid">
+        <div class="sch-hero-copy">
+          <div class="sch-pill-row">
+            <span class="sch-eyebrow-dark">
+              <span class="dot" aria-hidden="true"></span>
+              Planificación Día por Día · Martes y Jueves
+            </span>
+          </div>
+          <h1>Cronograma Interactivo 2027</h1>
+          <p class="sch-hero-lead">
+            Explorá todas las fechas del ciclo lectivo, filtrá por módulo, parcial, simulacro o palabra clave, y
+            desplegá cada encuentro para ver su teoría, actividad práctica / TP y subtemas. Los filtros se sincronizan
+            con la URL para guardar o compartir una vista exacta.
+          </p>
+        </div>
+
+        <div class="sch-hero-stats" aria-label="Resumen del cronograma">
+          <div class="stat-box">
+            <strong>{SCHEDULE_COUNTS.all}</strong>
+            <span>Fechas</span>
+          </div>
+          <div class="stat-box">
+            <strong>{SCHEDULE_COUNTS.exam}</strong>
+            <span>Parciales</span>
+          </div>
+          <div class="stat-box">
+            <strong>{SCHEDULE_COUNTS.simulacro}</strong>
+            <span>Simulacros</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sch-hero-toolbar no-print">
+        <div class="sch-search-wrap">
+          <svg class="sch-search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <label for="schedule-search" class="sr-only">Buscar tema, TP, subtema o fecha en el cronograma</label>
+          <input
+            type="search"
+            id="schedule-search"
+            class="sch-search-input"
+            placeholder="Buscar tema, TP o subtema (ej: PSeInt, SubProceso, Mientras, Burbuja, struct, TP 10, 27/05)..."
+            autocomplete="off"
+          />
+          <kbd class="sch-search-kbd" aria-hidden="true">/</kbd>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section sch-content-section">
+    <div class="container">
+      <div class="sch-controls no-print">
+        <div class="filter-bar" role="group" aria-label="Filtrar cronograma por categoría">
+          {FILTERS.map((f, idx) => (
+            <button
+              type="button"
+              class={`filter-chip ${idx === 0 ? 'is-active' : ''}`}
+              data-filter={f.key}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+
+        <div class="schedule-meta-bar">
+          <span id="schedule-count" role="status" aria-live="polite">
+            Mostrando {SCHEDULE_ITEMS.length} de {SCHEDULE_ITEMS.length} fechas del ciclo 2027
+          </span>
+
+          <div class="schedule-meta-actions">
+            <button type="button" id="reset-schedule-filters" class="btn-link btn-link-muted" hidden>
+              Limpiar filtros
+            </button>
+            <button type="button" id="toggle-all-subtopics" class="btn-link" aria-expanded="false">
+              <span class="expand-lbl">Expandir detalle de todas las clases</span>
+              <span class="collapse-lbl" hidden>Contraer detalle de todas las clases</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <p id="schedule-empty" class="sch-empty-state" hidden>
+        No se encontraron fechas que coincidan con los filtros actuales.
+        <button type="button" id="empty-reset-btn" class="btn-link">Restablecer vista completa</button>
+      </p>
+
+      <div tabindex="0" role="region" aria-labelledby="schedule-table-caption" class="table-wrapper sch-table-wrapper" id="schedule-wrapper">
+        <table class="schedule-table">
+          <caption id="schedule-table-caption">Cronograma completo de clases, TPs, simulacros y parciales 2027</caption>
+          <thead>
+            <tr>
+              <th scope="col">Fecha</th>
+              <th scope="col">Módulo / Tipo</th>
+              <th scope="col">Clase, Aula Virtual y Detalle</th>
+              <th scope="col">Trabajo Práctico</th>
+            </tr>
+          </thead>
+          <tbody id="schedule-tbody">
+            {SCHEDULE_ITEMS.map((row) => (
+              <tr
+                data-mod={row.modKey}
+                data-cat={row.category}
+                data-search={row.searchBlob}
+              >
+                <th scope="row">
+                  <span>{row.fecha}</span>
+                  <small class="day-pill">{row.dayName}</small>
+                </th>
+                <td>
+                  <span class={`badge ${row.badgeClass}`}>{row.tagText}</span>
+                </td>
+                <td>
+                  <div class="topic-header">
+                    <strong class="topic-title">{row.tema}</strong>
+                    {row.urlClase && (
+                      <a href={row.urlClase} target="_blank" rel="noopener noreferrer" class="class-link">
+                        {row.isSimulacro ? 'Abrir simulacro ↗' : 'Abrir clase ↗'}
+                      </a>
+                    )}
+                  </div>
+
+                  {(row.teoria || row.actividad || row.subtemas.length > 0) && (
+                    <details class="disclosure subtopics-disclosure">
+                      <summary>
+                        Ver detalle de clase {row.subtemas.length > 0 ? `(${row.subtemas.length} subtemas)` : ''}
+                      </summary>
+                      <div class="disclosure-body">
+                        {row.teoria && (
+                          <p class="row-detail"><strong>Teoría:</strong> {row.teoria}</p>
+                        )}
+                        {row.actividad && (
+                          <p class="row-detail"><strong>Actividad:</strong> {row.actividad}</p>
+                        )}
+                        {row.subtemas.length > 0 && (
+                          <ul class="subtopics-list">
+                            {row.subtemas.map((sub) => <li>{sub}</li>)}
+                          </ul>
+                        )}
+                      </div>
+                    </details>
+                  )}
+                </td>
+                <td>
+                  {row.tpBadge ? (
+                    <span class="badge badge-sprint">{row.tpBadge}</span>
+                  ) : (
+                    <span class="muted-dash">—</span>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</CheatsheetLayout>
+
+<script>
+  const VALID_FILTERS = new Set(['all', 'mod-1', 'mod-2', 'mod-3', 'mod-4', 'exam', 'simulacro', 'holiday']);
+
+  const searchInput = document.getElementById('schedule-search') as HTMLInputElement | null;
+  const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter-chip'));
+  const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('#schedule-tbody tr'));
+  const wrapper = document.getElementById('schedule-wrapper');
+  const emptyState = document.getElementById('schedule-empty');
+  const countEl = document.getElementById('schedule-count');
+  const resetBtn = document.getElementById('reset-schedule-filters');
+  const emptyResetBtn = document.getElementById('empty-reset-btn');
+  const toggleAllBtn = document.getElementById('toggle-all-subtopics') as HTMLButtonElement | null;
+  const disclosures = Array.from(document.querySelectorAll<HTMLDetailsElement>('#schedule-tbody details.subtopics-disclosure'));
+
+  // Leer parámetros iniciales de la URL (?filtro=..., ?filter=..., ?q=..., ?expandir=1)
+  const params = new URLSearchParams(window.location.search);
+  const rawFilter = (params.get('filtro') || params.get('filter') || 'all').trim().toLowerCase();
+  let activeFilter = VALID_FILTERS.has(rawFilter) ? rawFilter : 'all';
+  const initialQuery = (params.get('q') || '').trim();
+  const initialExpand = params.get('expandir') === '1' || params.get('expandir') === 'true';
+
+  if (searchInput && initialQuery) {
+    searchInput.value = initialQuery;
+  }
+
+  function syncChipUi() {
+    for (const btn of filterButtons) {
+      const isMatch = (btn.dataset.filter || 'all') === activeFilter;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-pressed', String(isMatch));
+    }
+  }
+
+  function syncUrl() {
+    const next = new URLSearchParams();
+    if (activeFilter !== 'all') next.set('filtro', activeFilter);
+    const q = (searchInput?.value || '').trim();
+    if (q) next.set('q', q);
+    const queryStr = next.toString();
+    const targetUrl = queryStr ? `${window.location.pathname}?${queryStr}` : window.location.pathname;
+    window.history.replaceState(null, '', targetUrl);
+  }
+
+  function syncToggleAllLabel() {
+    if (!toggleAllBtn) return;
+    const visibleDisclosures = disclosures.filter((d) => !d.closest('tr')?.hidden);
+    const allOpen = visibleDisclosures.length > 0 && visibleDisclosures.every((d) => d.open);
+    toggleAllBtn.setAttribute('aria-expanded', String(allOpen));
+    const exp = toggleAllBtn.querySelector<HTMLElement>('.expand-lbl');
+    const col = toggleAllBtn.querySelector<HTMLElement>('.collapse-lbl');
+    if (exp && col) {
+      exp.hidden = allOpen;
+      col.hidden = !allOpen;
+    }
+  }
+
+  function applyScheduleFilter(updateHistory = true, forceExpand = false) {
+    const q = (searchInput?.value || '').trim().toLowerCase();
+    let visibleCount = 0;
+
+    for (const row of rows) {
+      const mod = row.dataset.mod || '';
+      const cat = row.dataset.cat || '';
+      const blob = row.dataset.search || '';
+
+      const matchesFilter =
+        activeFilter === 'all' ||
+        (activeFilter === 'exam' && cat === 'exam') ||
+        (activeFilter === 'simulacro' && cat === 'simulacro') ||
+        (activeFilter === 'holiday' && cat === 'holiday') ||
+        (activeFilter.startsWith('mod-') && mod === activeFilter && cat !== 'holiday');
+
+      const matchesQuery = !q || blob.includes(q);
+      const show = matchesFilter && matchesQuery;
+      row.hidden = !show;
+
+      if (show) {
+        visibleCount++;
+        const det = row.querySelector<HTMLDetailsElement>('details.subtopics-disclosure');
+        if (det) {
+          if (forceExpand) {
+            det.open = true;
+          } else if (q.length >= 2 && det.textContent?.toLowerCase().includes(q)) {
+            det.open = true;
+          }
+        }
+      }
+    }
+
+    if (countEl) {
+      countEl.textContent = `Mostrando ${visibleCount} de ${rows.length} fechas del ciclo 2027`;
+    }
+
+    if (emptyState && wrapper) {
+      const noResults = visibleCount === 0;
+      emptyState.hidden = !noResults;
+      wrapper.hidden = noResults;
+    }
+
+    if (resetBtn) {
+      resetBtn.hidden = activeFilter === 'all' && !q;
+    }
+
+    syncChipUi();
+    syncToggleAllLabel();
+    if (updateHistory) syncUrl();
+  }
+
+  function resetAll() {
+    activeFilter = 'all';
+    if (searchInput) searchInput.value = '';
+    for (const d of disclosures) d.open = false;
+    applyScheduleFilter(true, false);
+    searchInput?.focus();
+  }
+
+  syncChipUi();
+  applyScheduleFilter(false, initialExpand);
+
+  searchInput?.addEventListener('input', () => applyScheduleFilter(true, false));
+
+  for (const btn of filterButtons) {
+    btn.addEventListener('click', () => {
+      activeFilter = btn.dataset.filter || 'all';
+      applyScheduleFilter(true, false);
+    });
+  }
+
+  resetBtn?.addEventListener('click', resetAll);
+  emptyResetBtn?.addEventListener('click', resetAll);
+
+  toggleAllBtn?.addEventListener('click', () => {
+    const expand = toggleAllBtn.getAttribute('aria-expanded') !== 'true';
+    for (const d of disclosures) {
+      if (!d.closest('tr')?.hidden) {
+        d.open = expand;
+      }
+    }
+    syncToggleAllLabel();
+  });
+
+  document.getElementById('schedule-tbody')?.addEventListener(
+    'toggle',
+    () => syncToggleAllLabel(),
+    { capture: true }
+  );
+
+  document.addEventListener('keydown', (e) => {
+    if (
+      e.key === '/' &&
+      document.activeElement?.tagName !== 'INPUT' &&
+      document.activeElement?.tagName !== 'TEXTAREA' &&
+      !e.ctrlKey &&
+      !e.metaKey
+    ) {
+      e.preventDefault();
+      searchInput?.focus();
+    } else if (e.key === 'Escape' && document.activeElement === searchInput && searchInput?.value) {
+      searchInput.value = '';
+      applyScheduleFilter(true, false);
+    }
+  });
+</script>
+
+<style>
+  .sr-only {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .sch-hero {
+    background:
+      radial-gradient(circle at 86% 20%, rgb(69 148 225 / 0.22), transparent 44%),
+      radial-gradient(circle at 12% 85%, rgb(229 193 88 / 0.14), transparent 42%),
+      linear-gradient(155deg, var(--ucse-navy-950) 0%, var(--ucse-navy-900) 60%, var(--ucse-royal-700) 100%);
+    color: #ffffff;
+    padding-block: clamp(2rem, 4vw, 3.25rem) 2rem;
+    border-block-end: 3px solid var(--ucse-gold-400);
+  }
+
+  .hero-crumb {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.82rem;
+    color: rgb(255 255 255 / 0.72);
+    margin-block-end: 1.1rem;
+  }
+
+  .hero-crumb a {
+    color: rgb(255 255 255 / 0.88);
+    text-decoration: none;
+  }
+
+  .hero-crumb a:hover {
+    color: var(--ucse-gold-400);
+    text-decoration: underline;
+  }
+
+  .sch-hero-grid {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .sch-hero-copy {
+    max-inline-size: 46rem;
+  }
+
+  .sch-pill-row {
+    margin-block-end: 0.75rem;
+  }
+
+  .sch-eyebrow-dark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: rgb(255 255 255 / 0.1);
+    border: 1px solid rgb(255 255 255 / 0.2);
+    padding: 0.28rem 0.78rem;
+    border-radius: 999px;
+  }
+
+  .sch-eyebrow-dark .dot {
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: 50%;
+    background: var(--ucse-gold-400);
+  }
+
+  .sch-hero h1 {
+    font-size: clamp(1.9rem, 4vw, 2.75rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    margin: 0 0 0.65rem;
+  }
+
+  .sch-hero-lead {
+    margin: 0;
+    font-size: 1.02rem;
+    color: rgb(255 255 255 / 0.86);
+  }
+
+  .sch-hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(5.2rem, 1fr));
+    gap: 0.65rem;
+  }
+
+  .stat-box {
+    background: rgb(255 255 255 / 0.09);
+    border: 1px solid rgb(255 255 255 / 0.18);
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 0.9rem;
+    text-align: center;
+  }
+
+  .stat-box strong {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 1.35rem;
+    line-height: 1.2;
+    color: var(--ucse-gold-400);
+  }
+
+  .stat-box span {
+    font-size: 0.74rem;
+    color: rgb(255 255 255 / 0.78);
+  }
+
+  .sch-hero-toolbar {
+    margin-block-start: 1.5rem;
+  }
+
+  .sch-search-wrap {
+    position: relative;
+    max-inline-size: 40rem;
+  }
+
+  .sch-search-icon {
+    position: absolute;
+    inset-inline-start: 0.85rem;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    color: rgb(255 255 255 / 0.65);
+    pointer-events: none;
+  }
+
+  .sch-search-input {
+    inline-size: 100%;
+    padding: 0.72rem 2.75rem 0.72rem 2.55rem;
+    font-family: inherit;
+    font-size: 0.94rem;
+    color: #ffffff;
+    background: rgb(4 25 78 / 0.55);
+    border: 1px solid rgb(255 255 255 / 0.25);
+    border-radius: var(--radius-sm);
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .sch-search-input::placeholder {
+    color: rgb(255 255 255 / 0.62);
+  }
+
+  .sch-search-input:focus-visible {
+    outline: 3px solid var(--ucse-gold-400);
+    outline-offset: 2px;
+    background: rgb(4 25 78 / 0.82);
+  }
+
+  .sch-search-kbd {
+    position: absolute;
+    inset-inline-end: 0.65rem;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: rgb(255 255 255 / 0.72);
+    border: 1px solid rgb(255 255 255 / 0.28);
+    border-radius: 0.3rem;
+    padding: 0.08rem 0.38rem;
+    pointer-events: none;
+  }
+
+  .sch-content-section {
+    padding-block: 2rem 4rem;
+  }
+
+  .sch-controls {
+    display: grid;
+    gap: 0.95rem;
+    margin-block-end: 1.25rem;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .filter-chip {
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 0.45rem 0.88rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .filter-chip:hover {
+    border-color: var(--ucse-sky-500);
+    color: var(--ucse-navy-900);
+  }
+
+  .filter-chip.is-active {
+    background: var(--ucse-navy-900);
+    border-color: var(--ucse-navy-900);
+    color: #ffffff;
+  }
+
+  .schedule-meta-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+
+  .schedule-meta-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .btn-link {
+    background: none;
+    border: 0;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--ucse-sky-600);
+    cursor: pointer;
+    padding: 0.2rem 0;
+  }
+
+  .btn-link:hover {
+    text-decoration: underline;
+  }
+
+  .btn-link-muted {
+    color: var(--status-danger);
+  }
+
+  .sch-table-wrapper {
+    max-block-size: none;
+  }
+
+  /* Evitar que display: block en @container pise el atributo hidden al filtrar en móvil */
+  .schedule-table tbody tr[hidden] {
+    display: none !important;
+  }
+
+  .day-pill {
+    display: inline-block;
+    margin-inline-start: 0.35rem;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .topic-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .topic-title {
+    color: var(--ucse-navy-950);
+  }
+
+  .class-link {
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  .class-link:hover {
+    text-decoration: underline;
+  }
+
+  .subtopics-disclosure {
+    margin-block-start: 0.5rem;
+    background: var(--bg-page);
+  }
+
+  .subtopics-disclosure > summary {
+    padding: 0.45rem 0.7rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ucse-royal-700);
+  }
+
+  .row-detail {
+    margin: 0 0 0.45rem;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+  }
+
+  .subtopics-list {
+    margin: 0.35rem 0 0;
+    padding-inline-start: 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 0.25rem 1.25rem;
+    font-size: 0.82rem;
+  }
+
+  .muted-dash {
+    color: var(--text-muted);
+  }
+
+  .sch-empty-state {
+    margin: 0;
+    background: var(--bg-surface);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 2rem;
+    text-align: center;
+    color: var(--text-secondary);
+  }
+
+  @media print {
+    .sch-hero {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      padding-block: 0 1rem !important;
+      border-block-end: 2px solid #04194e !important;
+    }
+
+    .sch-hero-lead {
+      color: #334155 !important;
+    }
+
+    .stat-box {
+      border: 1px solid #d8e2ef !important;
+    }
+
+    .stat-box strong {
+      color: #04194e !important;
+    }
+
+    .stat-box span {
+      color: #52637a !important;
+    }
+
+    .sch-table-wrapper {
+      overflow: visible !important;
+      max-block-size: none !important;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: none !important;
+    }
+
+    .schedule-table thead th {
+      background: #eef3f9 !important;
+      color: #04194e !important;
+      border-block-end: 1px solid #04194e !important;
+    }
+
+    .schedule-table tbody tr {
+      break-inside: avoid;
+    }
+
+    .class-link {
+      display: none !important;
+    }
+  }
+</style>

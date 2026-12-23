@@ -1,0 +1,1541 @@
+---
+import { getCollection, render } from 'astro:content';
+import CheatsheetLayout from '../../layouts/CheatsheetLayout.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('cheatsheets');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+function countTopLevelCodeBlocks(markdown: string): number {
+  let count = 0;
+  let openFenceLen = 0;
+  for (const line of markdown.split(/\r?\n/)) {
+    const match = line.match(/^(`{3,})/);
+    if (!match) continue;
+    const len = match[1].length;
+    if (openFenceLen === 0) {
+      openFenceLen = len;
+      count++;
+    } else if (len >= openFenceLen && line.trim() === match[1]) {
+      openFenceLen = 0;
+    }
+  }
+  return count;
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+
+const allSheets = (await getCollection('cheatsheets')).sort((a, b) => a.data.order - b.data.order);
+const isGlossary = entry.data.layout === 'glossary';
+const tocDepth = entry.data.tocDepth ?? 3;
+const tocItems = headings.filter((h) => h.depth === 2 || (tocDepth >= 3 && h.depth === 3));
+const h2Count = headings.filter((h) => h.depth === 2).length;
+const h3Count = headings.filter((h) => h.depth === 3).length;
+const codeBlockCount = countTopLevelCodeBlocks(entry.body ?? '');
+
+const accentMap: Record<string, { border: string; soft: string; ink: string }> = {
+  'mod-1': { border: 'var(--mod-1)', soft: 'var(--mod-1-soft)', ink: '#0369a1' },
+  'mod-2': { border: 'var(--mod-2)', soft: 'var(--mod-2-soft)', ink: '#047857' },
+  'mod-3': { border: 'var(--mod-3)', soft: 'var(--mod-3-soft)', ink: '#92400e' },
+  'mod-4': { border: 'var(--mod-4)', soft: 'var(--mod-4-soft)', ink: '#3730a3' },
+  gold: { border: 'var(--ucse-gold-500)', soft: 'var(--ucse-gold-100)', ink: '#854d0e' },
+};
+const accent = accentMap[entry.data.accent] ?? accentMap['mod-3'];
+---
+
+<CheatsheetLayout
+  title={`${entry.data.title} | Algoritmos y Programación (2027) — UCSE DASS`}
+  description={entry.data.description}
+  activeNav="detail"
+  currentLabel={entry.data.title}
+>
+  <section
+    class="cs-detail-hero"
+    style={`--cs-accent: ${accent.border}; --cs-accent-soft: ${accent.soft}; --cs-accent-ink: ${accent.ink};`}
+  >
+    <div class="container">
+      <div class="hero-crumb no-print">
+        <a href="/">Portal</a>
+        <span aria-hidden="true">/</span>
+        <a href="/cheatsheets/">Cheatsheets</a>
+        <span aria-hidden="true">/</span>
+        <span>{entry.data.shortTitle}</span>
+      </div>
+
+      <div class="cs-hero-grid">
+        <div class="cs-hero-copy">
+          <div class="cs-hero-badges">
+            <span class="cs-hero-badge">{entry.data.badge}</span>
+            {entry.data.modules.map((m) => (
+              <span class="cs-hero-mod">{m}</span>
+            ))}
+          </div>
+
+          <h1>{entry.data.title}</h1>
+          <p class="cs-hero-desc">{entry.data.description}</p>
+        </div>
+
+        <div class="cs-hero-stats" aria-label="Resumen de la guía">
+          <div class="stat-box">
+            <strong>{h2Count}</strong>
+            <span>{isGlossary ? 'Letras' : 'Secciones'}</span>
+          </div>
+          <div class="stat-box">
+            <strong>{isGlossary ? h3Count : codeBlockCount}</strong>
+            <span>{isGlossary ? 'Términos' : 'Ejemplos'}</span>
+          </div>
+          <div class="stat-box">
+            <strong>{entry.data.icon}</strong>
+            <span>{isGlossary ? 'Índice' : 'Lenguaje'}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cs-hero-toolbar no-print">
+        <div class="cs-search-wrap">
+          <svg class="cs-search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            type="search"
+            id="cs-filter-input"
+            class="cs-search-input"
+            placeholder={isGlossary ? 'Buscar término o definición (ej: puntero, struct, bandera, recursión)...' : 'Filtrar tema o palabra clave (ej: cin, arrays, switch, for, funciones)...'}
+            aria-label={isGlossary ? 'Filtrar términos del glosario' : 'Filtrar secciones del cheatsheet'}
+          />
+          <kbd class="cs-search-kbd" aria-hidden="true">/</kbd>
+        </div>
+        <span id="cs-filter-status" class="cs-filter-status" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container cs-workspace">
+    <details class="disclosure cs-toc-mobile no-print">
+      <summary>{isGlossary ? `Índice alfabético (${h2Count} letras · ${h3Count} términos)` : `Índice de contenidos (${h2Count} secciones)`}</summary>
+      <div class="disclosure-body cs-toc-mobile-body">
+        <nav aria-label="Índice del cheatsheet (móvil)">
+          <ul class={`cs-toc-list${isGlossary ? ' is-alpha-grid' : ''}`}>
+            {tocItems.map((h) => (
+              <li class={h.depth === 3 ? 'is-sub' : undefined}>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </details>
+
+    <button
+      type="button"
+      class="cs-sidebar-expand no-print"
+      id="cs-sidebar-expand"
+      aria-controls="cs-sidebar"
+      aria-expanded="true"
+      aria-label="Mostrar índice lateral"
+      hidden
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="2" />
+        <path d="M9 3v18" />
+        <path d="m14 9 3 3-3 3" />
+      </svg>
+      <span>Índice</span>
+    </button>
+
+    <aside class="cs-sidebar no-print" id="cs-sidebar" aria-label="Índice lateral del cheatsheet">
+      <div class="cs-sidebar-inner">
+        <div class="cs-sidebar-head">
+          <p class="cs-toc-heading">En este cheatsheet</p>
+          <button
+            type="button"
+            class="cs-sidebar-collapse"
+            id="cs-sidebar-collapse"
+            aria-controls="cs-sidebar"
+            aria-expanded="true"
+            aria-label="Contraer índice lateral"
+            title="Contraer índice"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <path d="M9 3v18" />
+              <path d="m16 15-3-3 3-3" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="cs-sidebar-scroll">
+          <nav class={`cs-toc-nav${isGlossary ? ' is-alpha-nav' : ''}`} aria-label={isGlossary ? 'Índice alfabético del glosario' : 'Índice del cheatsheet'}>
+            <ul class={`cs-toc-list${isGlossary ? ' is-alpha-grid' : ''}`}>
+              {tocItems.map((h) => (
+                <li class={h.depth === 3 ? 'is-sub' : undefined}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {allSheets.length > 1 && (
+            <div class="cs-other-sheets">
+              <p class="cs-toc-heading">Otros cheatsheets</p>
+              <ul>
+                {allSheets
+                  .filter((s) => s.id !== entry.id)
+                  .map((s) => (
+                    <li>
+                      <a href={`/cheatsheets/${s.id}/`}>{s.data.title}</a>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          )}
+
+          <div class="cs-policy-box">
+            <strong>Tip de estudio</strong>
+            <p>
+              Usá <kbd>/</kbd> para filtrar temas y el botón de copiar en cada bloque para probar en OneCompiler o
+              CLion.
+            </p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="cs-content-col">
+      <p id="cs-empty-state" class="cs-empty-state" hidden>
+        No se encontraron secciones que coincidan con "<span id="cs-empty-query"></span>".
+        <button type="button" id="cs-clear-filter" class="cs-link-btn">Limpiar filtro</button>
+      </p>
+
+      <article class={`cs-prose${isGlossary ? ' is-glossary' : ''}`} id="cs-prose" data-layout={entry.data.layout}>
+        <Content />
+      </article>
+
+      {entry.data.sourceNote && (
+        <p class="cs-source-note">{entry.data.sourceNote}</p>
+      )}
+    </div>
+  </div>
+</CheatsheetLayout>
+
+<script>
+  const prose = document.getElementById('cs-prose');
+  if (prose) {
+    const children = Array.from(prose.children);
+    const sections: HTMLElement[] = [];
+    let currentSection: HTMLElement | null = null;
+    let currentSub: HTMLElement | null = null;
+
+    for (const node of children) {
+      if (node.tagName === 'H2') {
+        currentSub = null;
+        currentSection = document.createElement('section');
+        currentSection.className = 'cs-section';
+        if (node.id) {
+          currentSection.id = node.id;
+          node.removeAttribute('id');
+        }
+        currentSection.setAttribute('tabindex', '-1');
+        currentSection.appendChild(node);
+        sections.push(currentSection);
+      } else if (node.tagName === 'H3' && currentSection) {
+        currentSub = document.createElement('div');
+        currentSub.className = 'cs-sub';
+        if (node.id) {
+          currentSub.id = node.id;
+          node.removeAttribute('id');
+        }
+        currentSub.setAttribute('tabindex', '-1');
+        currentSub.appendChild(node);
+        currentSection.appendChild(currentSub);
+      } else if (currentSub) {
+        currentSub.appendChild(node);
+      } else if (currentSection) {
+        currentSection.appendChild(node);
+      }
+    }
+
+    if (sections.length > 0) {
+      prose.replaceChildren(...sections);
+    }
+
+    const langLabels: Record<string, string> = {
+      cpp: 'C++',
+      'c++': 'C++',
+      c: 'C',
+      bash: 'Terminal',
+      shell: 'Terminal',
+      sh: 'Terminal',
+      markdown: 'Markdown',
+      md: 'Markdown',
+      text: 'Salida / Diagrama',
+    };
+
+    const pres = Array.from(prose.querySelectorAll<HTMLPreElement>('pre'));
+    pres.forEach((pre, index) => {
+      const codeEl = pre.querySelector('code');
+      const codeId = `cs-code-${index + 1}`;
+      if (codeEl) {
+        codeEl.id = codeId;
+      } else {
+        pre.id = codeId;
+      }
+
+      const rawLang = (pre.dataset.language || 'code').toLowerCase();
+      const langName = langLabels[rawLang] || rawLang.toUpperCase();
+      const nearestHeading =
+        pre.closest('.cs-sub')?.querySelector('h3')?.textContent?.trim() ||
+        pre.closest('.cs-section')?.querySelector('h2')?.textContent?.trim() ||
+        `bloque ${index + 1}`;
+
+      const card = document.createElement('div');
+      card.className = 'code-card copyable';
+
+      const head = document.createElement('div');
+      head.className = 'code-card-head';
+
+      const langBadge = document.createElement('span');
+      langBadge.className = 'code-lang';
+      langBadge.innerHTML = `<span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>${langName}</span>`;
+
+      const copyWrap = document.createElement('span');
+      copyWrap.className = 'copy';
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy-button';
+      btn.setAttribute('command', '--copy');
+      btn.setAttribute('commandfor', codeId);
+      btn.setAttribute('aria-label', `Copiar código ${langName} de ${nearestHeading}`);
+      btn.innerHTML = `
+        <svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" />
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+        </svg>
+        <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 6 9 17l-5-5" />
+        </svg>
+        <span class="copy-label">Copiar</span>
+      `;
+
+      const tip = document.createElement('span');
+      tip.className = 'tip';
+      tip.setAttribute('role', 'status');
+
+      copyWrap.append(btn, tip);
+      head.append(langBadge, copyWrap);
+
+      pre.setAttribute('tabindex', '0');
+      pre.parentNode?.insertBefore(card, pre);
+      card.append(head, pre);
+    });
+
+    const tables = Array.from(prose.querySelectorAll<HTMLTableElement>('table'));
+    tables.forEach((table) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'cs-table-wrap';
+      wrap.setAttribute('tabindex', '0');
+      wrap.setAttribute('role', 'region');
+      const label =
+        table.closest('.cs-sub')?.querySelector('h3')?.textContent?.trim() ||
+        table.closest('.cs-section')?.querySelector('h2')?.textContent?.trim() ||
+        'referencia';
+      wrap.setAttribute('aria-label', `Tabla de ${label}`);
+      table.parentNode?.insertBefore(wrap, table);
+      wrap.appendChild(table);
+    });
+
+    prose.querySelectorAll<HTMLAnchorElement>('a[href^="http"]').forEach((link) => {
+      link.setAttribute('target', '_blank');
+      link.setAttribute('rel', 'noopener noreferrer');
+    });
+  }
+
+  const timers = new WeakMap<HTMLButtonElement, number>();
+  let lastMessage = '';
+
+  function legacyCopy(text: string): boolean {
+    const previousFocus = document.activeElement as HTMLElement | null;
+    const field = Object.assign(document.createElement('textarea'), { value: text });
+    field.setAttribute('readonly', '');
+    field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+    document.body.append(field);
+    field.select();
+    try {
+      return document.execCommand('copy');
+    } finally {
+      field.remove();
+      previousFocus?.focus({ preventScroll: true });
+    }
+  }
+
+  function report(button: HTMLButtonElement, ok: boolean) {
+    const tip = button.nextElementSibling as HTMLElement | null;
+    const label = button.querySelector('.copy-label');
+    window.clearTimeout(timers.get(button));
+    button.removeAttribute('data-copied');
+    button.removeAttribute('data-failed');
+
+    let message = ok ? 'Copiado' : 'Error al copiar';
+    if (message === lastMessage) message += '\u00A0';
+    lastMessage = message;
+
+    if (tip) tip.textContent = '';
+    if (label) label.textContent = ok ? 'Copiado' : 'Reintentar';
+    void button.offsetWidth;
+    button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+    requestAnimationFrame(() => {
+      if (tip) tip.textContent = message;
+    });
+
+    timers.set(
+      button,
+      window.setTimeout(() => {
+        button.removeAttribute('data-copied');
+        button.removeAttribute('data-failed');
+        if (tip) tip.textContent = '';
+        if (label) label.textContent = 'Copiar';
+      }, 2000)
+    );
+  }
+
+  async function copy(button: HTMLButtonElement, target: HTMLElement) {
+    const text = target.innerText.trim();
+    if (!text) return;
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else if (!legacyCopy(text)) {
+        throw new Error('Copy failed');
+      }
+      report(button, true);
+    } catch {
+      if (legacyCopy(text)) {
+        report(button, true);
+      } else {
+        report(button, false);
+      }
+    }
+  }
+
+  if ('CommandEvent' in window) {
+    document.addEventListener(
+      'command',
+      (event: Event) => {
+        const cmdEvent = event as Event & { command?: string; source?: Element; target?: EventTarget | null };
+        if (cmdEvent.command?.startsWith('--copy') && cmdEvent.source instanceof HTMLButtonElement && cmdEvent.target instanceof HTMLElement) {
+          copy(cmdEvent.source, cmdEvent.target);
+        }
+      },
+      true
+    );
+  } else {
+    document.addEventListener('click', (event) => {
+      if (event.defaultPrevented) return;
+      const target = event.target as Element | null;
+      const button = target?.closest<HTMLButtonElement>('button[command^="--copy"]');
+      if (!button) return;
+      const cmdFor = button.getAttribute('commandfor');
+      const codeTarget = cmdFor ? document.getElementById(cmdFor) : null;
+      if (codeTarget) copy(button, codeTarget);
+    });
+  }
+
+  const filterInput = document.getElementById('cs-filter-input') as HTMLInputElement | null;
+  const filterStatus = document.getElementById('cs-filter-status');
+  const emptyState = document.getElementById('cs-empty-state');
+  const emptyQuery = document.getElementById('cs-empty-query');
+  const clearBtn = document.getElementById('cs-clear-filter');
+  const allSections = Array.from(document.querySelectorAll<HTMLElement>('.cs-section'));
+
+  const applyFilter = () => {
+    const isGlossary = prose?.dataset.layout === 'glossary';
+    const query = (filterInput?.value || '').trim().toLowerCase();
+    let visibleSections = 0;
+    let visibleTerms = 0;
+
+    for (const sec of allSections) {
+      const subs = Array.from(sec.querySelectorAll<HTMLElement>(':scope > .cs-sub'));
+      if (!query) {
+        sec.hidden = false;
+        subs.forEach((s) => (s.hidden = false));
+        visibleSections++;
+        visibleTerms += subs.length;
+        continue;
+      }
+
+      const h2Text = (sec.querySelector(':scope > h2')?.textContent || '').toLowerCase();
+      if (subs.length > 0) {
+        const titleMatches = !isGlossary && h2Text.includes(query);
+        let anySubVisible = false;
+        for (const sub of subs) {
+          const match = titleMatches || (sub.textContent || '').toLowerCase().includes(query);
+          sub.hidden = !match;
+          if (match) {
+            anySubVisible = true;
+            visibleTerms++;
+          }
+        }
+        sec.hidden = !anySubVisible;
+        if (anySubVisible) visibleSections++;
+      } else {
+        const match = (sec.textContent || '').toLowerCase().includes(query);
+        sec.hidden = !match;
+        if (match) visibleSections++;
+      }
+    }
+
+    if (emptyState && emptyQuery) {
+      const showEmpty = Boolean(query) && visibleSections === 0;
+      emptyState.hidden = !showEmpty;
+      emptyQuery.textContent = filterInput?.value.trim() || '';
+    }
+
+    if (filterStatus) {
+      if (!query) {
+        filterStatus.textContent = '';
+      } else if (isGlossary) {
+        filterStatus.textContent = `${visibleTerms} ${visibleTerms === 1 ? 'término encontrado' : 'términos encontrados'}`;
+      } else {
+        filterStatus.textContent = `${visibleSections} ${visibleSections === 1 ? 'sección' : 'secciones'} encontradas`;
+      }
+    }
+  };
+
+  filterInput?.addEventListener('input', applyFilter);
+  clearBtn?.addEventListener('click', () => {
+    if (filterInput) {
+      filterInput.value = '';
+      applyFilter();
+      filterInput.focus();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (
+      e.key === '/' &&
+      document.activeElement?.tagName !== 'INPUT' &&
+      document.activeElement?.tagName !== 'TEXTAREA' &&
+      !e.ctrlKey &&
+      !e.metaKey
+    ) {
+      e.preventDefault();
+      filterInput?.focus();
+    } else if (e.key === 'Escape' && document.activeElement === filterInput && filterInput?.value) {
+      filterInput.value = '';
+      applyFilter();
+    }
+  });
+
+  const tocNav = document.querySelector<HTMLElement>('.cs-toc-nav');
+  if (tocNav) {
+    const tocLinks = Array.from(tocNav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'));
+    const supportsScrollTargetGroup = CSS.supports('scroll-target-group: auto');
+
+    if (supportsScrollTargetGroup) {
+      const syncAriaCurrent = () => {
+        const currentLink = tocNav.querySelector('a:target-current');
+        tocLinks.forEach((link) => {
+          link.setAttribute('aria-current', link === currentLink ? 'true' : 'false');
+        });
+      };
+      syncAriaCurrent();
+      document.addEventListener('scrollend', syncAriaCurrent);
+    } else {
+      const targetEls = tocLinks
+        .map((a) => document.getElementById((a.getAttribute('href') || '').slice(1)))
+        .filter((el): el is HTMLElement => Boolean(el));
+
+      const setActive = (id: string) => {
+        tocLinks.forEach((link) => {
+          const isActive = link.getAttribute('href') === `#${id}`;
+          link.classList.toggle('target-current', isActive);
+          link.setAttribute('aria-current', String(isActive));
+        });
+      };
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.find((entry) => entry.isIntersecting);
+          if (visible?.target.id) {
+            setActive(visible.target.id);
+          }
+        },
+        { rootMargin: '-18% 0px -68% 0px', threshold: 0 }
+      );
+
+      targetEls.forEach((el) => observer.observe(el));
+      if (targetEls[0]) setActive(targetEls[0].id);
+    }
+  }
+
+  const mobileToc = document.querySelector<HTMLDetailsElement>('.cs-toc-mobile');
+  mobileToc?.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement | null)?.closest('a')) {
+      mobileToc.removeAttribute('open');
+    }
+  });
+
+  // Sidebar fija colapsable (sincroniza altura del header y recuerda estado)
+  const siteHeader = document.querySelector<HTMLElement>('.site-header');
+  const syncHeaderHeight = () => {
+    if (!siteHeader) return;
+    const h = Math.ceil(siteHeader.getBoundingClientRect().height);
+    document.documentElement.style.setProperty('--cs-header-h', `${h}px`);
+  };
+  syncHeaderHeight();
+  if (siteHeader && 'ResizeObserver' in window) {
+    new ResizeObserver(syncHeaderHeight).observe(siteHeader);
+  }
+
+  const sidebarEl = document.getElementById('cs-sidebar');
+  const collapseBtn = document.getElementById('cs-sidebar-collapse') as HTMLButtonElement | null;
+  const expandBtn = document.getElementById('cs-sidebar-expand') as HTMLButtonElement | null;
+  const SIDEBAR_STORAGE_KEY = 'ucse-cs-sidebar-collapsed';
+
+  const applySidebarState = (collapsed: boolean, moveFocus = false) => {
+    document.body.classList.toggle('cs-sidebar-collapsed', collapsed);
+    if (sidebarEl) {
+      sidebarEl.toggleAttribute('inert', collapsed);
+    }
+    if (collapseBtn) {
+      collapseBtn.setAttribute('aria-expanded', String(!collapsed));
+    }
+    if (expandBtn) {
+      expandBtn.hidden = !collapsed;
+      expandBtn.setAttribute('aria-expanded', String(!collapsed));
+    }
+    try {
+      window.localStorage.setItem(SIDEBAR_STORAGE_KEY, collapsed ? '1' : '0');
+    } catch {}
+    if (moveFocus) {
+      if (collapsed) expandBtn?.focus();
+      else collapseBtn?.focus();
+    }
+  };
+
+  let initialCollapsed = false;
+  try {
+    initialCollapsed = window.localStorage.getItem(SIDEBAR_STORAGE_KEY) === '1';
+  } catch {}
+  applySidebarState(initialCollapsed, false);
+
+  collapseBtn?.addEventListener('click', () => applySidebarState(true, true));
+  expandBtn?.addEventListener('click', () => applySidebarState(false, true));
+</script>
+
+<style>
+  .cs-detail-hero {
+    background:
+      radial-gradient(circle at 86% 20%, rgb(69 148 225 / 0.2), transparent 44%),
+      radial-gradient(circle at 12% 85%, rgb(229 193 88 / 0.14), transparent 42%),
+      linear-gradient(155deg, var(--ucse-navy-950) 0%, var(--ucse-navy-900) 60%, var(--ucse-royal-700) 100%);
+    color: #ffffff;
+    padding-block: clamp(2rem, 4vw, 3rem) 2rem;
+    border-block-end: 3px solid var(--ucse-gold-400);
+  }
+
+  .hero-crumb {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.82rem;
+    color: rgb(255 255 255 / 0.72);
+    margin-block-end: 1.1rem;
+  }
+
+  .hero-crumb a {
+    color: rgb(255 255 255 / 0.88);
+    text-decoration: none;
+  }
+
+  .hero-crumb a:hover {
+    color: var(--ucse-gold-400);
+    text-decoration: underline;
+  }
+
+  .cs-hero-grid {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .cs-hero-copy {
+    max-inline-size: 46rem;
+  }
+
+  .cs-hero-badges {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-block-end: 0.75rem;
+  }
+
+  .cs-hero-badge {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: var(--ucse-gold-400);
+    color: var(--ucse-navy-950);
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+  }
+
+  .cs-hero-mod {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    background: rgb(255 255 255 / 0.12);
+    border: 1px solid rgb(255 255 255 / 0.24);
+    color: #ffffff;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+  }
+
+  .cs-detail-hero h1 {
+    font-size: clamp(1.9rem, 4vw, 2.75rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    margin: 0 0 0.65rem;
+  }
+
+  .cs-hero-desc {
+    margin: 0;
+    font-size: 1.02rem;
+    color: rgb(255 255 255 / 0.86);
+  }
+
+  .cs-hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(5.2rem, 1fr));
+    gap: 0.65rem;
+  }
+
+  .stat-box {
+    background: rgb(255 255 255 / 0.09);
+    border: 1px solid rgb(255 255 255 / 0.18);
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 0.9rem;
+    text-align: center;
+  }
+
+  .stat-box strong {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 1.35rem;
+    line-height: 1.2;
+    color: var(--ucse-gold-400);
+  }
+
+  .stat-box span {
+    font-size: 0.74rem;
+    color: rgb(255 255 255 / 0.78);
+  }
+
+  .cs-hero-toolbar {
+    margin-block-start: 1.5rem;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  .cs-search-wrap {
+    position: relative;
+    flex: 1 1 20rem;
+    max-inline-size: 34rem;
+  }
+
+  .cs-search-icon {
+    position: absolute;
+    inset-inline-start: 0.85rem;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    color: rgb(255 255 255 / 0.65);
+    pointer-events: none;
+  }
+
+  .cs-search-input {
+    inline-size: 100%;
+    padding: 0.68rem 2.75rem 0.68rem 2.55rem;
+    font-family: inherit;
+    font-size: 0.92rem;
+    color: #ffffff;
+    background: rgb(4 25 78 / 0.55);
+    border: 1px solid rgb(255 255 255 / 0.25);
+    border-radius: var(--radius-sm);
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .cs-search-input::placeholder {
+    color: rgb(255 255 255 / 0.62);
+  }
+
+  .cs-search-input:focus-visible {
+    outline: 3px solid var(--ucse-gold-400);
+    outline-offset: 2px;
+    background: rgb(4 25 78 / 0.82);
+  }
+
+  .cs-search-kbd {
+    position: absolute;
+    inset-inline-end: 0.65rem;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: rgb(255 255 255 / 0.72);
+    border: 1px solid rgb(255 255 255 / 0.28);
+    border-radius: 0.3rem;
+    padding: 0.08rem 0.38rem;
+    pointer-events: none;
+  }
+
+  .cs-filter-status {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--ucse-gold-400);
+  }
+
+  :global(:root) {
+    --cs-sidebar-w: 17.5rem;
+    --cs-header-h: 4.5rem;
+  }
+
+  .cs-workspace {
+    display: block;
+    padding-block: 2.25rem 4rem;
+  }
+
+  .cs-sidebar {
+    position: fixed;
+    inset-block-start: var(--cs-header-h);
+    inset-block-end: 0;
+    inset-inline-start: 0;
+    inline-size: var(--cs-sidebar-w);
+    z-index: 40;
+    background: var(--bg-surface);
+    border-inline-end: 1px solid var(--border-subtle);
+    box-shadow: 4px 0 24px rgb(4 25 78 / 0.08);
+    transform: translateX(0);
+    transition: transform 0.22s ease, visibility 0.22s ease;
+  }
+
+  .cs-sidebar-inner {
+    display: flex;
+    flex-direction: column;
+    block-size: 100%;
+    padding: 0.9rem 0.9rem 1rem 1rem;
+    gap: 0.65rem;
+  }
+
+  .cs-sidebar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-block-end: 0.55rem;
+    border-block-end: 1px solid var(--border-subtle);
+    flex-shrink: 0;
+  }
+
+  .cs-sidebar-head .cs-toc-heading {
+    margin: 0;
+  }
+
+  .cs-sidebar-collapse {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-page);
+    color: var(--text-secondary);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .cs-sidebar-collapse:hover {
+    background: var(--ucse-sky-50);
+    border-color: var(--ucse-sky-500);
+    color: var(--ucse-navy-950);
+  }
+
+  .cs-sidebar-scroll {
+    flex: 1;
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
+    padding-inline-end: 0.25rem;
+  }
+
+  .cs-sidebar-expand {
+    position: fixed;
+    inset-block-start: auto;
+    inset-block-end: 1.25rem;
+    inset-inline-start: 1rem;
+    z-index: 41;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 0.9rem;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--ucse-navy-950);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    box-shadow: var(--shadow-md);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  }
+
+  @media (width >= 1440px) {
+    .cs-sidebar-expand {
+      inset-block-start: calc(var(--cs-header-h) + 0.85rem);
+      inset-block-end: auto;
+      inset-inline-start: 0.85rem;
+    }
+  }
+
+  .cs-sidebar-expand:hover {
+    background: var(--ucse-sky-50);
+    border-color: var(--ucse-sky-500);
+    transform: translateY(-1px);
+  }
+
+  .cs-sidebar-expand[hidden] {
+    display: none;
+  }
+
+  :global(body.cs-sidebar-collapsed) .cs-sidebar {
+    transform: translateX(-100%);
+    visibility: hidden;
+  }
+
+  @media (width >= 960px) {
+    :global(body:has(.cs-sidebar) .cs-main),
+    :global(body:has(.cs-sidebar) .site-footer) {
+      padding-inline-start: var(--cs-sidebar-w);
+      transition: padding-inline-start 0.22s ease;
+    }
+
+    :global(body.cs-sidebar-collapsed .cs-main),
+    :global(body.cs-sidebar-collapsed .site-footer) {
+      padding-inline-start: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cs-sidebar,
+    :global(body:has(.cs-sidebar) .cs-main),
+    :global(body:has(.cs-sidebar) .site-footer) {
+      transition: none;
+    }
+  }
+
+  .cs-toc-heading {
+    margin: 0 0 0.55rem;
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+  }
+
+  .cs-toc-nav {
+    scroll-target-group: auto;
+    border-inline-start: 2px solid var(--border-subtle);
+    padding-inline-start: 0.25rem;
+  }
+
+  .cs-toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .cs-toc-list a {
+    display: block;
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    padding: 0.34rem 0.68rem;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    border-inline-start: 3px solid transparent;
+    margin-inline-start: -0.37rem;
+    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .cs-toc-list li.is-sub a {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding-inline-start: 1.25rem;
+  }
+
+  .cs-toc-list a:hover {
+    color: var(--ucse-navy-950);
+    background: var(--ucse-sky-50);
+  }
+
+  .cs-toc-nav a:is(:target-current, .target-current) {
+    color: var(--ucse-navy-950);
+    background: var(--ucse-sky-100);
+    border-inline-start-color: var(--ucse-sky-500);
+    font-weight: 700;
+  }
+
+  .cs-toc-nav.is-alpha-nav {
+    border-inline-start: 0;
+    padding-inline-start: 0;
+  }
+
+  .cs-toc-list.is-alpha-grid {
+    grid-template-columns: repeat(auto-fill, minmax(2.15rem, 1fr));
+    gap: 0.35rem;
+  }
+
+  .cs-toc-list.is-alpha-grid a {
+    margin-inline-start: 0;
+    border-inline-start: 0;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    text-align: center;
+    padding: 0.34rem 0.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    font-weight: 700;
+    background: var(--bg-page);
+  }
+
+  .cs-toc-list.is-alpha-grid a:hover {
+    border-color: var(--ucse-sky-500);
+    background: var(--ucse-sky-50);
+  }
+
+  .cs-toc-nav.is-alpha-nav a:is(:target-current, .target-current) {
+    background: var(--ucse-navy-900);
+    color: var(--ucse-gold-400);
+    border-color: var(--ucse-navy-900);
+  }
+
+  .cs-prose.is-glossary :global(.cs-section) {
+    gap: 0.9rem;
+  }
+
+  .cs-prose.is-glossary :global(.cs-sub) {
+    gap: 0.3rem;
+    padding-block-end: 0.75rem;
+    border-block-end: 1px dashed var(--border-subtle);
+  }
+
+  .cs-prose.is-glossary :global(.cs-sub:last-child) {
+    padding-block-end: 0;
+    border-block-end: 0;
+  }
+
+  .cs-other-sheets {
+    border-block-start: 1px solid var(--border-subtle);
+    padding-block-start: 1rem;
+  }
+
+  .cs-other-sheets ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.86rem;
+  }
+
+  .cs-policy-box {
+    background: var(--ucse-sky-50);
+    border: 1px solid var(--border-subtle);
+    border-inline-start: 3px solid var(--ucse-gold-500);
+    border-radius: var(--radius-sm);
+    padding: 0.85rem 0.95rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+  }
+
+  .cs-policy-box strong {
+    display: block;
+    color: var(--ucse-navy-950);
+    margin-block-end: 0.25rem;
+  }
+
+  .cs-policy-box p {
+    margin: 0;
+    line-height: 1.48;
+  }
+
+  .cs-policy-box kbd {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 0.25rem;
+    padding: 0.02rem 0.35rem;
+    font-size: 0.76rem;
+  }
+
+  .cs-toc-mobile {
+    display: none;
+  }
+
+  .cs-content-col {
+    min-inline-size: 0;
+  }
+
+  .cs-prose {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .cs-prose :global(.cs-sub[hidden]),
+  .cs-prose :global(.cs-section[hidden]) {
+    display: none;
+  }
+
+  .cs-prose :global(.cs-section) {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-block-start: 3px solid var(--ucse-navy-900);
+    border-radius: var(--radius-md);
+    padding: 1.45rem 1.55rem;
+    box-shadow: var(--shadow-sm);
+    scroll-margin-block-start: 5.5rem;
+    display: grid;
+    gap: 1.15rem;
+  }
+
+  .cs-prose :global(.cs-section > h2) {
+    margin: 0;
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    color: var(--ucse-navy-950);
+    letter-spacing: -0.015em;
+    padding-block-end: 0.65rem;
+    border-block-end: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .cs-prose :global(.cs-section > h2::before) {
+    content: '#';
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+    color: var(--ucse-sky-500);
+    font-weight: 700;
+  }
+
+  .cs-prose :global(.cs-sub) {
+    display: grid;
+    gap: 0.55rem;
+    scroll-margin-block-start: 5.5rem;
+  }
+
+  .cs-prose :global(.cs-sub > h3) {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ucse-royal-700);
+  }
+
+  .cs-prose :global(.cs-sub > h3 code) {
+    font-size: 0.88em;
+    background: var(--ucse-sky-50);
+    border-color: var(--border-subtle);
+    color: var(--ucse-navy-900);
+  }
+
+  .cs-prose :global(.cs-section p) {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+  }
+
+  .cs-prose :global(.cs-section p strong) {
+    color: var(--ucse-navy-950);
+  }
+
+  .cs-prose :global(blockquote) {
+    margin: 0;
+    padding: 0.8rem 1rem;
+    border-inline-start: 4px solid var(--ucse-gold-500);
+    background: #fffbeb;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    color: var(--text-secondary);
+    font-size: 0.91rem;
+  }
+
+  .cs-prose :global(ul),
+  .cs-prose :global(ol) {
+    margin: 0;
+    padding-inline-start: 1.4rem;
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+    display: grid;
+    gap: 0.28rem;
+  }
+
+  .cs-prose :global(a) {
+    font-weight: 600;
+  }
+
+  .cs-prose :global(.cs-table-wrap) {
+    overflow-x: auto;
+    max-inline-size: 100%;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface);
+  }
+
+  .cs-prose :global(table) {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+
+  .cs-prose :global(thead th) {
+    background: var(--ucse-navy-900);
+    color: #ffffff;
+    text-align: start;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.65rem 0.85rem;
+    border-block-end: 2px solid var(--ucse-gold-400);
+    white-space: nowrap;
+  }
+
+  .cs-prose :global(tbody td) {
+    padding: 0.62rem 0.85rem;
+    border-block-start: 1px solid var(--border-subtle);
+    vertical-align: top;
+    color: var(--text-secondary);
+  }
+
+  .cs-prose :global(tbody tr:nth-child(even) td) {
+    background: var(--bg-page);
+  }
+
+  .cs-prose :global(tbody td code) {
+    font-size: 0.83em;
+    white-space: normal;
+    word-break: break-word;
+  }
+
+  .cs-prose :global(.code-card) {
+    border-radius: var(--radius-sm);
+    overflow: clip;
+    border: 1px solid rgb(4 25 78 / 0.18);
+    background: #0d1b36;
+    box-shadow: 0 4px 14px rgb(4 25 78 / 0.08);
+  }
+
+  .cs-prose :global(.code-card-head) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.48rem 0.75rem 0.48rem 0.95rem;
+    background: #071226;
+    border-block-end: 1px solid rgb(255 255 255 / 0.1);
+  }
+
+  .cs-prose :global(.code-lang) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: rgb(255 255 255 / 0.72);
+    text-transform: uppercase;
+  }
+
+  .cs-prose :global(.code-dots) {
+    display: inline-flex;
+    gap: 0.28rem;
+  }
+
+  .cs-prose :global(.code-dots i) {
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.22);
+  }
+
+  .cs-prose :global(.code-dots i:nth-child(1)) { background: #ef4444; }
+  .cs-prose :global(.code-dots i:nth-child(2)) { background: #eab308; }
+  .cs-prose :global(.code-dots i:nth-child(3)) { background: #22c55e; }
+
+  .cs-prose :global(.copy) {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .cs-prose :global(.copy-button) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-inline-size: 2rem;
+    min-block-size: 2rem;
+    padding: 0.28rem 0.62rem;
+    font-family: var(--font-sans);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: rgb(255 255 255 / 0.88);
+    background: rgb(255 255 255 / 0.08);
+    border: 1px solid rgb(255 255 255 / 0.18);
+    border-radius: 0.38rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .cs-prose :global(.copy-button:hover) {
+    background: rgb(255 255 255 / 0.16);
+    border-color: var(--ucse-sky-400);
+    color: #ffffff;
+  }
+
+  .cs-prose :global(.copy-button .icon-check) {
+    display: none;
+  }
+
+  .cs-prose :global(.copy-button[data-copied]) {
+    background: rgb(22 163 74 / 0.26);
+    border-color: #4ade80;
+    color: #bbf7d0;
+  }
+
+  .cs-prose :global(.copy-button[data-copied] .icon-copy) {
+    display: none;
+  }
+
+  .cs-prose :global(.copy-button[data-copied] .icon-check) {
+    display: block;
+  }
+
+  .cs-prose :global(.copy-button[data-failed]) {
+    background: rgb(220 38 38 / 0.25);
+    border-color: #f87171;
+    color: #fecaca;
+  }
+
+  .cs-prose :global(.copy .tip) {
+    position: absolute;
+    inset-inline-end: 0;
+    inset-block-end: calc(100% + 0.45rem);
+    background: var(--ucse-navy-950);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.22rem 0.55rem;
+    border-radius: 0.35rem;
+    border: 1px solid rgb(255 255 255 / 0.2);
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+
+  .cs-prose :global(.copy .tip:not(:empty)) {
+    opacity: 1;
+  }
+
+  .cs-prose :global(.code-card pre) {
+    margin: 0 !important;
+    padding: 1rem 1.15rem !important;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    line-height: 1.62;
+    background: #0d1b36 !important;
+    border: 0 !important;
+  }
+
+  .cs-prose :global(.code-card pre code) {
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
+    font-size: inherit;
+  }
+
+  .cs-empty-state {
+    margin: 0;
+    background: var(--bg-surface);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 2rem;
+    text-align: center;
+    color: var(--text-secondary);
+  }
+
+  .cs-link-btn {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    font-weight: 700;
+    color: var(--ucse-sky-600);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .cs-source-note {
+    margin: 1.5rem 0 0;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    text-align: end;
+  }
+
+  @media (width < 960px) {
+    .cs-workspace {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .cs-sidebar,
+    .cs-sidebar-expand {
+      display: none !important;
+    }
+
+    .cs-toc-mobile {
+      display: block;
+    }
+
+    .cs-toc-mobile-body {
+      padding-inline-start: 1rem;
+    }
+
+    .cs-toc-list a {
+      margin-inline-start: 0;
+      border-inline-start: 0;
+      border-radius: var(--radius-sm);
+    }
+  }
+
+  @media print {
+    .cs-detail-hero {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      padding-block: 0 1rem !important;
+      border-block-end: 2px solid #04194e !important;
+    }
+
+    .cs-hero-badge,
+    .cs-hero-mod {
+      background: #eef3f9 !important;
+      color: #04194e !important;
+      border: 1px solid #b8c9df !important;
+    }
+
+    .cs-hero-desc {
+      color: #334155 !important;
+    }
+
+    .stat-box {
+      border: 1px solid #d8e2ef !important;
+    }
+
+    .stat-box strong {
+      color: #04194e !important;
+    }
+
+    .stat-box span {
+      color: #52637a !important;
+    }
+
+    .cs-workspace {
+      display: block !important;
+      padding-block: 1.25rem 0 !important;
+    }
+
+    :global(body:has(.cs-sidebar) .cs-main),
+    :global(body:has(.cs-sidebar) .site-footer) {
+      padding-inline-start: 0 !important;
+    }
+
+    .cs-prose {
+      gap: 1rem !important;
+    }
+
+    .cs-prose :global(.cs-section) {
+      box-shadow: none !important;
+      border: 1px solid #cbd5e1 !important;
+      padding: 1rem !important;
+      break-inside: avoid-page;
+    }
+
+    .cs-prose :global(.cs-sub),
+    .cs-prose :global(.code-card) {
+      break-inside: avoid;
+    }
+
+    .cs-prose :global(.code-card-head) {
+      background: #f1f5f9 !important;
+      border-block-end: 1px solid #cbd5e1 !important;
+    }
+
+    .cs-prose :global(.code-lang) {
+      color: #0f172a !important;
+    }
+
+    .cs-prose :global(.code-dots),
+    .cs-prose :global(.copy) {
+      display: none !important;
+    }
+
+    .cs-prose :global(.code-card) {
+      background: #f8fafc !important;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: none !important;
+    }
+
+    .cs-prose :global(.code-card pre) {
+      background: #f8fafc !important;
+      color: #0f172a !important;
+      white-space: pre-wrap !important;
+      word-break: break-word !important;
+    }
+
+    .cs-prose :global(.code-card pre span) {
+      color: #0f172a !important;
+    }
+
+    .cs-prose :global(thead th) {
+      background: #eef3f9 !important;
+      color: #04194e !important;
+      border-block-end: 1px solid #04194e !important;
+    }
+
+    .cs-prose :global(blockquote) {
+      background: #f8fafc !important;
+      border-inline-start-color: #04194e !important;
+    }
+  }
+</style>

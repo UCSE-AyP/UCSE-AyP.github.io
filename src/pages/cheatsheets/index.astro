@@ -1,0 +1,390 @@
+---
+import { getCollection, render } from 'astro:content';
+import CheatsheetLayout from '../../layouts/CheatsheetLayout.astro';
+
+const rawSheets = await getCollection('cheatsheets');
+const cheatsheets = await Promise.all(
+  rawSheets
+    .sort((a, b) => a.data.order - b.data.order)
+    .map(async (entry) => {
+      const { headings } = await render(entry);
+      const topHeadings = headings.filter((h) => h.depth === 2);
+      const termCount = headings.filter((h) => h.depth === 3).length;
+      return { entry, topHeadings, termCount };
+    })
+);
+
+const accentMap: Record<string, { border: string; soft: string; ink: string }> = {
+  'mod-1': { border: 'var(--mod-1)', soft: 'var(--mod-1-soft)', ink: '#0369a1' },
+  'mod-2': { border: 'var(--mod-2)', soft: 'var(--mod-2-soft)', ink: '#047857' },
+  'mod-3': { border: 'var(--mod-3)', soft: 'var(--mod-3-soft)', ink: '#92400e' },
+  'mod-4': { border: 'var(--mod-4)', soft: 'var(--mod-4-soft)', ink: '#3730a3' },
+  gold: { border: 'var(--ucse-gold-500)', soft: 'var(--ucse-gold-100)', ink: '#854d0e' },
+};
+---
+
+<CheatsheetLayout
+  title="Cheatsheets | Algoritmos y Programación (2027) — UCSE DASS"
+  description="Colección de hojas de referencia rápida (cheatsheets) de Algoritmos y Programación para repasar sintaxis de PSeInt y C++."
+  activeNav="hub"
+>
+  <section class="cs-hub-hero">
+    <div class="container">
+      <div class="hero-crumb">
+        <a href="/">Portal Algoritmos y Programación</a>
+        <span aria-hidden="true">/</span>
+        <span>Cheatsheets</span>
+      </div>
+      <div class="hero-pill-row">
+        <span class="cs-eyebrow-dark">
+          <span class="dot" aria-hidden="true"></span>
+          Referencia Rápida de Cátedra · UCSE 2027
+        </span>
+      </div>
+      <h1>Cheatsheets para Alumnos</h1>
+      <p class="cs-hub-lead">
+        Hojas de consulta sintética para repasar sintaxis, estructuras y patrones esenciales mientras practicás los TPs
+        en PSeInt y C++. Cada guía incluye búsqueda instantánea, índice interactivo, copia rápida de código y vista
+        lista para imprimir.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="hub-grid">
+        {cheatsheets.map(({ entry, topHeadings, termCount }) => {
+          const accent = accentMap[entry.data.accent] ?? accentMap['mod-3'];
+          const isGlossary = entry.data.layout === 'glossary';
+          return (
+            <article
+              class="cs-card"
+              style={`--cs-accent: ${accent.border}; --cs-accent-soft: ${accent.soft}; --cs-accent-ink: ${accent.ink};`}
+            >
+              <div class="cs-card-head">
+                <span class="cs-icon-tile" aria-hidden="true">{entry.data.icon}</span>
+                <div class="cs-card-meta">
+                  <span class="cs-badge">{entry.data.badge}</span>
+                  <span class="cs-count">{isGlossary ? `${termCount} términos` : `${topHeadings.length} secciones`}</span>
+                </div>
+              </div>
+
+              <h2>
+                <a href={`/cheatsheets/${entry.id}/`} class="cs-card-title-link">
+                  {entry.data.title}
+                </a>
+              </h2>
+
+              <p class="cs-card-desc">{entry.data.description}</p>
+
+              {entry.data.modules.length > 0 && (
+                <div class="cs-modules">
+                  {entry.data.modules.map((m) => (
+                    <span class="cs-mod-chip">{m}</span>
+                  ))}
+                </div>
+              )}
+
+              <div class="cs-jump-wrap">
+                <small>{isGlossary ? 'Acceso directo por letra:' : 'Acceso directo a secciones:'}</small>
+                <div class={`cs-jump-list${isGlossary ? ' is-alpha' : ''}`}>
+                  {topHeadings.map((h) => (
+                    <a href={`/cheatsheets/${entry.id}/#${h.slug}`} class="cs-jump-pill">
+                      {h.text}
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              <div class="cs-card-actions">
+                <a href={`/cheatsheets/${entry.id}/`} class="btn btn-primary">
+                  {isGlossary ? 'Abrir glosario' : 'Abrir cheatsheet'}
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+          );
+        })}
+
+        <article class="cs-card cs-card-upcoming" aria-label="Próximas guías">
+          <div class="cs-card-head">
+            <span class="cs-icon-tile cs-icon-muted" aria-hidden="true">+</span>
+            <span class="cs-badge cs-badge-muted">En crecimiento</span>
+          </div>
+          <h2>Próximos Cheatsheets</h2>
+          <p class="cs-card-desc">
+            Esta sección está preparada para sumar nuevas guías a partir de archivos Markdown de la cátedra: PSeInt
+            estricto, búsqueda y ordenamiento, registros (`struct`) y sistemas ABM en C++.
+          </p>
+          <p class="cs-upcoming-note">
+            Mientras tanto, podés consultar la documentación oficial en la sección de
+            <a href="/#bibliografia">Bibliografía Oficial</a> del portal principal.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+</CheatsheetLayout>
+
+<style>
+  .cs-hub-hero {
+    background:
+      radial-gradient(circle at 86% 20%, rgb(69 148 225 / 0.22), transparent 44%),
+      radial-gradient(circle at 12% 85%, rgb(229 193 88 / 0.14), transparent 42%),
+      linear-gradient(155deg, var(--ucse-navy-950) 0%, var(--ucse-navy-900) 60%, var(--ucse-royal-700) 100%);
+    color: #ffffff;
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+    border-block-end: 3px solid var(--ucse-gold-400);
+  }
+
+  .hero-crumb {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.84rem;
+    color: rgb(255 255 255 / 0.72);
+    margin-block-end: 1.1rem;
+  }
+
+  .hero-crumb a {
+    color: rgb(255 255 255 / 0.88);
+    text-decoration: none;
+  }
+
+  .hero-crumb a:hover {
+    color: var(--ucse-gold-400);
+    text-decoration: underline;
+  }
+
+  .hero-pill-row {
+    margin-block-end: 0.9rem;
+  }
+
+  .cs-eyebrow-dark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: rgb(255 255 255 / 0.1);
+    border: 1px solid rgb(255 255 255 / 0.2);
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+  }
+
+  .cs-eyebrow-dark .dot {
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: 50%;
+    background: var(--ucse-gold-400);
+  }
+
+  .cs-hub-hero h1 {
+    font-size: clamp(2rem, 4vw, 2.85rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    margin: 0 0 0.85rem;
+  }
+
+  .cs-hub-lead {
+    margin: 0;
+    max-inline-size: 46rem;
+    font-size: 1.05rem;
+    color: rgb(255 255 255 / 0.86);
+  }
+
+  .hub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+
+  .cs-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-block-start: 4px solid var(--cs-accent);
+    border-radius: var(--radius-md);
+    padding: 1.55rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .cs-card:not(.cs-card-upcoming):hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-strong);
+    border-block-start-color: var(--cs-accent);
+  }
+
+  .cs-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .cs-icon-tile {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 3.15rem;
+    block-size: 3rem;
+    border-radius: 0.7rem;
+    background: var(--cs-accent-soft);
+    color: var(--cs-accent-ink);
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: 1rem;
+    border: 1px solid color-mix(in srgb, var(--cs-accent) 28%, transparent);
+  }
+
+  .cs-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .cs-badge {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.22rem 0.62rem;
+    border-radius: 999px;
+    background: var(--cs-accent-soft);
+    color: var(--cs-accent-ink);
+  }
+
+  .cs-count {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .cs-card h2 {
+    margin: 0;
+    font-size: 1.4rem;
+    line-height: 1.25;
+    color: var(--ucse-navy-950);
+  }
+
+  .cs-card-title-link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .cs-card-title-link:hover {
+    color: var(--ucse-sky-600);
+    text-decoration: underline;
+  }
+
+  .cs-card-desc {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+  }
+
+  .cs-modules {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .cs-mod-chip {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    background: var(--ucse-sky-50);
+    color: var(--ucse-royal-700);
+    border: 1px solid var(--border-subtle);
+    padding: 0.18rem 0.55rem;
+    border-radius: 0.35rem;
+  }
+
+  .cs-jump-wrap {
+    border-block-start: 1px solid var(--border-subtle);
+    padding-block-start: 0.85rem;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .cs-jump-wrap small {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+  }
+
+  .cs-jump-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.38rem;
+  }
+
+  .cs-jump-pill {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--ucse-navy-900);
+    background: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+    padding: 0.22rem 0.58rem;
+    border-radius: 999px;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .cs-jump-pill:hover {
+    background: var(--ucse-sky-50);
+    border-color: var(--ucse-sky-500);
+    color: var(--ucse-sky-600);
+  }
+
+  .cs-jump-list.is-alpha .cs-jump-pill {
+    font-family: var(--font-mono);
+    min-inline-size: 1.9rem;
+    text-align: center;
+    padding: 0.18rem 0.35rem;
+  }
+
+  .cs-card-actions {
+    margin-block-start: auto;
+    padding-block-start: 0.5rem;
+  }
+
+  .cs-card-upcoming {
+    border-block-start-color: var(--border-strong);
+    border-style: dashed;
+    background: linear-gradient(180deg, var(--bg-subtle) 0%, var(--bg-surface) 100%);
+    box-shadow: none;
+  }
+
+  .cs-icon-muted {
+    background: var(--bg-surface);
+    color: var(--text-muted);
+    border: 1px dashed var(--border-strong);
+    font-size: 1.35rem;
+  }
+
+  .cs-badge-muted {
+    background: var(--bg-surface);
+    color: var(--text-muted);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .cs-upcoming-note {
+    margin: auto 0 0;
+    padding-block-start: 0.85rem;
+    border-block-start: 1px solid var(--border-subtle);
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+</style>

@@ -1,0 +1,324 @@
+---
+import '../styles/global.css';
+import { LINKS } from '../data/course-data';
+
+interface Props {
+  title: string;
+  description?: string;
+  activeNav?: 'hub' | 'detail' | 'schedule';
+  currentLabel?: string;
+  brandSub?: string;
+  showPrint?: boolean;
+  footerTitle?: string;
+  footerNote?: string;
+}
+
+const {
+  title,
+  description = 'Recursos de referencia rápida y cronograma interactivo de Algoritmos y Programación (UCSE DASS · Cohorte 2027).',
+  activeNav = 'hub',
+  currentLabel,
+  brandSub = activeNav === 'schedule' ? 'Cronograma · 1.º Año · 2027' : 'Cheatsheets · 1.º Año · 2027',
+  showPrint = activeNav === 'detail' || activeNav === 'schedule',
+  footerTitle = activeNav === 'schedule' ? 'Sobre este Cronograma' : 'Equipo Docente',
+  footerNote = activeNav === 'schedule'
+    ? 'Las fechas, feriados, simulacros y parciales pueden recibir ajustes informados por la cátedra durante el ciclo lectivo 2027. Guardá o compartí enlaces filtrados usando los parámetros de la URL.'
+    : '',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/jpeg" href="/imgs/UCSE%20square.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="cs-body">
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <header class="site-header cs-header no-print">
+      <div class="container header-inner cs-header-inner">
+        <a class="site-brand" href="/">
+          <img src="/imgs/UCSE%20square.jpg" alt="Escudo UCSE" width="36" height="36" />
+          <span class="brand-meta">
+            <span>Algoritmos y Programación</span>
+            <small>{brandSub}</small>
+          </span>
+        </a>
+
+        <nav class="cs-topnav" aria-label="Navegación de recursos">
+          <a href="/cronograma/" class="cs-nav-link" aria-current={activeNav === 'schedule' ? 'page' : undefined}>
+            Cronograma
+          </a>
+          <a href="/cheatsheets/" class="cs-nav-link" aria-current={activeNav === 'hub' ? 'page' : undefined}>
+            Cheatsheets
+          </a>
+          <a href="/" class="cs-nav-link cs-nav-portal">
+            <span aria-hidden="true">←</span>
+            <span>Portal principal</span>
+          </a>
+          {showPrint && (
+            <button type="button" class="cs-print-btn" id="cs-print-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 9V2h12v7" />
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <rect x="6" y="14" width="12" height="8" />
+              </svg>
+              <span>Imprimir / PDF</span>
+            </button>
+          )}
+        </nav>
+      </div>
+    </header>
+
+    <main id="cs-main" class="cs-main">
+      {currentLabel && (
+        <div class="sr-only" aria-live="polite">
+          Viendo: {currentLabel}
+        </div>
+      )}
+      <slot />
+    </main>
+
+    <footer class="site-footer no-print">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <img src="/imgs/UCSE%20large.jpg" alt="Universidad Católica de Santiago del Estero" class="ucse-banner" loading="lazy" />
+          <p>
+            <strong>Cátedra Algoritmos y Programación · Ciclo Lectivo 2027</strong><br />
+            Ingeniería en Informática (Plan 2022 · 1.º Año Anual) — Departamento Académico San Salvador (DASS).
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <h2>Accesos Rápidos</h2>
+          <ul>
+            <li><a href="/">← Volver al Portal Principal 2027</a></li>
+            <li><a href="/cronograma/">Cronograma Interactivo 2027</a></li>
+            <li><a href="/cheatsheets/">Índice de Cheatsheets</a></li>
+            <li><a href={LINKS.campusVirtual} target="_blank" rel="noopener noreferrer">Campus Virtual UCSE ↗</a></li>
+            <li><a href={LINKS.githubOrg} target="_blank" rel="noopener noreferrer">Organización GitHub (UCSE-AyP) ↗</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-team">
+          <h2>{footerTitle}</h2>
+          {footerNote ? (
+            <p class="footer-note">{footerNote}</p>
+          ) : (
+            <ul>
+              <li><strong>Ing. Fabio D. Argañaraz Azua</strong> — Prof. Adjunto (Responsable)</li>
+              <li><strong>Ing. Fernando D. Sánchez</strong> — Jefe de Trabajos Prácticos</li>
+              <li><a href={LINKS.configPseintDownload} download="configPseint.cfg">Descargar Perfil PSeInt ↓</a></li>
+            </ul>
+          )}
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <small>Scientia Deo Et Patriae Servire · Cátedra Algoritmos y Programación.</small>
+      </div>
+    </footer>
+
+    <script>
+      const printBtn = document.getElementById('cs-print-btn');
+      printBtn?.addEventListener('click', () => window.print());
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const progressBar = document.getElementById('scroll-progress');
+      if (progressBar && !prefersReducedMotion && !CSS.supports('animation-timeline: scroll()')) {
+        const updateProgress = () => {
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+          progressBar.style.setProperty('--scroll-progress', ratio.toFixed(4));
+        };
+        window.addEventListener('scroll', updateProgress, { passive: true });
+        updateProgress();
+      }
+    </script>
+
+    <style>
+      .sr-only {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+
+      .cs-body {
+        min-block-size: 100dvh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .cs-main {
+        flex: 1;
+      }
+
+      .cs-header-inner {
+        flex-wrap: wrap;
+        padding-block: 0.45rem;
+      }
+
+      .cs-topnav {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+
+      .cs-nav-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        color: rgb(255 255 255 / 0.88);
+        text-decoration: none;
+        font-size: 0.88rem;
+        font-weight: 600;
+        padding: 0.48rem 0.82rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid transparent;
+        position: relative;
+        transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .cs-nav-link:hover {
+        color: #ffffff;
+        background: rgb(255 255 255 / 0.1);
+      }
+
+      .cs-nav-link[aria-current='page'] {
+        color: #ffffff;
+        background: rgb(255 255 255 / 0.08);
+      }
+
+      .cs-nav-link[aria-current='page']::after {
+        content: '';
+        position: absolute;
+        inset-inline: 0.75rem;
+        inset-block-end: 0.18rem;
+        border-block-end: 3px solid var(--ucse-gold-400);
+      }
+
+      .cs-nav-portal {
+        border-color: rgb(255 255 255 / 0.22);
+      }
+
+      .cs-print-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        background: var(--ucse-gold-400);
+        color: var(--ucse-navy-950);
+        border: 0;
+        border-radius: var(--radius-sm);
+        padding: 0.48rem 0.88rem;
+        font-family: inherit;
+        font-size: 0.86rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 0.15s ease, transform 0.15s ease;
+      }
+
+      .cs-print-btn:hover {
+        background: #f0cf68;
+        transform: translateY(-1px);
+      }
+
+      .site-footer {
+        background: var(--ucse-navy-950);
+        color: rgb(255 255 255 / 0.86);
+        padding-block: 3rem 1.75rem;
+        border-block-start: 4px solid var(--ucse-gold-400);
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+        gap: 2rem;
+        padding-block-end: 1.75rem;
+        border-block-end: 1px solid rgb(255 255 255 / 0.14);
+      }
+
+      .ucse-banner {
+        max-inline-size: 14.5rem;
+        border-radius: var(--radius-sm);
+        background: #ffffff;
+        padding: 0.45rem 0.65rem;
+        margin-block-end: 1rem;
+      }
+
+      .site-footer h2 {
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--ucse-gold-400);
+        margin: 0 0 0.75rem;
+      }
+
+      .site-footer ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 0.5rem;
+        font-size: 0.9rem;
+      }
+
+      .site-footer a {
+        color: #ffffff;
+        text-decoration: none;
+      }
+
+      .site-footer a:hover {
+        color: var(--ucse-sky-400);
+        text-decoration: underline;
+      }
+
+      .footer-note {
+        margin: 0;
+        font-size: 0.88rem;
+        color: rgb(255 255 255 / 0.78);
+        line-height: 1.55;
+      }
+
+      .footer-bottom {
+        padding-block-start: 1.25rem;
+        color: rgb(255 255 255 / 0.62);
+      }
+
+      @media (width < 520px) {
+        .cs-header-inner {
+          justify-content: space-between;
+        }
+        .cs-topnav {
+          inline-size: 100%;
+          justify-content: flex-start;
+          padding-block-end: 0.35rem;
+        }
+      }
+
+      @media print {
+        .no-print,
+        .scroll-progress {
+          display: none !important;
+        }
+
+        body {
+          background: #ffffff !important;
+          color: #0f172a !important;
+        }
+      }
+    </style>
+  </body>
+</html>

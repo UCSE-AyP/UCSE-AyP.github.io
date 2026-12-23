@@ -1,7 +1,9 @@
 ---
+import { getCollection } from 'astro:content';
 import { BIBLIOGRAPHY_TABS, MANDATORY_BIBLIOGRAPHY_AYP } from '../data/course-data';
 
 const totalResources = BIBLIOGRAPHY_TABS.reduce((acc, g) => acc + g.items.length, 0);
+const cheatsheets = (await getCollection('cheatsheets')).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <section id="bibliografia" class="section">
@@ -14,6 +16,40 @@ const totalResources = BIBLIOGRAPHY_TABS.reduce((acc, g) => acc + g.items.length
         <code>learncpp.com</code>) y accesos directos a los entornos utilizados durante todo el año.
       </p>
     </div>
+
+    {cheatsheets.length > 0 && (
+      <aside class="cheatsheets-strip" aria-labelledby="cheatsheets-strip-title">
+        <div class="cs-strip-copy">
+          <span class="cs-strip-eyebrow">Referencia Rápida · Pestaña nueva</span>
+          <h3 id="cheatsheets-strip-title">Cheatsheets de Cátedra</h3>
+          <p>
+            Hojas sintéticas de consulta para repasar sintaxis y estructuras clave con búsqueda instantánea,
+            botón de copia y vista lista para imprimir.
+          </p>
+        </div>
+
+        <div class="cs-strip-actions">
+          {cheatsheets.map((sheet) => (
+            <a
+              href={`/cheatsheets/${sheet.id}/`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cs-strip-card"
+            >
+              <span class="cs-strip-icon" aria-hidden="true">{sheet.data.icon}</span>
+              <span class="cs-strip-meta">
+                <strong>{sheet.data.title}</strong>
+                <small>{sheet.data.modules.join(' · ') || sheet.data.badge}</small>
+              </span>
+              <span class="cs-strip-arrow" aria-hidden="true">↗</span>
+            </a>
+          ))}
+          <a href="/cheatsheets/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary cs-strip-all">
+            Ver todos los cheatsheets ↗
+          </a>
+        </div>
+      </aside>
+    )}
 
     <details class="disclosure mandatory-bib-disclosure">
       <summary>
@@ -176,6 +212,120 @@ const totalResources = BIBLIOGRAPHY_TABS.reduce((acc, g) => acc + g.items.length
     margin-block-end: 1.75rem;
     border-color: var(--border-strong);
     box-shadow: var(--shadow-sm);
+  }
+
+  .cheatsheets-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-block-end: 1.5rem;
+    padding: 1.25rem 1.45rem;
+    border-radius: var(--radius-md);
+    border: 1px solid rgb(4 25 78 / 0.14);
+    border-inline-start: 4px solid var(--ucse-gold-500);
+    background:
+      radial-gradient(circle at 96% 18%, rgb(24 144 215 / 0.09), transparent 46%),
+      linear-gradient(135deg, #ffffff 0%, var(--ucse-sky-50) 100%);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .cs-strip-copy {
+    flex: 1 1 18rem;
+    max-inline-size: 32rem;
+  }
+
+  .cs-strip-eyebrow {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #854d0e;
+    background: var(--ucse-gold-100);
+    padding: 0.16rem 0.55rem;
+    border-radius: 999px;
+    margin-block-end: 0.45rem;
+  }
+
+  .cs-strip-copy h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1.18rem;
+    color: var(--ucse-navy-950);
+  }
+
+  .cs-strip-copy p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+
+  .cs-strip-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .cs-strip-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0.95rem;
+    border-radius: var(--radius-sm);
+    background: var(--ucse-navy-950);
+    color: #ffffff;
+    text-decoration: none;
+    border: 1px solid rgb(229 193 88 / 0.35);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+
+  .cs-strip-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--ucse-gold-400);
+  }
+
+  .cs-strip-icon {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2.3rem;
+    block-size: 2.3rem;
+    border-radius: 0.45rem;
+    background: var(--ucse-gold-400);
+    color: var(--ucse-navy-950);
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: 0.92rem;
+    flex-shrink: 0;
+  }
+
+  .cs-strip-meta {
+    display: grid;
+    line-height: 1.25;
+  }
+
+  .cs-strip-meta strong {
+    font-size: 0.92rem;
+  }
+
+  .cs-strip-meta small {
+    font-size: 0.74rem;
+    color: rgb(255 255 255 / 0.76);
+  }
+
+  .cs-strip-arrow {
+    font-size: 1rem;
+    color: var(--ucse-gold-400);
+    font-weight: 700;
+    margin-inline-start: 0.25rem;
+  }
+
+  .cs-strip-all {
+    font-size: 0.86rem;
+    padding: 0.68rem 1rem;
   }
 
   .bib-table-wrap {
