@@ -4,7 +4,7 @@
     "tema": "Introducción y Ciclo de Vida",
     "urlClase": "https://sites.google.com/fi.unju.edu.ar/ayp-intro-y-ciclo-de-vida",
     "teoria": "Presentación de la materia, condiciones de cursado y protocolo de exámenes. Arquitectura de Von Neumann, hardware, software y sistemas operativos. El ciclo de vida del software: análisis, diseño, codificación, pruebas y mantenimiento.",
-    "actividad": "Cuestionario diagnóstico de Estilos de Aprendizaje (Felder y Silverman). Debate grupal sobre un problema real (organizar un kiosco) identificando cada etapa del ciclo de vida.",
+    "actividad": "Debate grupal. Se plantea un problema de la vida real (ej. organizar el stock de un kiosco) y los alumnos deben identificar cómo se aplicaría cada etapa del ciclo de vida.",
     "subtemas": [
       "Introducción y Ciclo de Vida",
       "Bienvenidos a Algoritmos y Programación!",
@@ -584,63 +584,15 @@
   },
   {
     "fecha": "06/07",
-    "tema": "Receso de invierno",
+    "tema": "Mesas de Exámenes Finales de Julio (05/07 al 17/07)",
     "urlClase": null,
-    "teoria": "",
-    "actividad": "",
-    "subtemas": []
-  },
-  {
-    "fecha": "08/07",
-    "tema": "",
-    "urlClase": null,
-    "teoria": "",
-    "actividad": "",
-    "subtemas": []
-  },
-  {
-    "fecha": "13/07",
-    "tema": "",
-    "urlClase": null,
-    "teoria": "",
-    "actividad": "",
-    "subtemas": []
-  },
-  {
-    "fecha": "15/07",
-    "tema": "",
-    "urlClase": null,
-    "teoria": "",
+    "teoria": "Sin clases por desarrollo del llamado de exámenes finales de julio (mesa AyP: lunes 05/07/2027).",
     "actividad": "",
     "subtemas": []
   },
   {
     "fecha": "20/07",
-    "tema": "",
-    "urlClase": null,
-    "teoria": "",
-    "actividad": "",
-    "subtemas": []
-  },
-  {
-    "fecha": "22/07",
-    "tema": "",
-    "urlClase": null,
-    "teoria": "",
-    "actividad": "",
-    "subtemas": []
-  },
-  {
-    "fecha": "27/07",
-    "tema": "",
-    "urlClase": null,
-    "teoria": "",
-    "actividad": "",
-    "subtemas": []
-  },
-  {
-    "fecha": "29/07",
-    "tema": "",
+    "tema": "Receso de invierno (19/07 al 31/07)",
     "urlClase": null,
     "teoria": "",
     "actividad": "",
@@ -648,7 +600,7 @@
   },
   {
     "fecha": "03/08",
-    "tema": "RECUPERATORIO ELIMINATORIO ( primer y/o segundo parcial).",
+    "tema": "RECUPERATORIO ELIMINATORIO (primer y/o segundo parcial).",
     "urlClase": null,
     "teoria": "Instancia de recuperación para alumnos que no superaron el 1er o 2do examen.",
     "actividad": "",
@@ -658,7 +610,7 @@
     "fecha": "05/08",
     "tema": "Introducción al Lenguaje C++, Tipos de Datos y E/S por Consola, Operadores y Expresiones",
     "urlClase": "https://sites.google.com/fi.unju.edu.ar/introduccion-a-cpp",
-    "teoria": "Entorno de trabajo (OneCompiler en clase y CLion como IDE de referencia). Ciclo de desarrollo: edición, compilación, enlazado y ejecución. Elementos léxicos, tipos de datos estándar (incluyendo string), E/S estándar (cin, cout, getline y limpieza de búfer). Jerarquía de operadores, asignación compuesta, ++/-- y división entera vs. casteo.",
+    "teoria": "Entorno de trabajo (OneCompiler en clase y ZinjaI como IDE recomendado, con libertad de usar otro IDE de C++ como Dev-C++). Ciclo de desarrollo: edición, compilación, enlazado y ejecución. Elementos léxicos, tipos de datos estándar (incluyendo string), E/S estándar (cin, cout, getline y limpieza de búfer). Jerarquía de operadores, asignación compuesta, ++/-- y división entera vs. casteo.",
     "actividad": "Configuración del entorno de trabajo y escritura del primer \"Hola Mundo\" en C++.",
     "subtemas": [
       "Introducción al Lenguaje de Programación C++",
@@ -774,8 +726,8 @@
     "fecha": "02/09",
     "tema": "Arreglos Unidimensionales",
     "urlClase": "https://sites.google.com/fi.unju.edu.ar/arreglos-en-cpp",
-    "teoria": "Estructuras estáticas contiguas. Declaración, inicialización (y basura en el Stack). Capacidad física vs. tamaño lógico. Cálculo de tamaño con sizeof(). Decaimiento a puntero al pasar arreglos a funciones y protección con const.",
-    "actividad": "Declaración de vectores, carga y muestra mediante bucles for. Funciones modulares con const y tamaño lógico por referencia (&tam).",
+    "teoria": "Estructuras estáticas. Declaración, inicialización y representación interna. Cálculo de tamaño con sizeof(). Paso de arreglos a funciones (se pasan por referencia por defecto). Protección de datos con const.",
+    "actividad": "Declaración de vectores, carga manual y carga mediante bucles for. Impresión de los valores por consola.Creación de funciones modulares para llenar un arreglo, sumar sus elementos y encontrar el máximo/mínimo.",
     "subtemas": [
       "Arreglos Unidimensionales en C++",
       "Arreglos Unidimensionales (Arrays / Vectores) en C++",
@@ -797,16 +749,16 @@
     "fecha": "07/09",
     "tema": "Operaciones Fundamentales sobre Arreglos y Trabajo Práctico 10",
     "urlClase": null,
-    "teoria": "Recorridos con filtros, búsqueda lineal, modificación, inserción al final e intermedia (Shift Right), eliminación lógica y baja física por compactación (Shift Left).",
-    "actividad": "Trabajo Práctico 10: Arreglos Integradores en C++.",
+    "teoria": "",
+    "actividad": "",
     "subtemas": []
   },
   {
     "fecha": "09/09",
     "tema": "Algoritmos de Búsqueda y de Ordenamiento",
     "urlClase": "https://sites.google.com/fi.unju.edu.ar/ayp-busqueda-y-ordenacion/inicio?authuser=2",
-    "teoria": "Primitiva intercambiar (swap). Búsqueda secuencial y búsqueda binaria (dicotómica). Métodos de ordenamiento elemental: Burbuja con bandera, Selección Directa e Inserción Directa. Eficiencia intuitiva entre métodos.",
-    "actividad": "Traza en pizarra y simuladores visuales de búsqueda binaria y ordenamientos básicos sobre arreglos.",
+    "teoria": "Lógica de la búsqueda secuencial. Uso de banderas (flags) booleanas. Métodos de ordenamiento básico: Burbuja (Bubble Sort) y Selección o Inserción. Complejidad algorítmica intuitiva.",
+    "actividad": "Desarrollar un programa que almacene un catálogo numérico y permita buscar un código específico. Implementar el algoritmo de burbuja para ordenar el catálogo de númerico de la clase anterior. Trazar el comportamiento del arreglo en la pizarra.",
     "subtemas": [
       "Algoritmos de Búsqueda y de Ordenamiento",
       "Introducción",
@@ -826,14 +778,6 @@
   },
   {
     "fecha": "14/09",
-    "tema": "Trabajo Práctico 11: Algoritmos de Búsqueda y de Ordenamiento",
-    "urlClase": null,
-    "teoria": "Integración en C++ del ciclo Carga, Ordenamiento (Burbuja, Selección, Inserción) y Búsqueda Binaria sobre arreglos unidimensionales.",
-    "actividad": "",
-    "subtemas": []
-  },
-  {
-    "fecha": "16/09",
     "tema": "Simulacro Tercer Parcial",
     "urlClase": "https://ucse-ayp.github.io/3er-Simulacro/",
     "teoria": "Resolución de un problema integrador tipo parcial que incluya menús, funciones, arreglos unidimensionales, búsqueda y ordenamiento.",
@@ -841,7 +785,7 @@
     "subtemas": []
   },
   {
-    "fecha": "21/09",
+    "fecha": "16/09",
     "tema": "TERCER PARCIAL",
     "urlClase": null,
     "teoria": "Examen práctico en máquina. Resolución algorítmica con modularización y arreglos.",
@@ -849,11 +793,19 @@
     "subtemas": []
   },
   {
+    "fecha": "21/09",
+    "tema": "Asueto Día del Estudiante / No Docente",
+    "urlClase": null,
+    "teoria": "",
+    "actividad": "",
+    "subtemas": []
+  },
+  {
     "fecha": "23/09",
     "tema": "Vectores Paralelos y Arreglos Bidimensionales (Matrices)",
     "urlClase": "https://sites.google.com/fi.unju.edu.ar/vectores-paralelos-y-matrices",
-    "teoria": "Vectores paralelos e invariante de sincronización. Concepto de matriz, mapeo por filas (Row-Major Order) y paso a funciones. Operaciones específicas: totales por filas, columnas y diagonales (principal y secundaria).",
-    "actividad": "Carga e impresión de matrices con bucles for anidados en formato tabla y casos prácticos con vectores paralelos.",
+    "teoria": "Concepto de matriz. Declaración y representación de filas y columnas. Mapeo en memoria. Paso de matrices a funciones. Operaciones específicas: sumatoria de filas, columnas y diagonales principales.",
+    "actividad": "Carga e impresión de una matriz utilizando bucles for anidados. Representación visual en formato de tabla en la consola.",
     "subtemas": [
       "Vectores Paralelos y Matrices",
       "Introducción",
@@ -873,7 +825,7 @@
   },
   {
     "fecha": "28/09",
-    "tema": "Devolución y Revisión del tercer parcial",
+    "tema": "Trabajo Práctico 11: Algoritmos de Búsqueda y de Ordenamiento",
     "urlClase": null,
     "teoria": "Entrega de notas. Resolución del parcial en vivo, analizando los errores de lógica, problemas de índices fuera de rango (out of bounds) y fallos de compilación más comunes que tuvieron.",
     "actividad": "",
@@ -883,8 +835,8 @@
     "fecha": "30/09",
     "tema": "El Concepto de Registro (Struct) y Manipulación de Campos",
     "urlClase": "https://sites.google.com/fi.unju.edu.ar/registros-en-cpp",
-    "teoria": "Limitaciones de los arreglos paralelos para agrupar información heterogénea. Definición de struct, inicialización, asignación atómica y disposición en memoria (alineación y padding). Acceso con operador punto (.), estructuras anidadas, pasaje a funciones (& y const &) y sincronización de cin.ignore().",
-    "actividad": "Definición de estructuras simples y anidadas modelando entidades reales y funciones modulares básicas de carga y muestra.",
+    "teoria": "Limitaciones de los arreglos paralelos para agrupar información heterogénea. Declaración de un struct.",
+    "actividad": "Definición de estructuras modelando entidades reales (ej. struct Alumno { string nombre; int legajo; float promedio; }).",
     "subtemas": [
       "El Concepto de Registro (Struct)",
       "1. Introducción y Motivación de Ingeniería",
@@ -906,8 +858,8 @@
     "fecha": "05/10",
     "tema": "Trabajo Práctico 12",
     "urlClase": null,
-    "teoria": "Registros en C++: modelado de structs simples y anidados, pasaje por referencia y referencia constante (const &), funciones de carga, cálculo y visualización.",
-    "actividad": "",
+    "teoria": "Acceso y modificación de los campos internos mediante el operador punto (.). Paso de structs a funciones.",
+    "actividad": "Crear funciones para \"CargarRegistro\" y \"MostrarRegistro\", encapsulando la entrada y salida de datos de la entidad creada en la clase anterior.",
     "subtemas": []
   },
   {
@@ -922,7 +874,7 @@
     "fecha": "12/10",
     "tema": "Recuperatorio 3er Parcial",
     "urlClase": null,
-    "teoria": "Instancia de recuperación para alumnos que adeuden el Tercer Parcial.",
+    "teoria": "",
     "actividad": "",
     "subtemas": []
   },
@@ -930,8 +882,8 @@
     "fecha": "14/10",
     "tema": "Arreglos de Registros y Búsqueda sobre Campos Clave",
     "urlClase": "https://sites.google.com/fi.unju.edu.ar/array-de-registros",
-    "teoria": "Arreglos de registros en memoria contigua (CAPACIDAD vs. tamaño lógico). Carga secuencial al final (append), recorridos estadísticos (sumas, promedios, filtros y extremos) y búsqueda secuencial sobre campos clave.",
-    "actividad": "Declaración de un arreglo de registros, carga secuencial, emisión de reportes estadísticos y búsqueda por clave primaria.",
+    "teoria": "La verdadera potencia de los datos estructurados: arreglos donde cada posición es un registro completo.",
+    "actividad": "Declarar un arreglo de tipo Alumno y crear un menú para dar de alta nuevos registros de forma secuencial.",
     "subtemas": [
       "Arreglos de Registros, Fundamentos en Memoria y Búsqueda Secuencial por Clave",
       "Introducción y Motivación de Ingeniería",
@@ -953,16 +905,16 @@
     "fecha": "19/10",
     "tema": "Trabajo Práctico 13",
     "urlClase": null,
-    "teoria": "Arreglos de Registros en C++: carga secuencial, estadísticas, filtros y búsqueda secuencial por campo clave con menú interactivo.",
-    "actividad": "",
+    "teoria": "Adaptación del algoritmo de búsqueda secuencial para comparar campos específicos (ej. buscar por DNI o Legajo).",
+    "actividad": "Agregar la funcionalidad de \"Buscar y Mostrar\" al sistema de Alumnos.",
     "subtemas": []
   },
   {
     "fecha": "21/10",
-    "tema": "Ordenamiento de Registros y Sistema ABM",
+    "tema": "Ordenamiento de Registros y Escalabilidad",
     "urlClase": "https://sites.google.com/fi.unju.edu.ar/ordenamiento-de-registros",
-    "teoria": "Ordenamiento por campo clave mediante Burbuja Mejorada e intercambio atómico del struct completo. Búsqueda binaria sobre clave ordenada y ciclo ABM completo (Alta con unicidad de clave, Modificación con clave inmutable y Baja lógica vs. física por compactación).",
-    "actividad": "Implementación y traza en pizarra de ordenamiento atómico, búsqueda binaria y operaciones de inserción y compactación sobre registros.",
+    "teoria": "Adaptación del algoritmo de burbuja para ordenar arreglos de registros en función de un campo clave, intercambiando el registro completo.",
+    "actividad": "",
     "subtemas": [
       "Ordenamiento de Registros, Búsqueda Eficiente y Sistema ABM con Integridad de Clave",
       "Introducción",
@@ -984,7 +936,7 @@
     "fecha": "26/10",
     "tema": "Trabajo Práctico 14",
     "urlClase": null,
-    "teoria": "Sistema ABM integral en memoria usando Arreglos de Registros: alta con unicidad y corrimiento, modificación, baja física por compactación, ordenamiento y búsqueda binaria.",
+    "teoria": "Ejercicio completo de \"ABM (Alta, Baja lógica, Modificación)\" simulado en memoria usando Arreglos de Registros y menús modulares.",
     "actividad": "",
     "subtemas": []
   },
@@ -998,6 +950,14 @@
   },
   {
     "fecha": "02/11",
+    "tema": "Feriado Fieles Difuntos",
+    "urlClase": null,
+    "teoria": "",
+    "actividad": "",
+    "subtemas": []
+  },
+  {
+    "fecha": "04/11",
     "tema": "CUARTO PARCIAL",
     "urlClase": null,
     "teoria": "Examen práctico centrado en la creación de un sistema de gestión usando structs, búsqueda y ordenamiento.",
@@ -1005,7 +965,7 @@
     "subtemas": []
   },
   {
-    "fecha": "04/11",
+    "fecha": "09/11",
     "tema": "Devolución y Revisión",
     "urlClase": null,
     "teoria": "Comunicación de la condición de cada estudiante (Libre, Regular, Promocionado). Charla técnica sobre la estructura del examen final para los regulares y una reflexión sobre lo aprendido en el año.",
@@ -1013,10 +973,10 @@
     "subtemas": []
   },
   {
-    "fecha": "09/11",
+    "fecha": "11/11",
     "tema": "RECUPERATORIO y COLOQUIO (Para quienes deban el tercer o cuarto parcial).",
     "urlClase": null,
-    "teoria": "Instancia de recuperación integral para alumnos que adeuden el 3er o 4to examen parcial, y Coloquio Teórico de Promoción.",
+    "teoria": "Instancia de recuperación para alumnos que no superaron el 3er o 4to exámen",
     "actividad": "",
     "subtemas": []
   }

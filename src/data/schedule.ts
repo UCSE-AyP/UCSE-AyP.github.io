@@ -41,8 +41,11 @@ function classifyEntry(item: RawClassItem): ScheduleEntry {
   const isHoliday =
     lower.includes('jueves santo') ||
     lower.includes('revolución de mayo') ||
+    lower.includes('mesas de exámenes') ||
     lower.includes('receso de invierno') ||
-    lower.includes('virgen del rosario');
+    lower.includes('asueto') ||
+    lower.includes('virgen del rosario') ||
+    lower.includes('fieles difuntos');
 
   const isReviewClass = lower.includes('devolución') || lower.includes('revisión');
 
@@ -84,7 +87,15 @@ function classifyEntry(item: RawClassItem): ScheduleEntry {
   } else if (isHoliday) {
     badgeClass = 'badge-holiday';
     category = 'holiday';
-    tagText = lower.includes('receso') ? 'Receso Invernal (06/07–29/07)' : 'Feriado';
+    if (lower.includes('mesas de exámenes')) {
+      tagText = 'Mesas de Julio (05/07–17/07)';
+    } else if (lower.includes('receso')) {
+      tagText = 'Receso Invernal (19/07–31/07)';
+    } else if (lower.includes('asueto')) {
+      tagText = 'Asueto Académico';
+    } else {
+      tagText = 'Feriado';
+    }
   }
 
   const tpMatch = `${item.tema} ${item.actividad}`.match(/Trabajo Práctico\s+(\d+)|TP\s*(\d+)/i);

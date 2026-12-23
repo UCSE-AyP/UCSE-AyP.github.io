@@ -1,14 +1,14 @@
 ---
 import { LINKS } from '../data/course-data';
 
-const mesasReferencia2026 = [
-  { mes: 'Febrero', inscripcion: '02/02/26 al 19/02/26', desarrollo: '09/02/26 al 21/02/26' },
-  { mes: 'Marzo', inscripcion: '23/02/26 al 12/03/26', desarrollo: '02/03/26 al 14/03/26' },
-  { mes: 'Mayo', inscripcion: '04/05/26 al 28/05/26', desarrollo: '26/05/26 al 30/05/26' },
-  { mes: 'Julio', inscripcion: '29/06/26 al 16/07/26', desarrollo: '06/07/26 al 18/07/26' },
-  { mes: 'Septiembre', inscripcion: '01/09/26 al 24/09/26', desarrollo: '22/09/26 al 26/09/26' },
-  { mes: 'Noviembre', inscripcion: '03/11/26 al 26/11/26', desarrollo: '16/11/26 al 28/11/26' },
-  { mes: 'Diciembre', inscripcion: '01/12/26 al 17/12/26', desarrollo: '07/12/26 al 19/12/26' },
+const mesas2027 = [
+  { mes: 'Febrero', inscripcion: '01/02/27 al 18/02/27', desarrollo: '10/02/27 al 20/02/27', fechaAyP: 'Lun 15/02/27' },
+  { mes: 'Marzo', inscripcion: '22/02/27 al 11/03/27', desarrollo: '01/03/27 al 13/03/27', fechaAyP: 'Lun 01/03/27' },
+  { mes: 'Mayo', inscripcion: '03/05/27 al 27/05/27', desarrollo: '24/05/27 al 29/05/27', fechaAyP: 'Lun 24/05/27' },
+  { mes: 'Julio', inscripcion: '28/06/27 al 15/07/27', desarrollo: '05/07/27 al 17/07/27', fechaAyP: 'Lun 05/07/27' },
+  { mes: 'Septiembre', inscripcion: '01/09/27 al 23/09/27', desarrollo: '20/09/27 al 25/09/27', fechaAyP: 'Lun 20/09/27' },
+  { mes: 'Noviembre', inscripcion: '02/11/27 al 25/11/27', desarrollo: '15/11/27 al 27/11/27', fechaAyP: 'Lun 15/11/27' },
+  { mes: 'Diciembre', inscripcion: '29/11/27 al 16/12/27', desarrollo: '06/12/27 al 18/12/27', fechaAyP: 'Lun 06/12/27' },
 ];
 ---
 
@@ -32,7 +32,7 @@ const mesasReferencia2026 = [
         </div>
         <h3>Examen Final Regular</h3>
         <p class="final-summary">
-          Código en C++ (<code>struct</code> y ABM en CLion + OBS) seguido de defensa oral teórica integral.
+          Código en C++ (<code>struct</code> y ABM en tu IDE —recomendado ZinjaI— + OBS) seguido de defensa oral teórica integral.
         </p>
         <details class="clean-details">
           <summary class="clean-toggle">
@@ -45,7 +45,7 @@ const mesasReferencia2026 = [
           <div class="clean-expand-body">
         <ol class="final-steps">
           <li>
-            <strong>1.º Instancia Práctica (Código C++):</strong> se rinde un examen en computadora (entorno CLion + OBS)
+            <strong>1.º Instancia Práctica (Código C++):</strong> se rinde un examen en computadora (entorno C++ recomendado ZinjaI + OBS)
             de estructura similar al <strong>4.º Examen Parcial</strong> (Arreglos de Registros <code>struct</code>, ABM,
             ordenamiento y búsqueda).
           </li>
@@ -96,7 +96,7 @@ const mesasReferencia2026 = [
       <div class="guide-visual">
         <img
           src="/imgs/D.jpeg"
-          alt="Ilustración de preparación en CLion y evaluación final"
+          alt="Ilustración de preparación en C++ y evaluación final"
           width="480"
           height="270"
           loading="lazy"
@@ -116,36 +116,35 @@ const mesasReferencia2026 = [
       </div>
     </div>
 
-    <!-- 7 Mesas de Exámenes Finales (Referencia 2026) -->
-    <details class="disclosure mesas-disclosure">
+    <!-- 7 Mesas de Exámenes Finales (Calendario Oficial 2027) -->
+    <details class="disclosure mesas-disclosure" open>
       <summary>
-        <span>Ver las 7 Mesas de Exámenes Finales (Calendario 2026 de referencia — fechas 2027 a confirmar)</span>
+        <span>Ver las 7 Mesas de Exámenes Finales (Calendario Oficial UCSE 2027 · fechas exactas de AyP)</span>
       </summary>
       <div class="disclosure-body">
         <p class="mesas-note">
-          <strong>Importante:</strong> las fechas exactas de inscripción y desarrollo del ciclo <strong>2027</strong> aún no
-          fueron publicadas por la Facultad. La tabla siguiente corresponde al calendario 2026 para que conozcas en qué
-          7 meses del año hay mesas disponibles (recordá que <strong>Algoritmos y Programación se toma el primer lunes de cada mesa</strong>,
-          siempre que no sea feriado).
+          Fechas oficiales del <strong>Calendario Académico UCSE Jujuy 2027</strong>. Recordá que
+          <strong>Algoritmos y Programación se rinde siempre el primer lunes</strong> de cada mesa (ninguna de las 7
+          fechas coincide con feriados ni asuetos en 2027).
         </p>
         <div tabindex="0" role="region" aria-labelledby="mesas-caption" class="mesas-table-wrap">
           <table class="mesas-table">
-            <caption id="mesas-caption">Calendario referencial de las 7 mesas de exámenes finales (período 2026)</caption>
+            <caption id="mesas-caption">Calendario oficial 2027 de las 7 mesas de exámenes finales de Algoritmos y Programación</caption>
             <thead>
               <tr>
                 <th scope="col">Mesa / Llamado</th>
-                <th scope="col">Inscripción (Ref. 2026)</th>
-                <th scope="col">Desarrollo (Ref. 2026)</th>
-                <th scope="col">Día habitual de nuestra cátedra</th>
+                <th scope="col">Inscripción 2027</th>
+                <th scope="col">Desarrollo 2027</th>
+                <th scope="col">Fecha AyP (1.º lunes)</th>
               </tr>
             </thead>
             <tbody>
-              {mesasReferencia2026.map((m) => (
+              {mesas2027.map((m) => (
                 <tr>
                   <th scope="row">{m.mes}</th>
                   <td><code>{m.inscripcion}</code></td>
                   <td><code>{m.desarrollo}</code></td>
-                  <td>Primer lunes del llamado (si no es feriado)</td>
+                  <td><strong><code>{m.fechaAyP}</code></strong></td>
                 </tr>
               ))}
             </tbody>
